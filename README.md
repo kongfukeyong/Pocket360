@@ -2,7 +2,15 @@
 
 这是一个独立的本地全景实验工具：在电脑上看自己的 DJI Pocket 4 实时画面、手动小幅四向运动/回正、拍摄多张照片、用 Hugin 本地拼接，再用 Pannellum 拖动观看。不代表 DJI 官方软件，也不保证所有型号/固件兼容。
 
-**发布前源码草案，无正式开源许可证，尚未上传。** 相机连接、控制、拼接和查看均仅本地；不上传照片，不自动连接相机，不需要第三方账号、密钥或特定设备ID。
+**v0.1.0 私有测试版（源码安装包），无正式开源许可证。** 相机连接、控制、拼接和查看均仅本地；不上传照片，不自动连接相机，不需要第三方账号、密钥或特定设备ID。
+
+## 快速安装（先解压）
+
+1. 在 Releases 下载 `Pocket360-v0.1.0-windows-source.zip`，完整解压到任意自己选择的文件夹，再打开解压后的 `Pocket360-v0.1.0` 文件夹。
+2. 确认该文件夹中同时有 `Install-Python-Dependencies.bat`、`requirements.txt`、`Start-Pocket360.bat`。安装 Python 后，**直接双击 `Install-Python-Dependencies.bat`**，按提示输入 `INSTALL`；无需自己在 `C:\Users` 等其他目录执行 `pip -r requirements.txt`。如选择手动命令，先在资源管理器项目文件夹地址栏输入 `powershell` 回车。
+3. 按下文准备上游 Osmo Client、Hugin 和 Pannellum（需各自官方下载，ZIP 不包含它们）；准备完毕双击启动脚本。
+
+当前 Windows x64 主力机已验证核心工作流，ARM64 Windows（例如 MateBook E Go）及其第三方工具的真实安装与运行尚未验收。不要把源码包当作完整安装器或通用平台支持承诺。
 
 ## 1. 准备项目和软件
 

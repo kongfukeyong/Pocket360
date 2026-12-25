@@ -34,10 +34,317 @@ def grid_offsets(rows=5,cols=5,yaw=45.0,tilt=40.0):
     ys=[0.] if rows==1 else [-tilt+2*tilt*i/(rows-1) for i in range(rows)]
     return tuple((x,y) for i,y in enumerate(ys) for x in (xs if i%2==0 else list(reversed(xs))))
 
-def grid_config(rows=5,cols=5,yaw=45.,tilt=40.,speed=60.):
+
+def explicit_offsets(rows,cols,bounds):
+    """Offset grid in the already bounded, recentered coordinate system."""
+    if type(rows) is not int or type(cols) is not int or not 1<=rows<=9 or not 1<=cols<=9 or not 2<=rows*cols<=49:
+        raise ValueError("Explicit grid requires 1–9 rows/columns, 2–49 photographs.")
+    if not isinstance(bounds,(list,tuple)) or len(bounds)!=4 or any(type(v) not in (int,float) or not math.isfinite(v) for v in bounds):
+        raise ValueError("Expected four finite yaw/pitch bounds.")
+    yl,yh,tl,th=map(float,bounds)
+    if not -45<=yl<=yh<=45 or not -40<=tl<=th<=40:
+        raise ValueError("Explicit grid exceeds the existing recentered envelope.")
+    if (cols==1 and yl!=yh) or (cols>1 and not 6<=(yh-yl)/(cols-1)<=35):
+        raise ValueError("Explicit yaw spacing must be 6–35 degrees; single column must coincide.")
+    if (rows==1 and tl!=th) or (rows>1 and not 12<=(th-tl)/(rows-1)<=25):
+        raise ValueError("Explicit pitch spacing must be 12–25 degrees; single row must coincide.")
+    xs=[yl] if cols==1 else [yl+(yh-yl)*i/(cols-1) for i in range(cols)]
+    ys=[tl] if rows==1 else [tl+(th-tl)*i/(rows-1) for i in range(rows)]
+    return tuple((x,y) for i,y in enumerate(ys) for x in (xs if i%2==0 else list(reversed(xs))))
+
+
+def coverage_model(model):
+    if not isinstance(model,dict) or set(model)!={"hf","vf","overlap"}:
+        raise ValueError("A complete lens/overlap model is required.")
+    h,v,o=(model[k] for k in ("hf","vf","overlap"))
+    if any(type(x) not in (float,int) or not math.isfinite(x) for x in (h,v,o)) or not 25<=h<=100 or not 20<=v<=85 or not 20<=o<=80:
+        raise ValueError("Invalid lens/overlap model.")
+    return h,v,o
+
+def angle_vector(y,p):
+    y,p=math.radians(y),math.radians(p)
+    return (math.cos(p)*math.sin(y),math.sin(p),math.cos(p)*math.cos(y))
+
+def frustum_planes(y,p,h,v):
+    # Four inward unit normals of the estimated rectilinear image frustum.
+    f=angle_vector(y,p);a,b=math.radians(y),math.radians(p)
+    right=(math.cos(a),0.,-math.sin(a))
+    up=(-math.sin(b)*math.sin(a),math.cos(b),-math.sin(b)*math.cos(a))
+    out=[]
+    for axis,fov in ((right,h),(up,v)):
+        t=math.tan(math.radians(fov/2));n=math.sqrt(1+t*t)
+        for sign in (-1,1):out.append(tuple((t*x+sign*z)/n for x,z in zip(f,axis)))
+    return out
+
+def region_cells(regions):
+    for r in regions:
+        yl,yh,tl,th=r["bounds"]
+        nx=max(1,math.ceil((yh-yl)/3));ny=max(1,math.ceil((th-tl)/3))
+        dx=(yh-yl)/nx;dy=(th-tl)/ny
+        # Lipschitz bound in raw yaw/tilt. Valid through the pole too:
+        # any direction in this angular cell is within this chord-radius.
+        radius=math.radians((dx+dy)/2)
+        for j in range(ny):
+            for i in range(nx):yield angle_vector(yl+(i+.5)*dx,tl+(j+.5)*dy),radius
+
+def verify_optimized_regions(regions,baseline,keep,model):
+    h,v,o=coverage_model(model)
+    n=len(baseline)
+    if not isinstance(keep,list) or any(type(i) is not int for i in keep) or keep!=sorted(set(keep)) or any(not 0<=i<n for i in keep):
+        raise ValueError("Optimized route indices must be unique and ordered.")
+    if not 2<=len(keep)<=49:
+        raise ValueError("Unique optimized photographs must total 2–49.")
+    retained=set(keep); removed=set(range(n))-retained
+    if not removed:return tuple(baseline[i] for i in keep)
+    if n>225 or len(regions)>49:raise ValueError("Coverage proof exceeds review budget; use original route.")
+    if any(not any(r["bounds"][0]-1e-8<=baseline[i][0]<=r["bounds"][1]+1e-8 and r["bounds"][2]-1e-8<=baseline[i][1]<=r["bounds"][3]+1e-8 for i in keep) for r in regions):
+        raise ValueError("Each requested region must retain a capture center.")
+    frames=[frustum_planes(x,y,h,v) for x,y in baseline]
+    cell_count=0
+    # Verify the full original estimated panorama extent, including
+    # outside the user-selected optical-center rectangles.
+    for direction,radius in region_cells([*regions,{"bounds":[-180,180,-90,90]}]):
+        cell_count+=1
+        if cell_count>24000:raise ValueError("Coverage proof exceeds review budget.")
+        def signed(i):
+            return min(sum(x*y for x,y in zip(plane,direction)) for plane in frames[i])
+        # A removed camera might intersect this entire cell only if all plane
+        # distances at its center are >= -radius. Some retained camera must
+        # then provably contain the *whole* cell. This is conservative, not
+        # merely preserving occupancy of a finite set of sample points.
+        if any(signed(i)>=-radius-1e-7 for i in removed) and not any(signed(i)>=radius+1e-7 for i in keep):
+            raise ValueError("Optimized route would lose estimated requested-area coverage.")
+    graph=[[] for _ in baseline]
+    for i,(x,y) in enumerate(baseline):
+        for j in range(i):
+            xx,yy=baseline[j]
+            # Conservative angular rectangular overlap proxy; preserves
+            # stitching components at the user's requested overlap threshold.
+            score=max(0.,1-abs(x-xx)/h)*max(0.,1-abs(y-yy)/v)
+            if score+1e-9>=o/100:graph[i].append(j);graph[j].append(i)
+    def component(start,allowed):
+        seen={start};queue=[start]
+        for i in queue:
+            for j in graph[i]:
+                if j in allowed and j not in seen:seen.add(j);queue.append(j)
+        return seen
+    remaining=set(range(n));all_nodes=remaining.copy()
+    while remaining:
+        group=component(next(iter(remaining)),all_nodes);remaining-=group
+        live=group&retained
+        if not live or component(next(iter(live)),live)!=live:
+            raise ValueError("Optimized route would disconnect an original overlap component.")
+    return tuple(baseline[i] for i in keep)
+
+
+def verify_union_waypoints(regions,baseline,waypoints,model):
+    """Verify a common-lattice route against the original per-region model."""
+    h,v,o=coverage_model(model)
+    if not isinstance(waypoints,list) or not 2<=len(waypoints)<=49:
+        raise ValueError("Union route needs 2–49 explicit unique capture points.")
+    if len(baseline)>225:
+        raise ValueError("Union proof exceeds review budget.")
+    def key(point):
+        return tuple(math.floor(value*1e6+.5) for value in point)
+    def contains(region,point):
+        x,y=point;yl,yh,tl,th=region["bounds"]
+        return yl-1e-8<=x<=yh+1e-8 and tl-1e-8<=y<=th+1e-8
+    points=[]
+    for q in waypoints:
+        if not isinstance(q,list) or len(q)!=2 or any(type(a) not in (int,float) or not math.isfinite(a) for a in q):
+            raise ValueError("Invalid union capture coordinate.")
+        x,y=q
+        if not -45<=x<=45 or not -40<=y<=40 or not any(contains(r,q) for r in regions):
+            raise ValueError("Capture point is outside the selected union or existing tested envelope.")
+        points.append((float(x),float(y)))
+    keys={key(q) for q in points}
+    if len(keys)!=len(points) or any(not any(contains(r,q) for q in points) for r in regions):
+        raise ValueError("Duplicate point or selected region lacks a capture center.")
+    missing=[q for q in baseline if key(q) not in keys]
+    if missing:
+        old=[frustum_planes(*q,h,v) for q in missing]
+        new=[frustum_planes(*q,h,v) for q in points]
+        cell_count=0
+        for direction,radius in region_cells([*regions,{"bounds":[-180,180,-90,90]}]):
+            cell_count+=1
+            if cell_count>24000:raise ValueError("Union coverage proof exceeds review budget.")
+            def signed(frame):
+                return min(sum(x*y for x,y in zip(p,direction)) for p in frame)
+            if any(signed(frame)>=-radius-1e-7 for frame in old) and not any(signed(frame)>=radius+1e-7 for frame in new):
+                raise ValueError("Union route would reduce the original estimated photo coverage.")
+    def adjacent(a,b):
+        return max(0.,1-abs(a[0]-b[0])/h)*max(0.,1-abs(a[1]-b[1])/v)+1e-9>=o/100
+    def components(items):
+        ids=[-1]*len(items);count=0
+        for i in range(len(items)):
+            if ids[i]>=0:continue
+            ids[i]=count;queue=[i]
+            for j in queue:
+                for k in range(len(items)):
+                    if ids[k]<0 and adjacent(items[j],items[k]):ids[k]=count;queue.append(k)
+            count+=1
+        return ids,count
+    orig,groups=components(baseline);new,_=components(points)
+    associated=[set() for _ in range(groups)]
+    for i,a in enumerate(baseline):
+        live={new[j] for j,b in enumerate(points) if adjacent(a,b)}
+        if not live:raise ValueError("Union route lost an original overlapping view.")
+        associated[orig[i]].update(live)
+    if any(len(v)!=1 for v in associated):
+        raise ValueError("Union route split an original overlap-connected group.")
+    return tuple(points)
+
+def regional_offsets(regions,keep=None,model=None,waypoints=None):
+    """Ordered union of finite, already-bounded rectangles; no exterior capture."""
+    if not isinstance(regions,list) or not 1<=len(regions)<=49:
+        raise ValueError("Expected 1–49 regions for an actual job.")
+    route=[]; seen=set()
+    for region in regions:
+        if not isinstance(region,dict) or set(region)!={"rows","cols","bounds"}:
+            raise ValueError("Invalid exact region shape.")
+        rows,cols,bounds=region["rows"],region["cols"],region["bounds"]
+        if (type(rows) is int and type(cols) is int and rows==cols==1 and
+            isinstance(bounds,list) and len(bounds)==4 and
+            all(type(v) in (int,float) and math.isfinite(v) for v in bounds) and
+            -45<=bounds[0]==bounds[1]<=45 and -40<=bounds[2]==bounds[3]<=40):
+            points=((float(bounds[0]),float(bounds[2])),)
+        else:
+            points=explicit_offsets(rows,cols,bounds)
+        for x,y in points:
+            key=(math.floor(x*1e6+0.5),math.floor(y*1e6+0.5))
+            if key not in seen:
+                seen.add(key);route.append((x,y))
+    if waypoints is not None:
+        if keep is not None:raise ValueError("Use union waypoints or kept indices, not both.")
+        return verify_union_waypoints(regions,route,waypoints,model)
+    if keep is not None:
+        return verify_optimized_regions(regions,route,keep,model)
+    if model is not None:raise ValueError("Model provided without optimized indices.")
+    if not 2<=len(route)<=49:
+        raise ValueError("Unique multi-region photographs must total 2–49; no automatic truncation.")
+    return tuple(route)
+
+
+def raw_components(bounds):
+    groups=[]
+    unseen=set(range(len(bounds)))
+    while unseen:
+        i=min(unseen);unseen.remove(i);idx=[i]
+        for j in idx:
+            a=bounds[j]
+            hits=[k for k in unseen if max(a[0],bounds[k][0])<=min(a[1],bounds[k][1])+1e-8 and max(a[2],bounds[k][2])<=min(a[3],bounds[k][3])+1e-8]
+            for k in hits:unseen.remove(k);idx.append(k)
+        groups.append([bounds[j] for j in idx])
+    return groups
+
+def area_union_cells(group):
+    """Partition each exact raw connected union; never fill its bounding box."""
+    def intervals(p,parts):
+        seq=sorted((a[0],a[1]) for a in parts if a[2]-1e-8<=p<=a[3]+1e-8)
+        out=[]
+        for lo,hi in seq:
+            if out and lo<=out[-1][1]+1e-8:out[-1][1]=max(out[-1][1],hi)
+            else:out.append([lo,hi])
+        return out
+    def cell(yl,yh,pl,ph):
+        y=(yl+yh)/2;p=(pl+ph)/2
+        co=1. if pl<=0<=ph else max(abs(math.cos(math.radians(pl))),abs(math.cos(math.radians(ph))))
+        radius=math.radians(math.hypot((yh-yl)*co/2,(ph-pl)/2))
+        return angle_vector(y,p),radius
+    def band(yl,yh,pl,ph):
+        n=max(1,math.ceil((yh-yl)/3));dx=(yh-yl)/n
+        for i in range(n):yield cell(yl+i*dx,yl+(i+1)*dx,pl,ph)
+    breaks=sorted({p for b in group for p in b[2:]})
+    for lo,hi in zip(breaks,breaks[1:]):
+        if hi<=lo:continue
+        n=max(1,math.ceil((hi-lo)/3));dp=(hi-lo)/n
+        for j in range(n):
+            p=lo+j*dp;q=p+dp
+            for yl,yh in intervals((p+q)/2,group):yield from band(yl,yh,p,q)
+    for yl,yh,pl,ph in group:
+        if pl==ph:yield from band(yl,yh,pl,ph)
+        # A vertical zero-width rectangle is already represented by interval
+        # partitioning except isolated vertical lines touching a boundary only.
+
+def verify_area_waypoints(regions,waypoints,model,large=False):
+    h,v,o=coverage_model(model)
+    if not isinstance(regions,list) or not 1<=len(regions)<=(512 if large else 64):
+        raise ValueError("Area route exceeds the applicable editing/proof budget.")
+    bounds=[]
+    for r in regions:
+        if not isinstance(r,dict) or set(r)!={"rows","cols","bounds"}:
+            raise ValueError("Invalid area stroke format.")
+        b=r["bounds"]
+        if not isinstance(b,list) or len(b)!=4 or any(type(x) not in (int,float) or not math.isfinite(x) for x in b):
+            raise ValueError("Invalid raw area bounds.")
+        yl,yh,pl,ph=b
+        if not -45<=yl<=yh<=45 or not -40<=pl<=ph<=40:
+            raise ValueError("Selected area exceeds the current real-tested coordinate envelope.")
+        bounds.append(b)
+    if not isinstance(waypoints,list) or not 2<=len(waypoints)<=(5000 if large else 49):
+        raise ValueError("Area route has invalid photo count or exceeds the finite proof budget.")
+    points=[];keys=set()
+    for q in waypoints:
+        if not isinstance(q,list) or len(q)!=2 or any(type(x) not in (int,float) or not math.isfinite(x) for x in q):
+            raise ValueError("Invalid area capture point.")
+        y,p=q
+        if not -45<=y<=45 or not -40<=p<=40 or not any(a[0]-1e-8<=y<=a[1]+1e-8 and a[2]-1e-8<=p<=a[3]+1e-8 for a in bounds):
+            raise ValueError("Capture point outside selected union or safe envelope.")
+        k=(math.floor(y*1e6+.5),math.floor(p*1e6+.5))
+        if k in keys:raise ValueError("Duplicate area capture point.")
+        keys.add(k);points.append((float(y),float(p)))
+    def adjacent(a,b):
+        return max(0.,1-abs(a[0]-b[0])/h)*max(0.,1-abs(a[1]-b[1])/v)+1e-9>=o/100
+    labels=[-1]*len(points);n=0
+    for i in range(len(points)):
+        if labels[i]>=0:continue
+        labels[i]=n;queue=[i]
+        for j in queue:
+            for k in range(len(points)):
+                if labels[k]<0 and adjacent(points[j],points[k]):labels[k]=n;queue.append(k)
+        n+=1
+    frames=[frustum_planes(*q,h,v) for q in points]
+    checks=0
+    for group in raw_components(bounds):
+        common=set(range(n))
+        for direction,radius in area_union_cells(group):
+            checks+=1
+            if checks>24000 or checks*len(points)>8000000:raise ValueError("Area coverage proof exceeds review budget; adjust lens/density, not selected geometry.")
+            live=set()
+            for i,planes in enumerate(frames):
+                if min(sum(x*y for x,y in zip(z,direction)) for z in planes)>=radius+1e-7:live.add(labels[i])
+            common&=live
+            if not common:raise ValueError("Area route does not prove full selected coverage and required overlap for one connected area.")
+    return tuple(points)
+
+def grid_config(rows=5,cols=5,yaw=45.,tilt=40.,speed=60.,bounds=None,regions=None,keep=None,model=None,waypoints=None,coverage=None,batch=None,checks=None):
+    if checks is None:checks={"repeat_precheck":True,"precise_recheck":True}
+    if not isinstance(checks,dict) or set(checks)!={"repeat_precheck","precise_recheck"} or any(type(x) is not bool for x in checks.values()):
+        raise ValueError("Invalid advanced capture verification options.")
+    checks=dict(checks)
+    if batch is not None and coverage!="area":raise ValueError("Batch capture needs the selected-area solver.")
     if type(speed) not in (int,float) or not math.isfinite(speed) or not 4<=speed<=60:
         raise ValueError("Calibrated effective speed target must be 4-60 deg/s; no native motor-speed guarantee.")
-    return {"rows":rows,"cols":cols,"yaw":float(yaw),"tilt":float(tilt),"speed":float(speed),
+    if coverage is not None:
+        if coverage!="area" or regions is None or waypoints is None or keep is not None or bounds is not None:raise ValueError("Invalid selected-area route format.")
+        offsets=verify_area_waypoints(regions,waypoints,model,large=batch is not None)
+        if batch is not None:
+            if not isinstance(batch,list) or len(batch)!=2 or any(type(i) is not int for i in batch):
+                raise ValueError("Invalid batch slice.")
+            start,end=batch
+            if not 0<=start<end<=len(offsets) or not 2<=end-start<=49:
+                raise ValueError("Batch must contain 2–49 consecutive points in full verified route.")
+            offsets=offsets[start:end]
+        return {"rows":None,"cols":None,"yaw":max(abs(x) for x,y in offsets),"tilt":max(abs(y) for x,y in offsets),"speed":float(speed),"checks":checks,"regions":regions,"keep":None,"model":model,"waypoints":waypoints,"coverage":coverage,"offsets":offsets}
+    if regions is not None:
+        if bounds is not None:raise ValueError("Either one exact rectangle or regions, not both.")
+        offsets=regional_offsets(regions,keep,model,waypoints)
+        return {"rows":None,"cols":None,"yaw":max(abs(x) for x,y in offsets),"tilt":max(abs(y) for x,y in offsets),"speed":float(speed),"checks":checks,"regions":regions,"keep":keep,"model":model,"waypoints":waypoints,"offsets":offsets}
+    if keep is not None or model is not None or waypoints is not None:raise ValueError("Optimization requires multiple-region format.")
+    if bounds is not None:
+        offsets=explicit_offsets(rows,cols,bounds)
+        return {"rows":rows,"cols":cols,"yaw":max(abs(bounds[0]),abs(bounds[1])),"tilt":max(abs(bounds[2]),abs(bounds[3])),"speed":float(speed),"checks":checks,"bounds":list(bounds),"offsets":offsets}
+    return {"rows":rows,"cols":cols,"yaw":float(yaw),"tilt":float(tilt),"speed":float(speed),"checks":checks,
             "offsets":grid_offsets(rows,cols,yaw,tilt)}
 
 SWEEP=grid_offsets()
@@ -79,9 +386,38 @@ def manual_nudge_reason(s):
     if s.get("playback") or s.get("media_mode") or s.get("media_state")=="listing" or s.get("downloads_active") or r.get("state")!="idle" or r.get("photo_busy") or r.get("storing"):
         return "相机忙碌"
     b=s.get("battery") or {};percent=b.get("percent");temp=b.get("temp")
-    if any(type(x) not in (int,float) or not math.isfinite(x) for x in (percent,temp)) or not 30<=percent<=100 or not 0<=temp<=50:
+    if any(type(x) not in (int,float) or not math.isfinite(x) for x in (percent,temp)) or not 20<=percent<=100 or not 0<=temp<55:
         return "电量或温度未满足启动保护"
     return None
+
+def manual_recenter_reason(s):
+    reason=manual_nudge_reason(s)
+    if reason:return reason
+    p=s.get("pocket") or {};g=p.get("gimbal") or {}
+    if p.get("facing")=="you":return "自拍方向：请先用原生180°切回朝前"
+    if p.get("facing")!="away" or s.get("capture_mode_name")!="Photo" or p.get("zoom")!=1.0:
+        return "需要朝前 Photo 1×"
+    if g.get("mode") not in ("follow","direction_lock"):return "当前云台模式无法核验回中"
+    a,b=g.get("pan"),g.get("tilt")
+    if any(type(x) not in (int,float) or not math.isfinite(x) for x in (a,b)) or abs(a)>50 or abs(b)>45:
+        return "当前位置超出已验证的原生回中范围"
+    return None
+
+
+def manual_flip_reason(s):
+    reason=manual_nudge_reason(s)
+    if reason:return reason
+    p=s.get("pocket") or {};g=p.get("gimbal") or {}
+    if p.get("facing") not in ("away","you"):return "等待相机朝向回报"
+    if g.get("mode") not in ("follow","direction_lock"):return "当前云台模式无法核验原生180°"
+    if p.get("facing")=="away":
+        a,b=g.get("pan"),g.get("tilt")
+        if any(type(x) not in (int,float) or not math.isfinite(x) for x in (a,b)) or abs(a)>50 or abs(b)>45:
+            return "请先让朝前相机回到普通姿态"
+    # Selfie is a native-facing state; numeric Euler angles near 180 degrees
+    # are not used as motor coordinates. An explicit flip may return to away.
+    return None
+
 
 class Abort(RuntimeError):
     pass
@@ -114,6 +450,71 @@ class LocalAPI:
         return result
 
 
+def default_osmo_download_root():
+    """Match standard upstream Osmo's platform Videos/DJI Osmo default.
+    Never trust a path supplied by the HTTP response as an arbitrary root."""
+    folder=None
+    if sys.platform=="win32":
+        import ctypes
+        with contextlib.suppress(Exception):
+            buf=ctypes.create_unicode_buffer(260)
+            if ctypes.windll.shell32.SHGetFolderPathW(None,0x000E,None,0,buf)==0:
+                folder=Path(buf.value)
+    elif sys.platform=="darwin":
+        folder=Path.home()/"Movies"
+    else:
+        import subprocess
+        with contextlib.suppress(Exception):
+            said=subprocess.run(["xdg-user-dir","VIDEOS"],capture_output=True,text=True,timeout=5).stdout.strip()
+            if said and Path(said)!=Path.home():folder=Path(said)
+    return (folder or Path.home()/"Videos")/"DJI Osmo"
+
+def safe_camera_label(label):
+    return bool(label and label.strip()) and all(ch.isalnum() or ch in "-_ " for ch in label)
+
+def verified_download_locations(supplied,root=ROOT,default_root=None):
+    """Only our project Photos or the standard Osmo Videos root (a single
+    camera subfolder). Copy standard downloads into a stable project folder
+    so old manifests and batch capture can find the exact originals."""
+    root=Path(root).resolve();project=(root/"Photos").resolve()
+    folder=Path(supplied).resolve()
+    if not project.is_relative_to(root):raise Abort("Project Photos resolves outside the project.")
+    def known(base):
+        return folder==base or (folder.parent==base and safe_camera_label(folder.name))
+    if known(project):return folder,folder
+    standard=Path(default_root if default_root is not None else default_osmo_download_root()).resolve()
+    if not known(standard):raise Abort("Download folder is not the project Photos directory or standard Osmo Videos folder.")
+    label=folder.name if folder!=standard else "camera"
+    dest=(project/"Osmo-default"/label).resolve()
+    if not dest.is_relative_to(project) or dest.parent!=(project/"Osmo-default").resolve():
+        raise Abort("Project import directory resolves outside the permitted location.")
+    return folder,dest
+
+def check_capture_destinations(folder,dest,items):
+    for f in items:
+        name=f["name"]
+        if Path(name).name!=name or "/" in name or "\\" in name:
+            raise Abort("Unexpected photo filename.")
+        for p in {folder/name,folder/(name+".part"),dest/name}:
+            if p.exists() or p.is_symlink():raise Abort("Local photo or partial file already exists; no automatic overwrite.")
+
+def copy_capture_originals(folder,dest,items):
+    """Copy exact original bytes with exclusive creation and digest check;
+    source remains in Osmo's normal folder. Return stable project folder."""
+    if folder==dest:return
+    dest.mkdir(parents=True,exist_ok=True)
+    if dest.resolve()!=dest:raise Abort("Project import directory changed.")
+    for f in items:
+        src=folder/f["name"];target=dest/f["name"]
+        if src.is_symlink() or src.resolve().parent!=folder or not src.is_file() or src.stat().st_size!=f["size"]:raise Abort("Source location or size changed before import.")
+        with src.open("rb") as source,target.open("xb") as output:
+            shutil.copyfileobj(source,output)
+        with src.open("rb") as source,target.open("rb") as output:
+            a=hashlib.file_digest(source,"sha256").hexdigest()
+            b=hashlib.file_digest(output,"sha256").hexdigest()
+        if a!=b or target.stat().st_size!=f["size"]:raise Abort("Copied photo differs from camera download.")
+        f["sha256"]=a
+
 class Sweep:
     def __init__(self, api, clock=time.monotonic, sleep=time.sleep, verbose=False,
                  fast_mode=False, profile=None, grid=None):
@@ -130,6 +531,7 @@ class Sweep:
         self.fast_mode=fast_mode
         self.profile=profile
         self.grid=grid_config(**(grid or {}))
+        self.checks=self.grid["checks"]
         self.sweep=self.grid["offsets"]
         self.speed_ceiling={"pan":1.0,"tilt":1.0}
         self.capture_deadline=None
@@ -137,6 +539,7 @@ class Sweep:
         self.latency_bound=0.04
         self.feedback_interval_bound=0.13
         self.calibration_records={}
+        self.directional_calibration=[]
         self.applied_gains={"pan":set(),"tilt":set()}
         self.started_motion = False
         self.shots = []
@@ -167,8 +570,6 @@ class Sweep:
             or not 0<=p<=100 or not 0<=t<=100):
             raise Abort("Battery or temperature telemetry missing/untrusted; stop.")
         self.trace("thermal",percent=p,temp_c=t,initial=not self.thermal_checks_started)
-        if not self.thermal_checks_started and (p<30 or t>50):
-            raise Abort(f"Thermal preflight requires >=30% battery and <=50 C; got {p}%/{t} C.")
         if p<20 or t>=55:
             raise Abort(f"Thermal stop: battery {p}% or temperature {t} C.")
         self.thermal_checks_started=True
@@ -346,10 +747,10 @@ class Sweep:
         self.sleep(0.25)
         return elapsed
 
-    def stable(self, settle_s=1.0):
+    def stable(self, settle_s=1.0, inspect=None):
         # 3+ samples for stopped intermediate motion; full 1s and 5+ samples
         # before calibration/shutter/recenter. Do NOT shorten shutter stability.
-        if settle_s not in (0.5, 1.0):
+        if settle_s not in (0.5, 1.0, 2.25):
             raise Abort("Invalid settling interval.")
         min_samples = 3 if settle_s==0.5 else 5
         deadline = self.clock()+5
@@ -358,6 +759,7 @@ class Sweep:
         samples = 0
         while self.clock()<deadline:
             a,b,_,_ = self.status()
+            if inspect is not None:inspect((a,b))
             if anchor is None or abs(a-anchor[0])>0.5 or abs(b-anchor[1])>0.5:
                 anchor=(a,b)
                 since=self.clock()
@@ -408,7 +810,7 @@ class Sweep:
     def camera_hash(self):
         return hashlib.sha256(self.address.encode("utf-8")).hexdigest()
 
-    def measure_gain(self,axis,gain,predicted_upper):
+    def measure_gain(self,axis,gain,predicted_upper,preferred_direction=None):
         idx=self.axis_index(axis)
         self.phase=f"calibrate-{axis}-{gain:g}"
         # A successfully completed prior calibration may recenter. Never do
@@ -424,7 +826,7 @@ class Sweep:
         self.trace("calibration-local-reference",pose=pose)
         held=pose[1-idx]
         sign=self.signs.get(axis)
-        desired=-1 if pose[idx]>0.5 else 1
+        desired=(preferred_direction if preferred_direction in (-1,1) else (-1 if pose[idx]>0.5 else 1))
         duration=PULSE if gain==SLOW_GAIN else (0.10 if gain==MEDIUM_GAIN else PULSE_MIN)
         # For first unknown-sign low pulse, test both directions' margin.
         command=gain if sign is None else gain*sign*desired
@@ -434,10 +836,41 @@ class Sweep:
             raise Abort("Calibration cannot safely guarantee watchdog stopping distance.")
         elapsed=self.pulse(axis,command,duration,expected=direction,reference=pose,
                            cross_reference=held,upper=predicted_upper)
-        after=self.stable()
+        def inspect_settled(value):
+            if abs(value[1-idx]-held)>CROSS_LIMIT or abs(value[idx]-pose[idx])>MAX_PULSE_TRAVEL:
+                raise Abort("Calibration excursion or cross-axis drift after release.")
+            if direction is not None and (value[idx]-pose[idx])*direction<-.35:
+                raise Abort("Calibration feedback reversed after release.")
+        after=self.stable(inspect=inspect_settled)
         delta=after[idx]-pose[idx]
-        if abs(after[1-idx]-held)>CROSS_LIMIT or not 0.4<=abs(delta)<=MAX_PULSE_TRAVEL:
-            raise Abort(f"Unreliable {axis} gain {gain} calibration ({delta:+.1f} deg); stopped.")
+        if abs(delta)<.4:
+            # Osmo standard gimbal() can return a reading up to two seconds
+            # old. First wait beyond that entire cache window with zero stick.
+            # No fake sensor clock and no immediate retry of a zero response.
+            self.trace("calibration-cache-observation",displacement_deg=delta)
+            after=self.stable(settle_s=2.25,inspect=inspect_settled)
+            delta=after[idx]-pose[idx]
+            if abs(delta)<.15:
+                raise Abort(f"No useful {axis} gain {gain} response after full cache observation ({delta:+.1f} deg); stopped.")
+            # A small but genuinely observed same-direction low-gain pulse
+            # may contribute once more to a cumulative measurable response.
+            # Never do this after true zero, wrong direction or high-gain trial.
+            if abs(delta)<.4 and gain==SLOW_GAIN:
+                confirmed=1 if delta>0 else -1
+                if direction is not None and confirmed!=direction:
+                    raise Abort("Small low-gain response was reversed.")
+                self.trace("calibration-cumulative-low",displacement_deg=delta)
+                second_start=after
+                extra=self.pulse(axis,command,duration,expected=confirmed,
+                    reference=second_start,cross_reference=held,upper=predicted_upper)
+                after=self.stable(settle_s=2.25,inspect=inspect_settled)
+                step=(after[idx]-second_start[idx])*confirmed
+                delta=after[idx]-pose[idx]
+                if step<.10-1e-8:raise Abort("No consistent second low-gain displacement; stopped.")
+                elapsed+=extra
+                duration*=2
+        if abs(after[1-idx]-held)>CROSS_LIMIT or not 0.4-1e-8<=abs(delta)<=MAX_PULSE_TRAVEL:
+            raise Abort(f"Unreliable {axis} gain {gain} cumulative calibration ({delta:+.1f} deg); stopped.")
         if sign is None:
             sign=1 if delta>0 else -1
             self.signs[axis]=sign
@@ -448,7 +881,7 @@ class Sweep:
         upper=max(speed*1.5,commanded_est*1.15)
         if speed>MAX_MEASURED_SPEED:
             raise Abort(f"Effective speed {speed:.1f} deg/s exceeds trial cap; no higher gain.")
-        rec={"gain":gain,"sign":sign,"displacement_deg":round(delta,4),
+        rec={"gain":gain,"sign":sign,"direction":1 if delta>0 else -1,"displacement_deg":round(delta,4),
              "commanded_s":duration,"elapsed_s":round(elapsed,4),
              "effective_deg_s":round(speed,4),"commanded_est_deg_s":round(commanded_est,4),
              "upper_deg_s":round(upper,4)}
@@ -475,6 +908,12 @@ class Sweep:
         if need_storage and (s.get("storage") or {}).get("shots_left",0)<len(self.sweep):
             raise Abort("Not enough available camera storage.")
         self.mode=mode
+        # A single cached sample is not enough to start another job after
+        # album recovery or manual handling. Observe across the full cache.
+        def inspect_start(pose):
+            if abs(pose[0])>30 or abs(pose[1])>15:
+                raise Abort("Starting attitude left the verified recenter region.")
+        self.stable(2.25,inspect=inspect_start)
         self.recenter()
         a,b,mode,s=self.status()
         if abs(a)>1.5 or abs(b)>1.5:
@@ -564,10 +1003,31 @@ class Sweep:
                     gain=float(old["gain"])
                     predicted=float(old["upper_deg_s"])*1.15
                     if gain==SLOW_GAIN: predicted=max(15,predicted)
-                    fresh=self.measure_gain(axis,gain,predicted)
-                    if fresh["sign"]!=old["sign"] or fresh["effective_deg_s"]>float(old["effective_deg_s"])*1.5+2:
-                        raise Abort("Camera response changed since reviewed calibration; stop before grid.")
-                    self.uppers[(axis,gain)]=max(self.uppers[(axis,gain)],float(old["upper_deg_s"]))
+                    # V8 records contain signed displacement, even if made
+                    # before the explicit direction field was introduced.
+                    old_delta=old.get("displacement_deg")
+                    if type(old_delta) not in (int,float) or not math.isfinite(old_delta) or abs(old_delta)<.4-1e-8:
+                        raise Abort("Reviewed calibration lacks a valid directional displacement.")
+                    old_direction=1 if old_delta>0 else -1
+                    # Revalidate the SAME previously measured direction,
+                    # rather than mistaking normal directional asymmetry for
+                    # an unexpected response change.
+                    fresh=self.measure_gain(axis,gain,predicted,preferred_direction=old_direction)
+                    if fresh["sign"]!=old["sign"] or fresh["direction"]!=old_direction or fresh["effective_deg_s"]>float(old["effective_deg_s"])*1.5+2:
+                        raise Abort("Same-direction camera response changed since reviewed calibration; stop before grid.")
+                    # No reviewed record exists for the other direction. Use
+                    # a conservative bounded center pulse and the actual
+                    # measured response, never assume symmetry or average it.
+                    # A normal/boost pulse must fit the 60deg/s watchdog reserve.
+                    other_upper=max(predicted,float(fresh["upper_deg_s"])*1.15,20. if gain==SLOW_GAIN else MAX_MEASURED_SPEED)
+                    other=self.measure_gain(axis,gain,other_upper,preferred_direction=-old_direction)
+                    if other["sign"]!=old["sign"] or other["direction"]!=-old_direction:
+                        raise Abort("Opposite direction did not confirm the same axis mapping.")
+                    self.directional_calibration.extend([{"axis":axis,**fresh},{"axis":axis,**other}])
+                    self.speeds[(axis,gain)]=max(float(fresh["effective_deg_s"]),float(other["effective_deg_s"]))
+                    self.uppers[(axis,gain)]=max(float(old["upper_deg_s"]),float(fresh["upper_deg_s"]),float(other["upper_deg_s"]))
+                    self.trace("directional-calibration-envelope",axis=axis,gain=gain,positive=next(v for v in (fresh,other) if v["direction"]>0),
+                               negative=next(v for v in (fresh,other) if v["direction"]<0),upper_deg_s=self.uppers[(axis,gain)])
                 fitting=[g for (a,g),v in self.speeds.items() if a==axis and v<=self.grid["speed"]]
                 if not fitting:raise Abort("Revalidated response exceeds speed preference even at lowest gain.")
                 self.speed_ceiling[axis]=max(fitting)
@@ -605,13 +1065,23 @@ class Sweep:
             return gain,upper
         return None
 
-    def continuous_leg(self,axis,target,held,*,low_only=False,max_gain=1.0):
+    def continuous_leg(self,axis,target,held,*,low_only=False,max_gain=1.0,reference=None):
         """Bounded one-axis closed-loop hold: start, renew with feedback,
         downshift only, release. The camera's 0.5s watchdog is never disabled.
         A single short low-speed correction is allowed only after settling
         safely; it is NOT an automatic retry of a failed command."""
         idx=self.axis_index(axis)
-        start=self.stable(settle_s=0.5)
+        # Reuse only an immediately preceding stable stop/start observation
+        # from this same move. A new live status still enforces every core
+        # check and must agree with the settled reference before motion.
+        if self.checks["repeat_precheck"] or reference is None:
+            start=self.stable(settle_s=0.5)
+        else:
+            a,b,_,_=self.status(request_timeout=MOTION_TIMEOUT)
+            start=(a,b)
+            if any(abs(x-y)>.5 for x,y in zip(start,reference)):
+                raise Abort("Pose changed since the confirmed settled reference; stopped before movement.")
+            self.trace("reuse-settled-precheck",axis=axis,pose=start)
         error=abs(target-start[idx])
         if error<=TOL:return start
         desired=1 if target>start[idx] else -1
@@ -750,16 +1220,16 @@ class Sweep:
                    elapsed_s=self.clock()-started)
         return settled
 
-    def move_axis(self,axis,target,held):
+    def move_axis(self,axis,target,held,reference=None):
         idx=self.axis_index(axis)
-        pose=self.continuous_leg(axis,target,held,max_gain=self.speed_ceiling[axis])
+        pose=self.continuous_leg(axis,target,held,max_gain=self.speed_ceiling[axis],reference=reference)
         error=abs(pose[idx]-target)
         if error>TOL:
             # A planned safety release is not failure. One more *lower-rate*
             # closed-loop leg is allowed; never rerun a failed command or
             # remove margins. The original error branches still abort instantly.
             self.trace("single-conservative-leg",axis=axis,error=error)
-            pose=self.continuous_leg(axis,target,held,low_only=error<=6,max_gain=min(MEDIUM_GAIN,self.speed_ceiling[axis]))
+            pose=self.continuous_leg(axis,target,held,low_only=error<=6,max_gain=min(MEDIUM_GAIN,self.speed_ceiling[axis]),reference=pose)
         if abs(pose[idx]-target)>TOL:
             raise Abort("Single low correction did not reach target; no shutter.")
         return pose
@@ -769,12 +1239,15 @@ class Sweep:
         # Move tilt once first while preserving current pan; then sweep pan
         # holding the requested row angle. At most one bounded correction.
         if abs(b-target_tilt)>TOL:
-            a,b=self.move_axis("tilt",target_tilt,a)
+            a,b=self.move_axis("tilt",target_tilt,a,reference=(a,b))
         if abs(a-target_pan)>TOL:
-            a,b=self.move_axis("pan",target_pan,target_tilt)
+            a,b=self.move_axis("pan",target_pan,target_tilt,reference=(a,b))
         if abs(b-target_tilt)>TOL:
-            a,b=self.move_axis("tilt",target_tilt,target_pan)
-        a,b=self.stable(settle_s=1.0)
+            a,b=self.move_axis("tilt",target_tilt,target_pan,reference=(a,b))
+        # Fast mode retains a real settled observation (>=0.5s, >=3
+        # status samples), the exact same angular tolerance and all guards.
+        # Strict mode collects the extra half second / two samples.
+        a,b=self.stable(settle_s=1.0 if self.checks["precise_recheck"] else 0.5)
         if abs(a-target_pan)>TOL or abs(b-target_tilt)>TOL:
             raise Abort("Pose drifted away from target before shutter; no shutter.")
         return a,b
@@ -834,6 +1307,84 @@ class Sweep:
             self.sleep(0.5)
         raise Abort(f"Live preview or original gimbal pose did not recover within 20s: {last_reason}. No motion or capture was started.")
 
+    def finish_gallery(self):
+        """Return to ordinary preview after verified downloads. Album transitions
+        can change or temporarily invalidate attitude. Observe first, never jog
+        toward a guessed center, and keep verified files even if recovery fails."""
+        self.phase="final-preview-recovery"
+        recovery={"ready":False,"last_reported":None,"recenter_attempted":False}
+        try:
+            self.api.post("/api/media/mode/off",timeout=3)
+            self.trace("final-gallery-exit-ack")
+            deadline=self.clock()+20
+            anchor=None
+            since=None
+            samples=0
+            waiting="no valid sample"
+            while self.clock()<deadline:
+                s=self.api.call("/api/status",timeout=3)
+                self.check_thermal(s)
+                if (s.get("active") or {}).get("address")!=self.address:
+                    raise Abort("Camera identity changed after downloads.")
+                p=s.get("pocket") or {};g=p.get("gimbal") or {}
+                a,b=g.get("pan"),g.get("tilt")
+                valid=all(type(x) in (int,float) and math.isfinite(x) for x in (a,b))
+                if valid:recovery["last_reported"]=[float(a),float(b)]
+                age=s.get("video_age")
+                record=s.get("record") or {}
+                ordinary=(s.get("fresh") is True and not s.get("playback")
+                          and not s.get("media_mode") and s.get("media_state")=="idle"
+                          and not s.get("downloads_active")
+                          and type(age) in (int,float) and math.isfinite(age) and 0<=age<=2
+                          and p.get("model_id")==33 and p.get("facing")=="away"
+                          and p.get("zoom")==1.0 and s.get("photo_mode") is True
+                          and s.get("capture_mode_name")=="Photo"
+                          and g.get("mode")==self.mode
+                          and record.get("state")=="idle" and not record.get("photo_busy")
+                          and not record.get("storing"))
+                safe=(valid and abs(a)<=50 and abs(b)<=45
+                      and abs(a)<=PAN_ABS_LIMIT and abs(b)<=TILT_ABS_LIMIT
+                      and abs(a-self.center)<=PAN_REL_LIMIT
+                      and abs(b-self.tilt)<=TILT_REL_LIMIT)
+                self.trace("final-preview-sample",ordinary=ordinary,
+                           pan=a if valid else None,tilt=b if valid else None,
+                           safe_recenter=bool(safe))
+                if not ordinary or not safe:
+                    waiting=("ordinary photo preview not ready" if not ordinary
+                             else "reported pose outside verified recenter region")
+                    anchor=None;since=None;samples=0
+                elif anchor is None or abs(a-anchor[0])>.5 or abs(b-anchor[1])>.5:
+                    anchor=(float(a),float(b));since=self.clock();samples=1
+                else:
+                    samples+=1
+                    if samples>=5 and self.clock()-since>=2.25:
+                        # Status checks still apply immediately before the
+                        # existing guarded firmware recenter, if needed.
+                        aa,bb,_,_=self.status()
+                        if abs(aa-anchor[0])>.5 or abs(bb-anchor[1])>.5:
+                            anchor=None;since=None;samples=0
+                        else:
+                            if abs(aa)>1.5 or abs(bb)>1.5:
+                                recovery["recenter_attempted"]=True
+                                self.recenter(end=True)
+                                self.phase="final-recenter-verification"
+                            def centered(pose):
+                                if abs(pose[0])>1.5 or abs(pose[1])>1.5:
+                                    raise Abort("Centered attitude lost after gallery.")
+                            final_pose=self.stable(2.25,inspect=centered)
+                            recovery.update(ready=True,last_reported=list(final_pose),reason="Ordinary preview and center verified.")
+                            self.trace("final-recovery-ready",pan=final_pose[0],tilt=final_pose[1])
+                            return recovery
+                self.sleep(.25)
+            raise Abort("Post-download preview recovery timed out: "+waiting)
+        except (Exception,KeyboardInterrupt) as exc:
+            # No retry or recovery motion after an uncertain/invalid state.
+            # File verification already succeeded; the capture manifest is
+            # returned normally with a separate readiness warning.
+            recovery["reason"]=str(exc) or type(exc).__name__
+            self.trace("final-recovery-pending",**recovery)
+            return recovery
+
     def photograph(self, target_pan,target_tilt):
         a,b = self.move(target_pan,target_tilt)
         print(f"Shot {len(self.shots)+1}/{len(self.sweep)} at pan {a:.1f}, tilt {b:.1f}", flush=True)
@@ -885,10 +1436,17 @@ class Sweep:
             t_guard=min(TILT_REL_LIMIT,TILT_ABS_LIMIT-abs(self.tilt))
             y_span=min(self.grid["yaw"],max(0.,y_guard-self.watchdog_reserve(self.uppers[("pan",SLOW_GAIN)])+TOL-0.75))
             t_span=min(self.grid["tilt"],max(0.,t_guard-self.watchdog_reserve(self.uppers[("tilt",SLOW_GAIN)])+TOL-0.75))
-            if (self.grid["yaw"] and y_span<self.grid["yaw"]*.70) or (self.grid["tilt"] and t_span<self.grid["tilt"]*.67):
-                raise Abort("Calibrated stopping margin cannot cover requested grid; reduce range.")
-            try:self.plan=grid_offsets(self.grid["rows"],self.grid["cols"],y_span,t_span)
-            except ValueError as exc:raise Abort("Actual safe span cannot maintain requested grid spacing: "+str(exc))
+            if self.grid.get("bounds") is not None or self.grid.get("regions") is not None:
+                # Explicit ROI is exact: never silently move or resize the requested grid.
+                # Reject after conservative calibrated margin validation, before any shutter.
+                if y_span+1e-9<self.grid["yaw"] or t_span+1e-9<self.grid["tilt"]:
+                    raise Abort("Explicit range is outside the measured stopping margin. Narrow the range; no photos taken.")
+                self.plan=self.sweep
+            else:
+                if (self.grid["yaw"] and y_span<self.grid["yaw"]*.70) or (self.grid["tilt"] and t_span<self.grid["tilt"]*.67):
+                    raise Abort("Calibrated stopping margin cannot cover requested grid; reduce range.")
+                try:self.plan=grid_offsets(self.grid["rows"],self.grid["cols"],y_span,t_span)
+                except ValueError as exc:raise Abort("Actual safe span cannot maintain requested grid spacing: "+str(exc))
             self.trace("safe-grid-span",yaw_span=y_span,tilt_span=t_span,targets=self.plan,
                        requested={k:v for k,v in self.grid.items() if k!="offsets"})
             print(f"SAFE GRID PLAN: yaw +/-{y_span:.2f}deg; tilt +/-{t_span:.2f}deg; {len(self.plan)} shots",flush=True)
@@ -918,12 +1476,13 @@ class Sweep:
         if not all(f.get("stamp") for f in jpgs) or len({f["stamp"] for f in jpgs})!=len(self.sweep):
             raise Abort("Ambiguous photo chronology; no automatic download.")
         folder=Path(final["folder"])
-        if verify_local and not folder.resolve().is_relative_to((ROOT/"Photos").resolve()):
-            raise Abort("Download folder is outside the known Pocket360 directory.")
+        destination=folder
+        if verify_local:folder,destination=verified_download_locations(folder)
         items=[{k:f[k] for k in ("storage","path","name","size")} for f in jpgs]
         for f in items:
             if Path(f["name"]).name!=f["name"] or "/" in f["name"] or "\\" in f["name"]:
                 raise Abort("Unexpected photo filename.")
+        if verify_local:check_capture_destinations(folder,destination,items)
         self.thermal_poll()
         queued=self.api.post("/api/media/download",{"items":items})
         if queued.get("queued")!=len(self.sweep):
@@ -941,13 +1500,18 @@ class Sweep:
                 # Verify bytes on disk without viewing or decoding any photos.
                 if not verify_local or all((folder/f["name"]).is_file() and (folder/f["name"]).stat().st_size==f["size"]
                                            for f in items):
+                    if verify_local:
+                        copy_capture_originals(folder,destination,items)
                     for shot,f in zip(self.shots,items): shot.update(f)
-                    return {"folder":str(folder),"photos":self.shots,
+                    result={"folder":str(destination),"source_download_folder":str(folder),"photos":self.shots,
                             "grid":{"rows":self.grid["rows"],"cols":self.grid["cols"],
                                     "requested_yaw_half_deg":self.grid["yaw"],"requested_pitch_half_deg":self.grid["tilt"],
                                     "planned_yaw_half_deg":y_span,"planned_pitch_half_deg":t_span,
+                                    "requested_bounds_deg":self.grid.get("bounds"), "requested_regions":self.grid.get("regions"), "coverage_mode":self.grid.get("coverage"), "kept_indices":self.grid.get("keep"), "coverage_model":self.grid.get("model"), "planned_offsets_deg":self.plan,
                                     "speed_target_deg_s":self.grid["speed"],
-                                    "speed_gain_ceiling":self.speed_ceiling}}
+                                    "speed_gain_ceiling":self.speed_ceiling,"verification_options":self.checks,"directional_calibration":self.directional_calibration}}
+                    result["camera_recovery"]=self.finish_gallery()
+                    return result
             self.sleep(0.5)
         raise Abort("Download confirmation timed out; originals remain on camera.")
 
@@ -1070,6 +1634,8 @@ class Fake:
         elif p=="/api/media/download":
             self.queued=payload["items"]
             return {"ok":True,"queued":len(self.queued)}
+        elif p=="/api/media/mode/off":
+            return {"ok":True}
         else: raise AssertionError(p)
         return {"ok":True}
 
@@ -1209,9 +1775,32 @@ def main():
     parser.add_argument("--cols",type=int,default=5)
     parser.add_argument("--yaw",type=float,default=45.,help="centered half-range degrees")
     parser.add_argument("--tilt",type=float,default=40.,help="centered half-range degrees")
+    parser.add_argument("--union-json",help="precise union waypoints and estimated lens model")
+    parser.add_argument("--optimization-json",help="reviewed keep indices and estimated lens model")
+    parser.add_argument("--regions-json",help="explicit region list; only validated recentered envelope")
+    parser.add_argument("--bounds",nargs=4,type=float,metavar=("Y_MIN","Y_MAX","P_MIN","P_MAX"),help="exact recentered rectangle, requires the existing safe envelope")
     parser.add_argument("--speed",type=float,default=60.,help="calibrated effective speed preference, not motor guarantee")
+    parser.add_argument("--reuse-settled-precheck",action="store_true",help="reuse immediately verified settled pose; still require a new valid status before motion")
+    parser.add_argument("--short-angle-recheck",action="store_true",help="use 0.5s settled window instead of optional extra 0.5s, same target tolerance")
     args=parser.parse_args()
-    params={"rows":args.rows,"cols":args.cols,"yaw":args.yaw,"tilt":args.tilt,"speed":args.speed}
+    params={"rows":args.rows,"cols":args.cols,"yaw":args.yaw,"tilt":args.tilt,"speed":args.speed,"checks":{"repeat_precheck":not args.reuse_settled_precheck,"precise_recheck":not args.short_angle_recheck}}
+    if args.bounds is not None:params["bounds"]=args.bounds
+    if args.regions_json is not None:
+        try:params["regions"]=json.loads(args.regions_json)
+        except ValueError:parser.error("--regions-json is not valid JSON")
+    if args.optimization_json is not None:
+        try:
+            opt=json.loads(args.optimization_json)
+            if not isinstance(opt,dict) or set(opt)!={"keep","model"}:raise ValueError()
+            params.update(opt)
+        except ValueError:parser.error("--optimization-json must contain keep and model")
+    if args.union_json is not None:
+        if args.optimization_json is not None:parser.error("Use one route format.")
+        try:
+            opt=json.loads(args.union_json)
+            if not isinstance(opt,dict) or set(opt) not in ({"waypoints","model"},{"waypoints","model","coverage"}):raise ValueError()
+            params.update(opt)
+        except ValueError:parser.error("--union-json must contain waypoints and model")
     try:validated=grid_config(**params)
     except ValueError as e:parser.error(str(e))
     if args.self_test: self_test();return 0

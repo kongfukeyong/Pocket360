@@ -2,58 +2,237 @@
 :root{--paper:#f8f8f5;--white:#fff;--ink:#202326;--muted:#73767a;--line:#dfe1de;--orange:#ef681d;--dim:#ecebe7;--mono:Consolas,"Microsoft YaHei",monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}button,select{font:inherit}button:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:2px}button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;cursor:pointer;border-radius:2px}button:hover:not(:disabled){border-color:var(--orange);color:var(--orange)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--orange);color:#fff;border-color:var(--orange);font-weight:600}button.primary:hover:not(:disabled){color:#fff;background:#d65a18}select{background:#fff;border:1px solid var(--line);padding:8px;max-width:100%;border-radius:2px;color:var(--ink)}
 header{height:76px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:16px}.brand{display:flex;align-items:center;gap:15px}.mark{width:44px;height:44px;border:1px solid var(--orange);position:relative;display:grid;place-items:center}.mark:before,.mark:after{content:"";position:absolute;width:26px;height:1px;background:var(--orange);transform:rotate(45deg)}.mark:after{transform:rotate(-45deg)}.mark span{width:18px;height:18px;border:2px solid var(--orange);border-radius:50%;background:white;z-index:1}.title{font-weight:700;font-size:21px;letter-spacing:-.5px}.sub{font:11px var(--mono);color:var(--muted);letter-spacing:1.5px}.header-right{display:flex;gap:18px;align-items:center;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b5b7b4;margin-right:6px}.dot.on{background:var(--orange);box-shadow:0 0 0 3px #fce6d7}
-main{max-width:1720px;margin:0 auto;padding:24px 30px}.eyebrow{font:11px var(--mono);color:var(--orange);letter-spacing:1.4px;font-weight:600}.title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.title-row h1{margin:0;font-size:22px;font-weight:650}.title-row small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(520px,1.4fr);gap:16px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 15px;gap:12px}.panel-title{font-weight:650;font-size:15px}.panel-head .tag{font:10px var(--mono);color:var(--muted);letter-spacing:1px}.camview{aspect-ratio:16/9;background-color:#f4f4f1;background-image:radial-gradient(#d9dad6 .7px,transparent .8px);background-size:14px 14px;position:relative;display:grid;place-items:center;overflow:hidden}.camview img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#151617}.placeholder{text-align:center;color:#666}.placeholder svg{width:56px;height:56px;display:block;margin:0 auto 12px;stroke:#888;fill:none;stroke-width:1}.placeholder b{font-size:15px;color:#34373a}.crosshair{position:absolute;inset:10px;pointer-events:none;border:1px solid #aaa4}.camview .live{position:absolute;left:14px;top:12px;background:#fff;padding:4px 7px;font:10px var(--mono);letter-spacing:.8px;color:var(--muted);z-index:1}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}.metric{padding:12px 10px;border-right:1px solid var(--line);min-width:0}.metric:last-child{border-right:none}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{font:600 17px var(--mono);display:block;margin-top:4px;overflow-wrap:anywhere}.info{padding:12px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}.statusline{font-size:12px;line-height:1.5;padding:0 14px 12px;color:var(--muted)}.pano{height:clamp(360px,46vh,590px);background:#16191b;position:relative}#viewer{height:100%;width:100%}.pano-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}.version-select{flex:1;min-width:195px}.pano-toolbar select{width:100%}.meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:12px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.meta b{color:var(--ink);font:600 13px var(--mono)}.badge{border:1px solid var(--line);padding:3px 7px;color:var(--muted);font-size:11px;white-space:nowrap}.badge.good{border-color:#f1b28d;color:var(--orange)}.badge.no{color:#a65f3c}.statusbar{border-top:1px solid var(--line);padding:10px 14px;color:var(--muted);font-size:12px}.bottom{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(520px,1.4fr);gap:16px;margin-top:16px}.task{padding:14px 15px}.task-top{display:flex;justify-content:space-between;align-items:baseline}.task-count{font:700 24px var(--mono);color:var(--ink)}.task-count small{font-size:14px;color:var(--muted);font-weight:400}.grid{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:14px 0}.grid i{height:8px;background:#e4e5e1}.grid i.done{background:var(--orange)}.steps{list-style:none;padding:0;margin:0;display:flex;gap:0;overflow-x:auto}.steps li{display:flex;align-items:center;min-width:100px;flex:1;border-top:2px solid var(--line);padding:9px 10px 0;color:var(--muted);font-size:11px;position:relative}.steps li.done{border-color:var(--orange);color:var(--ink)}.steps li.active{border-color:var(--orange);color:var(--orange);font-weight:700}.steps li span{font:10px var(--mono);margin-right:6px}.job-message{padding:10px 0 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.log{margin:0;border-top:1px solid var(--line);background:#f5f5f3;padding:10px 14px;max-height:100px;overflow:auto;color:#555;font:10px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.foot{display:flex;justify-content:space-between;margin-top:18px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}.manual-pad{display:grid;grid-template-columns:repeat(3,minmax(66px,88px));grid-template-rows:42px 42px 42px;gap:4px;justify-content:center;padding:12px;border-top:1px solid var(--line)}.manual-pad button{font:600 19px var(--mono);padding:2px}.manual-pad small{display:block;font:10px "Microsoft YaHei",sans-serif;color:var(--muted)}#pitch-up{grid-area:1/2}#pan-left{grid-area:2/1}#recenter{grid-area:2/2;border-color:var(--orange);color:var(--orange)}#pan-right{grid-area:2/3}#pitch-down{grid-area:3/2}.hide{display:none!important}.hint{font-size:12px;color:var(--muted)}@media(max-width:1050px){.layout,.bottom{grid-template-columns:1fr}main{padding:18px}.pano{height:440px}.header-right{gap:8px}}@media(max-width:550px){header{padding:0 15px;height:64px}.title{font-size:18px}.header-right .local{display:none}.pano{height:340px}.title-row small{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.header-right{font-size:10px}.task-count{font-size:20px}}
-</style></head><body data-state="loading"><header><div class="brand"><div class="mark"><span></span></div><div><div class="title">Pocket<span style="color:var(--orange)">360</span></div><div class="sub">PANORAMA CONTROL / 本机控制台</div></div></div><div class="header-right"><span class="local">LOCAL / 127.0.0.1</span><span><i id="dot" class="dot"></i><b id="connection">连接状态检测中</b></span></div></header>
+main{max-width:1720px;margin:0 auto;padding:24px 30px}.eyebrow{font:11px var(--mono);color:var(--orange);letter-spacing:1.4px;font-weight:600}.title-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.title-row h1{margin:0;font-size:22px;font-weight:650}.title-row small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(520px,1.4fr);gap:16px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 15px;gap:12px}.panel-title{font-weight:650;font-size:15px}.panel-head .tag{font:10px var(--mono);color:var(--muted);letter-spacing:1px}.camview{aspect-ratio:16/9;background-color:#f4f4f1;background-image:radial-gradient(#d9dad6 .7px,transparent .8px);background-size:14px 14px;position:relative;display:grid;place-items:center;overflow:hidden}.camview img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#151617}.placeholder{text-align:center;color:#666}.placeholder svg{width:56px;height:56px;display:block;margin:0 auto 12px;stroke:#888;fill:none;stroke-width:1}.placeholder b{font-size:15px;color:#34373a}.crosshair{position:absolute;inset:10px;pointer-events:none;border:1px solid #aaa4}.camview .live{position:absolute;left:14px;top:12px;background:#fff;padding:4px 7px;font:10px var(--mono);letter-spacing:.8px;color:var(--muted);z-index:1}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}.metric{padding:12px 10px;border-right:1px solid var(--line);min-width:0}.metric:last-child{border-right:none}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{font:600 17px var(--mono);display:block;margin-top:4px;overflow-wrap:anywhere}.info{padding:12px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}.statusline{font-size:12px;line-height:1.5;padding:0 14px 12px;color:var(--muted)}.pano{height:clamp(360px,46vh,590px);background:#16191b;position:relative}#viewer{height:100%;width:100%}.pano-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap}.version-select{flex:1;min-width:195px}.pano-toolbar select{width:100%}.meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:12px 15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.meta b{color:var(--ink);font:600 13px var(--mono)}.badge{border:1px solid var(--line);padding:3px 7px;color:var(--muted);font-size:11px;white-space:nowrap}.badge.good{border-color:#f1b28d;color:var(--orange)}.badge.no{color:#a65f3c}.statusbar{border-top:1px solid var(--line);padding:10px 14px;color:var(--muted);font-size:12px}.bottom{display:grid;grid-template-columns:minmax(300px,0.85fr) minmax(520px,1.4fr);gap:16px;margin-top:16px}.task{padding:14px 15px}.task-top{display:flex;justify-content:space-between;align-items:baseline}.task-count{font:700 24px var(--mono);color:var(--ink)}.task-count small{font-size:14px;color:var(--muted);font-weight:400}.grid{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:14px 0}.grid i{height:8px;background:#e4e5e1}.grid i.done{background:var(--orange)}.steps{list-style:none;padding:0;margin:0;display:flex;gap:0;overflow-x:auto}.steps li{display:flex;align-items:center;min-width:100px;flex:1;border-top:2px solid var(--line);padding:9px 10px 0;color:var(--muted);font-size:11px;position:relative}.steps li.done{border-color:var(--orange);color:var(--ink)}.steps li.active{border-color:var(--orange);color:var(--orange);font-weight:700}.steps li span{font:10px var(--mono);margin-right:6px}.job-message{padding:10px 0 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.log{margin:0;border-top:1px solid var(--line);background:#f5f5f3;padding:10px 14px;max-height:100px;overflow:auto;color:#555;font:10px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}.foot{display:flex;justify-content:space-between;margin-top:18px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}.manual-pad{display:grid;grid-template-columns:repeat(3,minmax(66px,88px));grid-template-rows:42px 42px 42px;gap:4px;justify-content:center;padding:12px;border-top:1px solid var(--line)}.manual-pad button.held{background:var(--orange);color:#fff}.manual-pad button.held small{color:#fff}.manual-pad button{font:600 19px var(--mono);padding:2px}.manual-pad small{display:block;font:10px "Microsoft YaHei",sans-serif;color:var(--muted)}#pitch-up{grid-area:1/2}#pan-left{grid-area:2/1}#recenter{grid-area:2/2;border-color:var(--orange);color:var(--orange)}#pan-right{grid-area:2/3}#pitch-down{grid-area:3/2}#flip{grid-area:3/3;border-color:var(--line);font-size:15px}.hide{display:none!important}.hint{font-size:12px;color:var(--muted)}@media(max-width:1050px){.layout,.bottom{grid-template-columns:1fr}main{padding:18px}.pano{height:440px}.header-right{gap:8px}}@media(max-width:550px){header{padding:0 15px;height:64px}.title{font-size:18px}.header-right .local{display:none}.pano{height:340px}.title-row small{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.header-right{font-size:10px}.task-count{font-size:20px}}
+.sphere-stack{display:grid;gap:16px;min-width:0}.sphere-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sphere-tools button{padding:5px 9px;font-size:11px}.sphere-tools .sel{border-color:var(--orange);color:var(--orange);background:#fff7ee}.sphere-stage{height:clamp(210px,29vh,315px);position:relative;background:#f6f6f3;overflow:hidden}.sphere-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}.sphere-stage small{position:absolute;left:10px;top:10px;color:#686e73;background:#fff9;padding:4px 7px;border-radius:2px;pointer-events:none;font-size:11px}.sphere-stage .sphere-axis{left:auto;top:auto;bottom:8px;right:8px}.sphere-meta{padding:9px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.sphere-meta b{color:var(--ink)}.sphere-settings{border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;font-size:12px}.sphere-settings label{display:flex;align-items:center;gap:5px}.sphere-settings input{width:66px}.sphere-key{display:inline-block;width:9px;height:9px;margin-right:4px;background:#ef681d;vertical-align:middle}.sphere-key.grey{background:#cfd6da}.sphere-key.light{background:#ffe3cf}.sphere-key.cover{background:#b9d5e6}#sp-fps[hidden],#sp-select-all[hidden]{display:none}#sp-select-all{border-color:var(--orange);color:#fff;background:var(--orange);font-weight:600}#sp-select-all:disabled{opacity:.5}.sp-zoom-group{position:absolute;bottom:10px;left:10px;display:flex;align-items:center;border-radius:5px;border:1px solid #ddd;background:#fffffff0;z-index:3}.sp-zoom-group button{margin:0;border:0;background:transparent;color:#353b40;padding:3px 8px;min-height:30px;min-width:30px;font:600 13px/1.2 system-ui;cursor:pointer}.sp-zoom-group button:hover,.sp-zoom-group button:focus-visible{color:#bd4b10;background:#fff2e7}.sp-zoom-group #sp-zoom-level{font-variant-numeric:tabular-nums;min-width:48px;font-size:11px;border-left:1px solid #ddd;border-right:1px solid #ddd}.sp-raw-inputs input{width:70px}.sp-region-bar[hidden]{display:none}#sp-calc{border:1px solid #e76e27;color:#a74108;background:#fff1e5;white-space:nowrap;font-weight:600;flex:none}#sp-calc:disabled{opacity:.52}#sp-restore[hidden],#sp-import-file[hidden]{display:none}#sp-target-count{width:78px}#sphere-panel:fullscreen .sp-region-bar,#sphere-panel.sp-viewport .sp-region-bar{height:45px;min-height:45px;max-height:45px;box-sizing:border-box;flex-wrap:nowrap;overflow:hidden}#sphere-panel:fullscreen #sp-regions,#sphere-panel.sp-viewport #sp-regions{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap}#sphere-panel:fullscreen .sp-chip,#sphere-panel.sp-viewport .sp-chip{flex:none}#sphere-panel:fullscreen #sp-regions-hint,#sphere-panel.sp-viewport #sp-regions-hint{display:none}#sphere-panel:fullscreen .sphere-meta,#sphere-panel.sp-viewport .sphere-meta{min-height:35px;height:35px;box-sizing:border-box;flex-wrap:nowrap;overflow:hidden;align-items:center}#sphere-panel:fullscreen #sp-summary,#sphere-panel.sp-viewport #sp-summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}#sphere-panel:fullscreen .sphere-note,#sphere-panel.sp-viewport .sphere-note{min-height:38px;height:38px;box-sizing:border-box;overflow:hidden;line-height:13px}.sp-region-bar{gap:7px;font-size:11px;max-height:96px;overflow:auto;flex-shrink:0}#sp-regions{display:flex;gap:5px;flex-wrap:wrap}.sp-chip{display:inline-flex;border:1px solid #ebd4c0;background:#fff7ee;border-radius:3px}.sp-chip.active{border-color:#ef681d;box-shadow:0 0 0 1px #ef681d}.sp-chip button{padding:4px 7px;border:none;background:transparent;font-size:11px}.sp-chip button+button{border-left:1px solid #ebd4c0}.sp-chip button+button:hover{background:#ffd9bd;color:#813008}.sphere-settings button.sel{border-color:var(--orange);color:var(--orange);background:#fff7ee}.sp-raw-inputs[hidden],#sp-free-left[hidden],#sp-lens[hidden]{display:none}#sphere-panel:fullscreen .sp-raw-inputs,#sphere-panel.sp-viewport .sp-raw-inputs{flex-shrink:0}.sphere-tools{row-gap:4px}#sp-legacy{color:#555}.sp-reticle{display:none;position:absolute;top:50%;left:50%;width:13px;height:13px;transform:translate(-50%,-50%);z-index:4;pointer-events:none;filter:drop-shadow(0 0 1px white)}.sp-reticle:before,.sp-reticle:after{content:"";position:absolute;background:#a84411}.sp-reticle:before{width:13px;height:1px;top:6px}.sp-reticle:after{width:1px;height:13px;left:6px}.sp-locked .sp-reticle{display:block}.sp-locked .sp-zoom-group{pointer-events:none;opacity:.72}#sphere-panel:fullscreen,#sphere-panel.sp-viewport{box-sizing:border-box;height:100dvh}.sphere-pick-box{position:absolute;display:none;pointer-events:none;border:1.5px dashed #fff;background:#ef681d22;outline:1px solid #b94c15;z-index:2}#sphere-panel:fullscreen,#sphere-panel.sp-viewport{display:flex;flex-direction:column;width:100%;height:100%;background:#fff;overflow:hidden}#sphere-panel.sp-viewport{position:fixed;inset:0;z-index:9999}#sphere-panel:fullscreen .sphere-stage,#sphere-panel.sp-viewport .sphere-stage{flex:1;height:auto;min-height:0}#sphere-panel:fullscreen canvas,#sphere-panel.sp-viewport canvas{width:100%;height:100%}#sphere-panel:fullscreen .sphere-settings,#sphere-panel:fullscreen .sphere-note,#sphere-panel.sp-viewport .sphere-settings,#sphere-panel.sp-viewport .sphere-note{flex-shrink:0}#sphere-panel:fullscreen .panel-head,#sphere-panel.sp-viewport .panel-head{flex-shrink:0}.sphere-note{padding:7px 14px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}@media(max-width:550px){.sphere-stage{height:240px}.sphere-meta{gap:6px}.sphere-tools{gap:4px}}</style></head><body data-state="loading"><header><div class="brand"><div class="mark"><span></span></div><div><div class="title">Pocket<span style="color:var(--orange)">360</span></div><div class="sub">PANORAMA CONTROL / 本机控制台</div></div></div><div class="header-right"><span class="local">LOCAL / 127.0.0.1</span><span><i id="dot" class="dot"></i><b id="connection">连接状态检测中</b></span></div></header>
 <main><div class="title-row"><div><div class="eyebrow">01 / LIVE WORKSPACE</div><h1>全景采集与合成</h1></div></div>
-<section class="layout"><article class="panel"><div class="panel-head"><span class="panel-title">相机画面</span><span class="tag">POCKET 4 / LIVE</span></div>
+<section class="layout"><div class="sphere-stack" id="capture-stack"><article class="panel"><div class="panel-head"><span class="panel-title">相机画面</span><span class="tag">POCKET 4 / LIVE</span></div>
 <div class="camview"><div class="crosshair"></div><div class="live" id="live-label">● OFFLINE</div><div class="placeholder" id="cam-placeholder"><svg viewBox="0 0 64 64"><rect x="8" y="15" width="48" height="34" rx="2"/><circle cx="32" cy="32" r="10"/><path d="M21 15l4-6h14l4 6M8 23h48M8 43h48"/></svg><b>相机未连接</b><div>连接后自动显示本机实时预览</div></div><img id="frame" class="hide" alt="相机实时预览"></div>
 <div class="metrics"><div class="metric"><span>电量 / BAT</span><b id="bat">—</b></div><div class="metric"><span>温度 / TEMP</span><b id="temp">—</b></div><div class="metric"><span>水平 / YAW</span><b id="yaw">—</b></div><div class="metric"><span>俯仰 / PITCH</span><b id="pitch">—</b></div></div>
 <div class="info" id="cam-info">曝光 — · 白平衡 — · 模式 —</div>
-<div class="manual-pad"><button id="pitch-up" disabled title="上仰 · 短脉冲">↑<small>轻推</small></button><button id="pan-left" disabled title="左转 · 短脉冲">←<small>轻推</small></button><button id="recenter" disabled>◎<small>回正</small></button><button id="pan-right" disabled title="右转 · 短脉冲">→<small>轻推</small></button><button id="pitch-down" disabled title="下俯 · 短脉冲">↓<small>轻推</small></button></div><div class="statusline" id="manual-status">当前俯仰 —</div><div class="statusline" id="manual-action-message" role="status" aria-live="polite" hidden></div>
+<div class="manual-pad"><button id="pitch-up" disabled title="上仰 · 按住，Shift加速">↑<small>按住</small></button><button id="pan-left" disabled title="左转 · 按住，Shift加速">←<small>按住</small></button><button id="recenter" disabled>◎<small>回正</small></button><button id="pan-right" disabled title="右转 · 按住，Shift加速">→<small>按住</small></button><button id="pitch-down" disabled title="下俯 · 按住，Shift加速">↓<small>按住</small></button><button id="flip" disabled title="原生180°转向">180°<small>翻转</small></button></div><div class="statusline" id="manual-status">当前俯仰 —</div><div class="statusline" id="manual-action-message" role="status" aria-live="polite" hidden></div>
 <div class="actions"><button id="open-osmo" onclick="window.open('http://127.0.0.1:8091/','_blank','noopener')">打开原相机界面 ↗</button></div><div id="capture-plan" style="padding:12px 15px;border-top:1px solid var(--line)">
 <div class="eyebrow">采集计划 / CUSTOM</div><div class="plan-fields" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0">
-<label>行数 <input id="rows" value="5" type="number" min="1" max="9" step="1"></label>
+<div id="sp-free-left" hidden style="grid-column:1/-1;padding:6px;border-left:3px solid #ef681d;background:#fff7ee;font-size:12px"></div><label>行数 <input id="rows" value="5" type="number" min="1" max="9" step="1"></label>
 <label>列数 <input id="cols" value="5" type="number" min="1" max="9" step="1"></label>
 <label>水平 ±° <input id="yaw-span" value="45" type="number" min="0" max="45" step="0.5"></label>
 <label>俯仰 ±° <input id="tilt-span" value="40" type="number" min="0" max="40" step="0.5"></label>
-<label>速度目标 °/s <input id="speed-target" value="60" type="number" min="4" max="60" step="1"></label>
-<button id="reset-plan">恢复默认</button></div><div id="plan-summary" class="statusline" aria-live="polite"></div>
+<label>速度目标 °/s <input id="speed-target" value="60" type="number" min="4" max="180" step="1"></label>
+<button id="reset-plan">恢复默认</button></div><details id="capture-advanced" style="margin:4px 0 10px;padding:7px 0;border-bottom:1px solid var(--line)"><summary style="cursor:pointer;font-size:12px;color:var(--muted)">高级拍摄设置</summary><div style="display:grid;gap:6px;margin-top:9px;font-size:12px"><label style="display:flex;align-items:center;gap:8px"><input id="repeat-precheck" type="checkbox" checked> 拍前重复验证 <span style="color:var(--muted)">关闭后复用刚确认的稳定姿态</span></label><label style="display:flex;align-items:center;gap:8px"><input id="precise-recheck" type="checkbox" checked> 精确角度复核 <span style="color:var(--muted)">关闭后缩短额外稳定等待</span></label><div id="photo-options" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px"><label>曝光 <select id="photo-exposure"><option value="lock">锁定当前测光</option><option value="auto">自动曝光</option><option value="manual">手动曝光</option></select></label><label>白平衡 <select id="photo-wb"><option value="lock">锁定当前白平衡</option><option value="auto">自动</option><option value="manual">手动色温</option></select></label><label id="photo-iso-row" hidden>ISO <select id="photo-iso"></select></label><label id="photo-shutter-row" hidden>快门 <select id="photo-shutter"></select></label><label id="photo-kelvin-row" hidden>色温 K <select id="photo-kelvin"></select></label><span id="photo-options-note" style="grid-column:1/-1;color:var(--muted)" hidden></span></div></div></details><div id="plan-summary" class="statusline" aria-live="polite"></div><div id="sp-plan-why" style="font-size:12px;line-height:1.5;white-space:pre-line;color:#8c461d" aria-live="polite"></div><div id="sector-recovery" hidden style="padding:8px 0"><span id="sector-recovery-info"></span> <button id="sector-download-saved" hidden>下载已拍原图</button> <button id="sector-resume-remaining" hidden>继续原路线</button></div><div id="sector-job" hidden style="padding:9px;margin:7px 0;border:1px solid var(--line);font-size:12px"><strong id="sector-stage"></strong><div id="sector-job-message" aria-live="polite" style="margin:4px 0"></div><div id="sector-manifest" hidden></div><div id="sector-anchor" hidden><div id="sector-anchor-hint"></div><label>实际世界方位 <input type="number" id="sector-anchor-yaw" min="-480" max="480" step=".1">°</label><label>光轴纬度 <input type="number" id="sector-anchor-pitch" min="-90" max="90" step=".1">°</label><button id="sector-continue" disabled>已定位，继续</button></div></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0">
 <span id="calibration-title" style="color:var(--muted);font-size:12px">尚未校准</span>
-<div style="display:flex;gap:8px"><button id="capture" class="primary" disabled>开始25张采集</button></div></div>
-</div><div id="action-message" class="statusline" role="status" aria-live="polite" hidden></div><div id="ready-message" class="statusline">未启动相机，不自动连接或拍摄。</div></article>
-<article class="panel"><div class="panel-head"><span class="panel-title">合成效果</span><span class="tag">IMMERSIVE VIEW / 原始分辨率</span></div><div class="pano"><div id="viewer"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="capture" class="primary" disabled>开始25张采集</button><button id="range-test" disabled hidden>验证范围</button><button id="batch-resume" disabled hidden>继续下一批</button><button id="task-stop" disabled hidden>停止任务</button></div></div>
+</div><div id="probe-options" class="statusline" hidden><label>测试路径点 <select id="probe-point" aria-label="范围验证路径点"></select></label> <label>轴 <select id="probe-axis" aria-label="范围验证轴"><option value="both">逐轴</option><option value="pan">水平</option><option value="tilt">俯仰</option></select></label><div id="probe-status"></div></div><div id="action-message" class="statusline" role="status" aria-live="polite" hidden></div><div id="ready-message" class="statusline">未启动相机，不自动连接或拍摄。</div></article>
+<article class="panel" id="motion-panel" aria-labelledby="motion-heading">
+<div class="panel-head"><span class="panel-title" id="motion-heading">拍摄运动进度</span><span class="tag">MOTION / ROUTE</span></div>
+<div class="task"><div class="task-top"><b id="motion-stage">等待采集</b><span class="badge" id="motion-count">— / —</span></div>
+<progress id="motion-bar" aria-label="已执行拍摄机位" value="0" max="1" style="width:100%;height:5px;accent-color:var(--accent,#ef681d);margin:11px 0"></progress>
+<div class="hint" style="display:grid;gap:6px;font-variant-numeric:tabular-nums"><div>计划朝向 <b id="motion-target">—</b></div><div>云台读数 <b id="motion-current">—</b></div></div>
+</div></article></div>
+<div class="sphere-stack"><article class="panel"><div class="panel-head"><span class="panel-title">合成效果</span><span class="tag">IMMERSIVE VIEW / 原始分辨率</span></div><div class="pano"><div id="viewer"></div></div>
 <div class="pano-toolbar"><div class="version-select"><select id="version" aria-label="选择合成版本"><option>读取成品...</option></select></div><button id="reset">视角复位</button><button id="fullscreen">全屏</button></div>
-<div class="meta"><span class="badge good" id="version-badge">—</span><span>分辨率 <b id="resolution">—</b></span><span>覆盖 <b id="coverage">—</b></span><span>控制点误差 <b id="error">—</b></span></div><div class="statusbar" id="viewer-status">等待本地全景...</div></article></section>
+<div class="meta"><span class="badge good" id="version-badge">—</span><span>分辨率 <b id="resolution">—</b></span><span>覆盖 <b id="coverage">—</b></span><span>控制点误差 <b id="error">—</b></span></div><div class="statusbar" id="viewer-status">等待本地全景...</div></article><article class="panel" id="sphere-panel"><div class="panel-head"><div><span class="panel-title">球面采集规划</span> <span class="tag" id="sp-mode-tag">SPHERE / 前后扇区 · 规划</span></div><div class="sphere-tools"><button id="sp-inside" class="sel">球内</button><button id="sp-outside">球外</button><button id="sp-map">角度图</button><button id="sp-lens" title="切换角度均匀与透视投影">均匀投影</button><button id="sp-orbit" class="sel">旋转</button><button id="sp-select">框选</button><button id="sp-front">正视</button><button id="sp-fps" hidden>锁定鼠标</button><button id="sp-select-all" type="button" class="primary" title="选中当前前后候选区及已启用的人工补区；不启动计算或相机">全选可拍区域</button><button id="sp-fullscreen">全屏规划 ↗</button></div></div><div class="sphere-stage"><canvas id="sp-canvas" aria-label="交互式三维球面采集计划"></canvas><span class="sp-reticle" aria-hidden="true"></span><div id="sp-mask-labels" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div class="sp-zoom-group" role="group" aria-label="规划视图缩放，不改变拍照视野"><button type="button" id="sp-zoom-out" aria-label="缩小规划视图" title="缩小">−</button><button type="button" id="sp-zoom-level" aria-label="重置缩放" title="重置缩放">1×</button><button type="button" id="sp-zoom-in" aria-label="放大规划视图" title="放大">+</button></div><small id="sp-tip">球心 · 拖拽或点选范围</small><small class="sphere-axis" id="sp-view">0° / 0°</small><div id="sp-box" class="sphere-pick-box" aria-hidden="true"></div></div><div class="sphere-meta"><span id="sp-summary">等待有效采集计划</span><span id="sp-legend"></span></div><div class="sphere-settings" id="sp-sector-controls"><button type="button" class="sel" id="sp-sector-toggle">前后扇区</button><label id="sp-bridge-wrap"><input type="checkbox" id="sp-bridge">允许手转底座补拍</label><label id="sp-top-wrap"><input type="checkbox" id="sp-top" checked>选中天顶时自动补帧（需可靠前向参考）</label><small id="sp-sector-axes" title="原生回中基准0°，原生180回报179.9°；后向168.7°为软件卡位，−134.9°按候选世界方位展开为225.1°。上下+104°/−55.2°为报告值，不等于已校准光轴">前 −48.1…162.5° · 后 168.7…225.1°（轴观测）</small><span id="sp-sector-counts" style="font-size:12px;color:var(--muted)">前 / 后 / 补区 / 顶部</span><button id="sp-sector-export" disabled>导出双脚本路线</button></div><div class="sphere-settings"><label>水平视野估计 <input type="number" id="sp-hf" value="82" min="25" max="100" step="1">°</label><label>垂直视野估计 <input type="number" id="sp-vf" value="52" min="20" max="85" step="1">°</label><label>重叠目标 <input type="number" id="sp-overlap" value="45" min="20" max="80" step="5">%</label><button id="sp-recalc">更新密度</button><button id="sp-free-toggle" class="sel" title="切换偏心自由规划与原对称模式">自由规划</button><button id="sp-legacy">恢复对称网格</button></div><div class="sphere-settings sp-raw-inputs" id="sp-raw"><label>水平 <input aria-label="水平起点" type="number" step=".5" min="-235" max="58" id="sp-b0" value="-45"> 至 <input aria-label="水平终点" type="number" step=".5" min="-235" max="58" id="sp-b1" value="45">°</label><label>俯仰 <input aria-label="俯仰起点" type="number" step=".5" min="-120" max="70" id="sp-b2" value="-40"> 至 <input aria-label="俯仰终点" type="number" step=".5" min="-120" max="70" id="sp-b3" value="40">°</label><button id="sp-raw-apply">添加区域</button><button id="sp-update" disabled>更新选中</button><button id="sp-opt" class="sel" aria-pressed="true" title="切换仅覆盖选中面积与保留原照片额外外沿">覆盖所选面积</button><label>目标上限（0自动） <input id="sp-target-count" aria-label="目标张数" type="number" min="0" max="5000" step="1" value="0"></label><button id="sp-restore" hidden>恢复已保存选区</button><button id="sp-import">导入</button><button id="sp-export">导出</button><input id="sp-import-file" type="file" accept=".json,application/json" hidden></div><div class="sphere-settings sp-region-bar" id="sp-region-bar"><div id="sp-regions" aria-label="已规划区域"></div><span id="sp-regions-hint">每次框选追加一个区域</span><button id="sp-calc" type="button" disabled>计算路线</button><button id="sp-undo" disabled>撤销</button><button id="sp-clear" disabled>清空</button></div><div class="sphere-note" id="sp-note">官方可控角：水平 −235°…+58°、俯仰 −120°…+70°。淡蓝为官方范围内的未实测中心；淡橙为现有测试包络。自由规划支持偏心矩形，球面出现重叠或极点时请用角度图精确选择。</div></article></div></section>
 <section class="bottom"><article class="panel"><div class="panel-head"><span class="panel-title">采集进度</span><span class="tag">CAPTURE / VERIFIED FRAMES</span></div><div class="task"><div class="task-top"><div><div class="hint" id="capture-label">最近已验证采集</div><div class="task-count" id="shot-count">— <small>/ 25</small></div></div><span class="badge" id="capture-state">读取中</span></div><div id="shot-grid" class="grid"></div><div id="capture-phase" class="job-message">只按实际快门事件计数，下载验证另行显示。</div></div></article>
-<article class="panel"><div class="panel-head"><span class="panel-title">拼接进度</span><span class="tag">LOCAL STITCH / HUGIN</span></div><div class="task"><ol class="steps" id="stitch-steps"><li><span>01</span>源图验证</li><li><span>02</span>匹配控制点</li><li><span>03</span>几何优化</li><li><span>04</span>投影 / 混合</li><li><span>05</span>成品检查</li></ol><div id="stitch-action-message" class="job-message" role="status" aria-live="polite" hidden></div><div class="job-message" id="stitch-message">等待已保存的本地拼接报告。</div><div class="actions" style="padding:12px 0 0;border-top:0"><select id="manifest" aria-label="验证过的采集清单"></select><button id="stitch" disabled class="primary">开始本地拼接</button></div></div><details><summary style="padding:9px 14px;color:var(--muted);cursor:pointer;font-size:12px">实际任务日志（展开）</summary><pre class="log" id="log">等待...</pre></details></article></section>
+<article class="panel" id="handoff-panel"><div class="panel-head"><span class="panel-title">本轮全景合成</span><span class="tag">LOCAL / HUGIN</span></div><div class="task">
+<p id="ho-summary">正在读取本机采集进度…</p><div id="ho-choose" hidden><label>采集记录 <select id="ho-run" aria-label="选择扇区采集记录"></select></label></div>
+<div class="actions" style="padding:8px 0;gap:8px"><select id="ho-quality" aria-label="合成画质"><option value="preview">6K 快速预览</option><option value="master">15K 高清</option></select><button id="ho-start" class="primary" disabled>开始合成</button></div>
+<progress id="ho-progress" max="1" value="0" hidden style="width:100%;accent-color:#ed7020"></progress><p class="statusline" id="ho-message" role="status" aria-live="polite"></p></div>
+<details><summary style="padding:8px 14px;cursor:pointer">旧网格合成工具</summary><article class="panel"><div class="panel-head"><span class="panel-title">拼接进度</span><span class="tag">LOCAL STITCH / HUGIN</span></div><div class="task"><ol class="steps" id="stitch-steps"><li><span>01</span>源图验证</li><li><span>02</span>匹配控制点</li><li><span>03</span>几何优化</li><li><span>04</span>投影 / 混合</li><li><span>05</span>成品检查</li></ol><div id="stitch-action-message" class="job-message" role="status" aria-live="polite" hidden></div><div class="job-message" id="stitch-message">等待已保存的本地拼接报告。</div><div class="actions" style="padding:12px 0 0;border-top:0"><select id="manifest" aria-label="验证过的采集清单"></select><button id="stitch" disabled class="primary">开始本地拼接</button></div></div><details><summary style="padding:9px 14px;color:var(--muted);cursor:pointer;font-size:12px">实际任务日志（展开）</summary><pre class="log" id="log">等待...</pre></details></article></details></article></section>
 <footer class="foot"><span>POCKET360 / MVP 01 · 仅点击按钮启动校准、拍摄或拼接</span><span>不会上传照片，不打开外部服务</span></footer></main>
-<script src="/pannellum.js"></script><script>
-const $=x=>document.getElementById(x);let state=null,viewer=null,selected=null,all=[],frameBusy=false,frameUrl=null,loading=false,actionPending=false;
+<script src="/pannellum.js"></script><script src="/manual-hold.js"></script><script>
+const $=x=>document.getElementById(x);let state=null,viewer=null,selected=null,all=[],frameBusy=false,frameUrl=null,loading=false,actionPending=false,explicitPlan=null,stickController=null;
+const manualBusy=()=>!!stickController?.busy||!!state?.manualHold?.blocked;
 const token="__TOKEN__",previewToken="__PREVIEW_TOKEN__";const fmt=(x,s='')=>Number.isFinite(x)?x+s:'—';
-const phases={"preflight":"安全预检","start-recenter":"回中","end-recenter":"结束回中","baseline-gallery":"建立照片基线","preview-recovery":"等待鲜活预览","revalidate-reviewed-calibration":"复核校准","final-gallery":"刷新相册 / 下载验证"};
+const phases={"preflight":"安全预检","start-recenter":"回中","end-recenter":"结束回中","baseline-gallery":"建立照片基线","preview-recovery":"等待鲜活预览","revalidate-reviewed-calibration":"复核校准","final-gallery":"刷新相册 / 下载验证","final-preview-recovery":"退出相册 · 等待姿态恢复","final-recenter-verification":"最终回中复核"};
 function renderGrid(n,total){$('shot-grid').replaceChildren(...Array.from({length:total},(_,i)=>Object.assign(document.createElement('i'),{className:i<n?'done':''})));}
 function showVersion(id){let v=all.find(x=>x.id===id);if(!v)return;selected=id;const g=v.geometry; if(viewer){viewer.destroy();viewer=null}$('viewer').replaceChildren();$('version-badge').textContent=v.badge;$('version-badge').className='badge '+(v.kind==='default'?'good':v.kind==='rejected'?'no':'');$('resolution').textContent=g.width+'×'+g.height;$('coverage').textContent=g.haov.toFixed(1)+'° × '+g.vaov.toFixed(1)+'°';$('error').textContent=Number.isFinite(v.error)?v.error.toFixed(2)+' px':'—';$('viewer-status').textContent='加载原始全景 JPEG...';document.body.dataset.state='loading';
 try{viewer=pannellum.viewer('viewer',{type:'equirectangular',panorama:'/image/'+encodeURIComponent(id),haov:g.haov,vaov:g.vaov,vOffset:g.vOffset||0,ignoreGPanoXMP:true,autoLoad:true,escapeHTML:true,yaw:0,pitch:g.vOffset||0,hfov:Math.min(85,g.haov*.85),minHfov:5,maxHfov:Math.min(110,g.haov*.94),minYaw:-g.haov/2,maxYaw:g.haov/2,minPitch:Math.max(-90,(g.vOffset||0)-g.vaov/2),maxPitch:Math.min(90,(g.vOffset||0)+g.vaov/2),avoidShowingBackground:true,showFullscreenCtrl:false,strings:{loadButtonLabel:'加载',loadingLabel:'正在加载...',fileAccessError:'无法读取图片',genericWebGLError:'WebGL 不可用',textureSizeError:'显卡不支持此分辨率'}});viewer.on('load',()=>{document.body.dataset.state='ready';$('viewer-status').textContent='已载入 · 拖动查看实际范围，不补造缺失方向。'});viewer.on('error',()=>{document.body.dataset.state='error';$('viewer-status').textContent='无法加载 WebGL 全景，请检查浏览器 GPU 设置。'});}catch(e){document.body.dataset.state='error';$('viewer-status').textContent='全景加载失败：'+e.message;}}
 $('version').onchange=()=>showVersion($('version').value);$('reset').onclick=()=>{let v=all.find(x=>x.id===selected);if(viewer&&v)viewer.lookAt(v.geometry.vOffset||0,0,Math.min(85,v.geometry.haov*.85),250)};$('fullscreen').onclick=()=>{if(viewer)viewer.toggleFullscreen()};
+function areaBatchReady(p){
+ return !!(state?.batchGrid&&p?.planned&&p.coverage==='area'&&p.count>=2&&p.count<=5000&&!p.targetMiss&&!p.uncovered&&p.stitchConnected&&p.regions.every(r=>r.bounds[0]>=-45&&r.bounds[1]<=45&&r.bounds[2]>=-40&&r.bounds[3]<=40));
+}
+function probeTarget(p){
+ if(p?.mode==="sector")return null;
+ if(!p?.planned||!p.points?.length)return null;
+ // Probe the first untested route point. Never infer wrapped motor coords.
+ const el=$('probe-point'),key=JSON.stringify(p.points.map(x=>[x.y,x.p]));
+ if(el.dataset.marker!==key){
+  const i=p.points.findIndex(x=>x.y<-45||x.y>45||x.p<-40||x.p>40);
+  el.dataset.marker=key;el.replaceChildren(...p.points.map((q,j)=>Object.assign(document.createElement('option'),{value:String(j),textContent:(j+1)+' · '+q.y.toFixed(1)+'° / '+q.p.toFixed(1)+'°'})));
+  el.value=String(Math.max(0,i));
+ }
+ const q=p.points[Number(el.value)]||p.points[0],axis=$('probe-axis').value;
+ return q?[axis==='tilt'?0:q.y,axis==='pan'?0:q.p]:null;
+}
+function readCaptureChecks(){return {repeat_precheck:$('repeat-precheck').checked,precise_recheck:$('precise-recheck').checked}}
 function readPlan(){
+ if(explicitPlan){
+  if(explicitPlan.mode==="sector")throw Error("前后扇区使用独立采集总控。");
+  const speed=$('speed-target').valueAsNumber;
+  if(!state?.multiGrid||!explicitPlan.planned||(!explicitPlan.runnable&&!areaBatchReady(explicitPlan))||(explicitPlan.optimized&&!state?.optimizedGrid)||(explicitPlan.waypoints&&!state?.unionGrid)||(explicitPlan.coverage==="area"&&!state?.areaGrid)||!Number.isFinite(speed)||speed<4||speed>60)throw Error('当前自由计划仅供预览，无法实拍。');
+  const requested={regions:explicitPlan.regions.map(r=>({rows:r.rows,cols:r.cols,bounds:[...r.bounds]})),speed,checks:readCaptureChecks()};
+  if(explicitPlan.waypoints){requested.waypoints=explicitPlan.waypoints;requested.model=explicitPlan.model;if(explicitPlan.coverage)requested.coverage=explicitPlan.coverage;}else if(explicitPlan.optimized){requested.keep=explicitPlan.keep;requested.model=explicitPlan.model;}
+  return requested;
+ }
+ return readLegacyPlan();
+}
+function readLegacyPlan(){
  const inputs=['rows','cols','yaw-span','tilt-span','speed-target'].map(id=>$(id));
  const [rows,cols,yaw,tilt,speed]=inputs.map(x=>x.valueAsNumber);
  const count=rows*cols;
  if(![rows,cols,yaw,tilt,speed].every(Number.isFinite)||!Number.isInteger(rows)||!Number.isInteger(cols)||rows<1||cols<1||rows>9||cols>9||count<2||count>49||yaw<0||yaw>45||tilt<0||tilt>40||speed<4||speed>60)throw Error('请输入有效参数（2–49张，水平±45°、俯仰±40°、速度4–60°/s）');
  if((cols===1?yaw!==0:2*yaw/(cols-1)<6||2*yaw/(cols-1)>35)||(rows===1?tilt!==0:2*tilt/(rows-1)<12||2*tilt/(rows-1)>25))throw Error('单行/列对应角度需为0；相邻水平6–35°、俯仰12–25°，保证重叠');
- return {rows,cols,yaw,tilt,speed};
+ return {rows,cols,yaw,tilt,speed,checks:readCaptureChecks()};
 }
+function planExplanations(p){
+ const out=[];
+ if(p?.mode==='sector'){return p.planned?sectorReady(p).reason:'选好范围后点击拍全景，先计算路线，准备就绪时开始。';}
+ if(p?.planned){
+  if(p.targetMiss)out.push('目标 '+p.target+' 张未达到；覆盖条件下本次求解 '+p.count+' 张，未裁剪。');
+  if(p.count>49)out.push('数量：'+p.count+' 张，按连续路线分批保存；每批最多49张。');
+  if(p.count<2)out.push('数量：现有实拍至少需要 2 张。');
+  const outside=p.regions.map((r,i)=>({i:i+1,b:r.bounds})).filter(r=>r.b[0]<-45||r.b[1]>45||r.b[2]<-40||r.b[3]>40);
+  if(outside.length)out.push('范围含待测姿态；先使用范围验证收集真实角度反馈（不拍照）。');
+  if(p.mode==='area'){
+   if(p.uncovered)out.push('估计覆盖尚缺 '+p.uncovered+' 个单元，保留完整选区。');
+   if(!p.stitchConnected)out.push('所选重叠率下部分连通区域不能证明为同一拼接组。');
+  }else if(!p.runnable&&!outside.length&&p.count>=2&&p.count<=49&&!p.targetMiss)out.push('兼容模式网格间距或行列参数不满足现有预检。');
+  if(p.mode==='area'&&p.reason)out.push(p.reason);
+ }
+ const s=$('speed-target').valueAsNumber;
+ if(!Number.isFinite(s)||s<4||s>180)out.push('速度计划输入4–180°/s。');else if(s>60)out.push('速度目标 '+s+'°/s，待实测；现有闭环采集仍按已标定安全速率。');
+ if(state?.camera?.connected===false)out.push('相机：离线。');
+ else if(!state?.camera?.ready)out.push('相机：预检尚未满足。');
+ if(state?.job?.state==='running'||actionPending)out.push('任务：正在运行。');
+ if(p?.planned&&state?.camera?.connected&&Number.isFinite(state.camera.shots_left)&&state.camera.shots_left<p.count)out.push('存储：剩余可拍张数不足。');
+ return out.join('\n');
+}
+
+function sectorReady(p){
+ const c=state?.camera,s=state?.sectorCapture,spd=$('speed-target').valueAsNumber,mock=!!s?.mock;
+ if(!p?.planned||p.mode!=='sector'||!p.count)return {ok:false,reason:'点击拍全景计算路线'};
+ if(p.uncovered||!p.stitchConnected)return {ok:false,reason:'当前选区覆盖或重叠尚不完整，请调整范围'};
+ if(p.targetMiss)return {ok:false,reason:'尚未达到设定张数，保留完整路线'};
+ if(s?.ownerLocked)return {ok:false,reason:'另一个扇区执行器正在占用相机'};
+ if(!s?.available)return {ok:false,reason:'前后扇区采集组件待启动'};
+ if(state?.offlineTest&&!mock||!c?.connected)return {ok:false,reason:'相机未连接，已保留路线'};
+ if(!c?.ready)return {ok:false,reason:c?.reason||'相机未准备好'};
+ if(!Number.isFinite(c.shots_left)||c.shots_left<p.count)return {ok:false,reason:'剩余可拍张数不足'};
+ if(!Number.isFinite(spd)||spd<4||spd>180)return {ok:false,reason:'请输入有效速度目标'};
+ if(state?.batchResume)return {ok:false,reason:'请先处理已有分批采集'};
+ return {ok:true,reason:mock?'隔离排演，不产生真实照片':'可开始采集，真实位置由运行时反馈确认'};
+}
+function capturePhotoSettings(){
+ const e=$('photo-exposure').value,w=$('photo-wb').value;
+ const settings={mode:e,wb:w};
+ if(e==='manual'){
+   const iso=Number($('photo-iso').value), shutter=$('photo-shutter').value;
+   if(!iso||!shutter)throw Error('请在相机连接时选择 ISO 和快门');
+   Object.assign(settings,{iso,shutter});
+ }
+ if(w==='manual'){
+   const kelvin=Number($('photo-kelvin').value);
+   if(!kelvin)throw Error('请在相机连接时选择色温');
+   settings.kelvin=kelvin;
+ }
+ return settings;
+}
+let photoOptionsLoading=false;
+async function refreshPhotoOptions(){
+ const m=$('photo-exposure').value==='manual', w=$('photo-wb').value==='manual';
+ $('photo-iso-row').hidden=$('photo-shutter-row').hidden=!m;
+ $('photo-kelvin-row').hidden=!w;
+ const note=$('photo-options-note');
+ note.hidden=!(m||w);if(note.hidden||photoOptionsLoading)return;
+ photoOptionsLoading=true;note.textContent='读取相机支持的参数…';
+ try{
+  const r=await fetch('/api/photo-options',{headers:{'X-Pocket-Token':token},cache:'no-store'});
+  if(!r.ok)throw Error('相机参数暂不可用');
+  const v=await r.json();
+  for(const [id,items] of [['photo-iso',v.iso],['photo-shutter',v.shutter],['photo-kelvin',v.kelvin]]){
+   const select=$(id), old=select.value;
+   select.replaceChildren(new Option('请选择',''),...items.map(x=>new Option(String(x),String(x))));
+   if(items.map(String).includes(old))select.value=old;
+  }
+  note.textContent='开始拍摄时应用';
+ }catch(e){
+   note.textContent=e.message;
+   for(const id of ['photo-iso','photo-shutter','photo-kelvin'])$(id).replaceChildren(new Option('未连接',''));
+ }finally{photoOptionsLoading=false;}
+}
+$('photo-exposure').addEventListener('change',refreshPhotoOptions);
+$('photo-wb').addEventListener('change',refreshPhotoOptions);
+$('capture-advanced').addEventListener('toggle',()=>{if($('capture-advanced').open) refreshPhotoOptions()});
+function sectorCaptureRequest(p,exported){
+ if(!sectorReady(p).ok||actionPending||state?.job?.state==='running'||manualBusy()||document.hidden)return false;
+ let capture_settings;
+ try{capture_settings=capturePhotoSettings()}catch(e){actionMessage('sector_capture',e.message);return true;}
+ action('sector_capture',{route:exported,speed:$('speed-target').valueAsNumber,capture_settings});return true;
+}
+function updateSectorStage(s){
+ const r=s?.sectorRecovery,box=$('sector-recovery'),dl=$('sector-download-saved'),ct=$('sector-resume-remaining');
+ box.hidden=!r;
+ if(r){
+  $('sector-recovery-info').textContent='中断任务 '+r.id.slice(9,15)+' · 快门已应答 '+r.saved+'/'+r.total+' · 本机已核验 '+r.verified+'/'+r.total+'。';
+  dl.hidden=!r.pending||!!r.unavailable;ct.hidden=!!r.pending||!!r.unavailable;
+  if(r.unavailable)$('sector-recovery-info').textContent+=' '+r.unavailable;
+  dl.textContent='仅下载已拍的 '+r.pending+' 张';ct.textContent='沿原计划补拍剩余 '+(r.total-r.saved)+' 张（相机正常、底座原位）';
+  dl.disabled=ct.disabled=!!actionPending||!!s?.job?.sectorActive||!!s?.manualHold?.blocked||s?.offlineTest||!s?.camera?.connected;
+ }
+ const job=s?.job,panel=$('sector-job'),show=job?.kind==='sector_capture';
+ panel.hidden=!show;if(!show)return;
+ const mock=!!job.sectorMock,stage=job.sectorStage||'prepare',names={front:'前向',rear:'后向',bridge:'手转补区',cap:'天顶补帧',prepare:'回中 / 准备',download:'下载',return:'原生回正',complete:'完成'};
+ $('sector-stage').textContent=(mock?'隔离排演 · ':'')+(names[stage]||stage)+' · '+(mock?'模拟进度 ':'快门已应答 '+(job.sectorCaptured??0)+' / '+(job.sectorTotal??job.planned??0)+' · 本机已核验 ')+(job.sectorCompleted??0)+' / '+(job.sectorTotal??job.planned??0);
+ $('sector-job-message').textContent=job.state==='running'?((job.sectorStation?'机位 '+job.sectorStation+' · ':'')+(job.sectorPendingShutter?'快门结果待确认 · ':'')+(job.sectorMessage||job.detail||'等待任务状态')):(job.detail||job.sectorMessage||'任务结束');$('sector-manifest').hidden=!job.sectorManifest;$('sector-manifest').textContent=job.sectorManifest?'原图清单已保存'+(job.sectorStitchCompatible?' · 可本地拼接':' · 可点击开始合成'):'';$('sector-manifest').title=job.sectorManifest||'';
+ const paused=job.state==='running'&&job.sectorPaused&&job.sectorStatus==='awaiting-anchor'&&job.sectorAnchor&&!job.sectorPendingShutter;
+ $('sector-anchor').hidden=!paused;
+ if(paused){
+  const a=job.sectorAnchor,key=String(job.started)+'/'+a.stage+'/'+a.world_yaw+'/'+a.optical_pitch+'/'+job.sectorCompleted;
+  if($('sector-anchor').dataset.key!==key){$('sector-anchor').dataset.key=key;$('sector-anchor-yaw').value=a.world_yaw;$('sector-anchor-pitch').value=a.optical_pitch;}
+  $('sector-anchor-hint').textContent=a.stage==='cap'?'请现场确认光轴朝向天顶后继续。':'请按目标世界方位完成转位、回中并确认现场状态后继续。';
+  $('sector-continue').disabled=!!actionPending||!Number.isFinite($('sector-anchor-yaw').valueAsNumber)||!Number.isFinite($('sector-anchor-pitch').valueAsNumber);
+ }else {$('sector-anchor').dataset.key='';$('sector-continue').disabled=true;}
+}
+
 function refreshPlan(){
- try{const p=readPlan(),n=p.rows*p.cols,c=state?.camera,busy=actionPending||state?.job?.state==='running';
- const travel=2*p.yaw*p.rows+2*p.tilt,sec=Math.ceil(45+n*6+travel/Math.min(p.speed,15));
+ $('sp-restore').hidden=!state?.hasRecoveryPlan;
+ $('capture-advanced').hidden=!state?.captureChecks||explicitPlan?.mode==='sector';
+ $('repeat-precheck').disabled=$('precise-recheck').disabled=!!(actionPending||state?.job?.state==='running');
+ const cam=state?.camera,busyNow=actionPending||state?.job?.state==='running'||manualBusy(),pt=probeTarget(explicitPlan),spd=$('speed-target').valueAsNumber;
+ $('sp-select-all').disabled=!!busyNow;
+ const test=$('range-test'),resume=$('batch-resume'),stop=$('task-stop');
+ test.hidden=!(state?.rangeTest&&pt);test.disabled=!!busyNow||!cam?.ready||!cam?.probeReady||!Number.isFinite(spd)||spd<4||spd>180||!!state?.offlineTest;
+ test.title=cam?.probeReady?'按完整计划首个待测点分段测试，不拍照':'连接原版 Osmo Client、Photo 1× 并靠近回中';
+ test.textContent=pt?'验证 '+pt.map(x=>Math.round(x*10)/10+'°').join(' / '):'验证范围';
+ $('probe-options').hidden=!(state?.rangeTest&&pt);
+ $('probe-point').disabled=$('probe-axis').disabled=!!busyNow;
+ $('probe-status').textContent=state?.job?.kind==='range_test'?state.job.detail:cam?.probeReady?'原版 Osmo 姿态回报：低速验证，不拍照。正常到位或软件余量停止后尝试原生回中。':cam?.connected?'请等待相机预览和姿态反馈，保持 Photo 1×并靠近回中。':'相机未连接。';
+
+ resume.hidden=!state?.batchResume;resume.disabled=!!busyNow||!cam?.ready||!!state?.offlineTest;
+ resume.textContent=state?.batchResume?'续拍 '+state.batchResume.next+' / '+state.batchResume.total:'继续下一批';
+ stop.hidden=!(stickController?.active||state?.manualHold?.active||(state?.job?.state==='running'&&['range_test','batch','sector_capture'].includes(state.job.kind)));stop.disabled=stop.hidden;
+
+ $('sp-plan-why').textContent=planExplanations(explicitPlan);
+ const custom=$('sp-free-left');
+ if(custom){
+   custom.hidden=!explicitPlan;
+   for(const id of ['rows','cols','yaw-span','tilt-span']) {const field=$(id);field.disabled=!!explicitPlan;field.closest('label').style.display=explicitPlan?'none':'';}
+   if(explicitPlan){
+     custom.textContent=explicitPlan.regions.length+(explicitPlan.mode==='sector'?' 选区片 · ':' 笔 · ')+(explicitPlan.groups??explicitPlan.regions.length)+' 连通区 · '+(explicitPlan.planned?'原 '+explicitPlan.inputCount+' → '+explicitPlan.count+' 张':'待计算路线');
+     if(explicitPlan.mode==='sector'){const ready=sectorReady(explicitPlan);$('plan-summary').textContent=explicitPlan.planned?'前后扇区 · '+explicitPlan.count+' 张候选 · '+(ready.ok?'路线就绪':ready.reason):'选区已保存 · 点击拍全景';$('capture').textContent=explicitPlan.calculating?'正在计算路线…':'拍全景';$('capture').title=ready.reason;$('capture').disabled=!!busyNow||!!explicitPlan.calculating||!explicitPlan.regions.length;return;}
+     if(!explicitPlan.planned){$('plan-summary').textContent=explicitPlan.calculating?'正在计算路线…':'选区已保存 · 点击拍全景';$('capture').textContent=explicitPlan.calculating?'正在计算路线…':'拍全景 · 计算路线';$('capture').disabled=!!busyNow||!!explicitPlan.calculating||!explicitPlan.regions.length;return;}
+     if((!explicitPlan.runnable&&!areaBatchReady(explicitPlan))||!state?.multiGrid||(explicitPlan.optimized&&!state?.optimizedGrid)||(explicitPlan.waypoints&&!state?.unionGrid)||(explicitPlan.coverage==="area"&&!state?.areaGrid)){$('plan-summary').textContent='自由规划预览 · '+(!state?.multiGrid?'请重启新版控制台':explicitPlan.count===0?'尚无自由区域':explicitPlan.targetMiss?'目标未达到，完整路线保留':explicitPlan.count>49?'完整路线 '+explicitPlan.count+' 张，未截断':'通过范围验证了解实机反馈');$('capture').textContent='等待范围验证';$('capture').disabled=true;return;}
+   }
+ }
+
+ try{const p=readPlan(),n=p.regions?explicitPlan.count:p.rows*p.cols,c=state?.camera,busy=actionPending||state?.job?.state==='running'||manualBusy();
+ const travel=p.regions?explicitPlan.travel:2*p.yaw*p.rows+2*p.tilt,sec=Math.ceil(45+n*6+travel/Math.min(p.speed,15));
  $('plan-summary').textContent=n+'张 · 估计 '+Math.ceil(sec/60)+' 分钟 / '+n*6+'–'+n*12+' MB · 实速由标定决定'+(n>25?' · 实机尚未验证此张数':'')+(c&&Number.isFinite(c.shots_left)&&c.shots_left<n?' · 相机剩余张数不足':'');
- $('capture').textContent='开始'+n+'张采集';
- $('capture').disabled=!!busy||!c?.ready||!Number.isFinite(c?.shots_left)||c.shots_left<n||!!state?.offlineTest;
+ $('capture').textContent=(!explicitPlan?.runnable&&areaBatchReady(explicitPlan)?'开始分批采集（'+n+'张）':(p.regions?'试拍 ':'开始')+n+'张采集');
+ $('capture').disabled=!!busy||!c?.ready||!Number.isFinite(c?.shots_left)||c.shots_left<n||!!state?.offlineTest||!!state?.batchResume;
  }catch(e){$('plan-summary').textContent=e.message;$('capture').disabled=true}
 }
-['rows','cols','yaw-span','tilt-span','speed-target'].forEach(id=>$(id).addEventListener('input',refreshPlan));
-$('reset-plan').onclick=()=>{['rows','cols','yaw-span','tilt-span','speed-target'].forEach((id,i)=>$(id).value=[5,5,45,40,60][i]);refreshPlan()};
+['rows','cols','yaw-span','tilt-span','speed-target','probe-point','probe-axis'].forEach(id=>$(id).addEventListener('input',refreshPlan));
+$('reset-plan').onclick=()=>{['rows','cols','yaw-span','tilt-span','speed-target'].forEach((id,i)=>$(id).value=[5,5,45,40,60][i]);$('repeat-precheck').checked=$('precise-recheck').checked=true;refreshPlan()};
 function hidePreview(text){$('frame').classList.add('hide');$('cam-placeholder').classList.remove('hide');$('cam-placeholder').querySelector('b').textContent=text;$('live-label').textContent='● WAIT';if(frameUrl){URL.revokeObjectURL(frameUrl);frameUrl=null}$('frame').removeAttribute('src')}
 // Compatibility path: a serial snapshot is a standard image decode rather
 // than depending on the browser's multipart reader or another visible tab.
@@ -131,34 +310,56 @@ document.addEventListener('visibilitychange',previewVisibility);
 window.addEventListener('pagehide',()=>{previewEpoch++;previewAbort?.abort();clearTimeout(previewTimer);stopNative('预览已暂停');hidePreview('预览已暂停')});
 $('frame').addEventListener('error',()=>{if(native){fallbackNative();return}lastFrameAt=0;hidePreview('预览无法解码 / 等待新帧')});
 function updateOptions(el,items,label){const last=el.value;const marker=JSON.stringify(items.map(x=>[x.id,label(x)]));if(el.dataset.marker===marker)return;el.dataset.marker=marker;el.replaceChildren(...items.map(x=>{let o=document.createElement('option');o.value=x.id;o.textContent=label(x);return o}));if(items.some(x=>x.id===last))el.value=last}
-function update(s){state=s;let c=s.camera,j=s.job,busy=actionPending||j?.state==='running';$('connection').textContent=c.connected?(c.previewFresh?'相机在线':'在线 / 等待预览'):'相机离线';$('dot').className='dot'+(c.previewFresh?' on':'');$('bat').textContent=fmt(c.battery,'%');$('temp').textContent=fmt(c.temp,'°C');$('yaw').textContent=fmt(c.pan,'°');$('pitch').textContent=fmt(c.tilt,'°');$('cam-info').textContent='ISO '+fmt(c.iso)+' · '+(c.shutter||'—')+' · '+(c.exposureMode==='manual'?'手动曝光':c.exposureMode==='auto'?'自动曝光':'—')+' · WB '+(c.wbMode==='manual'?fmt(c.wbKelvin,'K'):c.wbMode==='auto'?'自动':'—')+' · '+(c.capture||'—')+' '+fmt(c.zoom,'×');$('ready-message').textContent=busy?'任务执行中':c.ready?'':c.connected?c.reason:'相机离线';$('ready-message').hidden=c.ready&&!busy;refreshPlan();
-let manualReady=!busy&&c.manualReady===true&&!s.offlineTest;
-$('pitch-down').disabled=$('pitch-up').disabled=$('pan-left').disabled=$('pan-right').disabled=!manualReady;
-$('recenter').disabled=busy||!c.ready||s.offlineTest||!Number.isFinite(c.pan)||!Number.isFinite(c.tilt)||Math.abs(c.pan)>25||Math.abs(c.tilt)>15;
-let manualJob=j&&['pitch_up','pitch_down','pan_left','pan_right','recenter'].includes(j.kind);
-$('manual-status').textContent='水平 '+fmt(c.pan,'°')+' · 俯仰 '+fmt(c.tilt,'°')+(manualJob?' · '+j.detail:busy?' · 任务中':!manualReady?' · '+(c.manualReason||'相机离线'):'');
+function updateManual(s,transition=false){if(!s)return;const c=s.camera,j=s.job,jobBusy=actionPending||j?.state==='running',busy=jobBusy||manualBusy();
+if(stickController?.active&&(jobBusy||c.manualReady!==true||s.offlineTest))stickController.release('state');
+let manualReady=(!transition||stickController?.active)&&!jobBusy&&c.manualReady===true&&!s.offlineTest&&!stickController?.stopping&&(stickController?.active||s.manualHold?.canStart!==false);
+for(const [dir,id] of Object.entries({pitch_up:'pitch-up',pitch_down:'pitch-down',pan_left:'pan-left',pan_right:'pan-right'})){
+ const b=$(id),held=stickController?.active&&stickController.direction===dir;
+ b.disabled=!manualReady||!!stickController?.active&&!held;
+ b.classList.toggle('held',!!held);
+}
+$('recenter').disabled=transition||busy||c.recenterReady!==true||s.offlineTest;
+$('flip').disabled=transition||busy||c.flipReady!==true||s.offlineTest;
+$('recenter').title=c.recenterReady?'原生回正':c.recenterReason||'等待正常姿态';
+$('flip').title=c.flipReady?'原生180°转向':c.flipReason||'等待朝向回报';
+let manualJob=j&&['pitch_up','pitch_down','pan_left','pan_right','recenter','flip'].includes(j.kind);
+let facing=c.facing==='you'?'自拍方向 · 180°切回朝前':c.facing==='away'?'朝前 · 水平 '+fmt(c.pan,'°')+' · 俯仰 '+fmt(c.tilt,'°'):'朝向待确认';
+$('manual-status').textContent=facing+(stickController?.active?' · 原生摇杆按住移动':manualJob?' · '+j.detail:busy?' · 任务中':!manualReady?' · '+(c.manualReason||'相机离线'):'');
+
+ const stop=$('task-stop');
+ stop.hidden=!(stickController?.active||s?.manualHold?.active||(s?.job?.state==='running'&&['range_test','batch','sector_capture'].includes(s.job.kind)));
+ stop.disabled=stop.hidden;
+ if(busy||transition){for(const id of ['capture','stitch','range-test','batch-resume','probe-point','probe-axis','repeat-precheck','precise-recheck'])$(id).disabled=true;}
+}
+function update(s){state=s;updateSectorStage(s);let c=s.camera,j=s.job,jobBusy=actionPending||j?.state==='running',busy=jobBusy||manualBusy();$('connection').textContent=c.connected?(c.previewFresh?'相机在线':'在线 / 等待预览'):'相机离线';$('dot').className='dot'+(c.previewFresh?' on':'');$('bat').textContent=fmt(c.battery,'%');$('temp').textContent=fmt(c.temp,'°C');$('yaw').textContent=fmt(c.pan,'°');$('pitch').textContent=fmt(c.tilt,'°');$('cam-info').textContent='ISO '+fmt(c.iso)+' · '+(c.shutter||'—')+' · '+(c.exposureMode==='manual'?'手动曝光':c.exposureMode==='auto'?'自动曝光':'—')+' · WB '+(c.wbMode==='manual'?fmt(c.wbKelvin,'K'):c.wbMode==='auto'?'自动':'—')+' · '+(c.capture||'—')+' '+fmt(c.zoom,'×');$('ready-message').textContent=busy?'任务执行中':c.ready?'':c.connected?c.reason:'相机离线';$('ready-message').hidden=c.ready&&!busy;
+ if(stickController?.busy||s.manualHold?.active){updateManual(s,true);return;}
+ refreshPlan();updateManual(s);
 const calibrationRunning=j?.state==='running'&&(j.kind==='calibrate'||j.taskStage==='calibrating');
 const valid=c.profile===true,expired=c.profileState==='expired',age=Number.isFinite(c.profileAgeMin)?Math.round(c.profileAgeMin):null;
 $('calibration-title').textContent=calibrationRunning?'校准中…':valid?'校准有效 · '+Math.max(0,Math.floor(45-(c.profileAgeMin||0)))+'分钟':expired?'拍摄时自动校准':'拍摄时自动校准';
 
 all=s.versions;updateOptions($('version'),all,v=>v.name+' / '+v.badge);if(!all.length){$('viewer-status').textContent='暂无本地全景。完成实际采集与拼接后在这里查看。'};if(!selected&&all.length){$('version').value=all.some(v=>v.id===s.default)?s.default:all[0].id;showVersion($('version').value)}updateOptions($('manifest'),s.manifests,v=>v.name+' · '+v.count+'张');$('stitch').disabled=busy||!s.manifests.length||s.offlineTest;
-let isCapture=j&&(j.kind==='capture'||j.kind==='calibrate'),n=isCapture?(j.shots||0):(s.history.verified??s.history.shots),total=isCapture?(j.planned||25):(s.history.verified||25);$('capture-label').textContent=isCapture?(j.kind==='calibrate'||j.taskStage==='calibrating'?'校准 → '+total+'张采集':'本次'+total+'张采集'):s.history.label;$('shot-count').replaceChildren(document.createTextNode(n+' '),Object.assign(document.createElement('small'),{textContent:'/ '+total}));renderGrid(n,total);$('capture-state').textContent=isCapture?({running:'进行中',failed:'停止',complete:'已完成'}[j.state]):s.history.verified!==null?'已验证下载':'暂无采集';$('capture-phase').textContent=isCapture?((j.taskStage==='calibrating'?'自动校准':j.taskStage==='capture'?'全景采集':j.kind==='calibrate'?'安全校准':'准备采集')+' · '+j.detail+' · '+(phases[j.phase]||j.phase)):(s.history.verified!==null?'原图字节已验证，采集清单已保存。':'尚未完成采集；相机离线仍可查看本地成品。');
+let isCapture=j&&(j.kind==='capture'||j.kind==='calibrate'||j.kind==='batch'||j.kind==='range_test'||j.kind==='sector_capture'),n=isCapture?(j.shots||0):(s.history.verified??s.history.shots),total=isCapture?(j.planned||25):(s.history.verified||25);$('capture-label').textContent=isCapture?(j.kind==='sector_capture'?(j.sectorMock?'隔离扇区排演（0真实照片）':'前后扇区采集') :j.kind==='range_test'?'逐轴范围验证（不拍照）':j.kind==='calibrate'||j.taskStage==='calibrating'?'校准 → '+total+'张采集':'本次'+total+'张采集'):s.history.label;$('shot-count').replaceChildren(document.createTextNode(n+' '),Object.assign(document.createElement('small'),{textContent:'/ '+total}));renderGrid(n,total);$('capture-state').textContent=isCapture?({running:'进行中',failed:'停止',complete:j.cameraRecovery?.ready===false?'已下载 · 待回中':'已完成'}[j.state]):s.history.verified!==null?'已验证下载':'暂无采集';$('capture-phase').textContent=isCapture?((j.taskStage==='calibrating'?'自动校准':j.taskStage==='capture'?'全景采集':j.kind==='calibrate'?'安全校准':'准备采集')+' · '+j.detail+' · '+(j.kind==='sector_capture'?(j.sectorStage||'准备'):phases[j.phase]||j.phase)):(s.history.verified!==null?'原图字节已验证，采集清单已保存。':'尚未完成采集；相机离线仍可查看本地成品。');
 let st=j?.kind==='stitch';let steps=[...$('stitch-steps').children];steps.forEach((elem,i)=>elem.className=!st&&all.some(v=>v.id===s.default&&v.kind!=='demo')?'done':'');if(st){let txt=(j.steps||[]).join(' ').toLowerCase();let idx=txt.includes('gpano')||txt.includes('metadata')?4:txt.includes('stitch')||txt.includes('projection')?3:txt.includes('optimize')||txt.includes('refine')?2:txt.includes('match')?1:0;steps.forEach((elem,i)=>elem.className=j.state==='complete'||i<idx?'done':i===idx&&j.state==='running'?'active':'');$('stitch-message').textContent=j.detail+' · '+(j.phase||'');}else $('stitch-message').textContent='选择已验证采集清单，使用本地工作流合成。';$('log').textContent=(j?.tail||s.history.tail||[]).join('\n');}
-async function refresh(){if(loading)return;loading=true;try{const r=await fetch('/api/dashboard',{cache:'no-store'});if(!r.ok)throw Error();update(await r.json())}catch(e){state=null;$('connection').textContent='控制台状态不可达';$('dot').className='dot';$('capture').disabled=$('stitch').disabled=$('pitch-up').disabled=$('pitch-down').disabled=$('pan-left').disabled=$('pan-right').disabled=$('recenter').disabled=true}finally{loading=false}}
+async function refresh(){if(loading)return;loading=true;try{const r=await fetch('/api/dashboard',{cache:'no-store'});if(!r.ok)throw Error();update(await r.json())}catch(e){state=null;stickController?.release('network');$('connection').textContent='控制台状态不可达';$('dot').className='dot';$('capture').disabled=$('stitch').disabled=$('pitch-up').disabled=$('pitch-down').disabled=$('pan-left').disabled=$('pan-right').disabled=$('recenter').disabled=$('flip').disabled=true}finally{loading=false}}
 function actionMessage(kind,text,error=false){
- const manual=['pitch_up','pitch_down','pan_left','pan_right','recenter'].includes(kind);
+ const manual=['pitch_up','pitch_down','pan_left','pan_right','recenter','flip'].includes(kind);
  const box=$(kind==='stitch'?'stitch-action-message':manual?'manual-action-message':'action-message');
  box.hidden=!text;box.textContent=text;box.style.color=error?'#b63b22':'var(--muted)';
 }
-async function action(kind){
+async function action(kind,providedPlan=null){
  // A visible, enabled button click is the operator's explicit request.
  // No repeated modal prompts; the server still checks origin/token, request
  // shape, connection, actual device state, calibration and mutual exclusion.
- const controls={pitch_up:'pitch-up',pitch_down:'pitch-down',pan_left:'pan-left',pan_right:'pan-right',recenter:'recenter',capture:'capture',stitch:'stitch'};
+ const controls={pitch_up:'pitch-up',pitch_down:'pitch-down',pan_left:'pan-left',pan_right:'pan-right',recenter:'recenter',flip:'flip',capture:'capture',sector_capture:'capture',sector_continue:'sector-continue',sector_download_saved:'sector-download-saved',sector_resume_remaining:'sector-resume-remaining',batch_resume:'batch-resume',range_test:'range-test',stitch:'stitch'};
  const button=$(controls[kind]);if(document.hidden||actionPending||!button||button.disabled||!state)return;
- let plan=null;
- if(kind==='capture'){try{plan=readPlan()}catch(e){actionMessage(kind,e.message,true);return}}
- const label=kind==='capture'?'采集 '+(plan.rows*plan.cols)+' 张':kind==='calibrate'?'安全校准':kind==='stitch'?'本地拼接':kind==='recenter'?'回正':'云台轻推';
+ let plan=providedPlan;
+ if(kind==='capture'){
+  try{plan=readPlan()}catch(e){actionMessage(kind,e.message,true);return}
+  if(plan.coverage==='area'&&(!explicitPlan.runnable||explicitPlan.count>49||explicitPlan.regions.length>40))kind='batch';
+ }
+ if(kind==='range_test'){const q=probeTarget(explicitPlan);if(!q)return;plan={target:q,speed:$('speed-target').valueAsNumber,return_center:true};}
+ const label=kind==='sector_download_saved'?'下载已拍原图':kind==='sector_resume_remaining'?'补拍剩余机位':kind==='sector_capture'?'前后扇区采集':kind==='sector_continue'?'继续扇区采集':kind==='range_test'?'逐轴范围验证（不拍照）':kind==='batch'||kind==='batch_resume'?'分批采集':kind==='capture'?'采集 '+(plan.regions?explicitPlan.count:plan.rows*plan.cols)+' 张':kind==='calibrate'?'安全校准':kind==='stitch'?'本地拼接':kind==='recenter'?'原生回正':kind==='flip'?'原生180°':'原生云台轻推';
  actionPending=true;update(state);actionMessage(kind,label+' · 正在提交…');
  try{
   const response=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Pocket-Token':token},
@@ -172,5 +373,1150 @@ async function action(kind){
  }catch(e){actionMessage(kind,e.message,true)}
  finally{actionPending=false;if(state)update(state);else refresh()}
 }
-$('pan-left').onclick=()=>action('pan_left');$('pan-right').onclick=()=>action('pan_right');$('pitch-up').onclick=()=>action('pitch_up');$('pitch-down').onclick=()=>action('pitch_down');$('recenter').onclick=()=>action('recenter');$('capture').onclick=()=>action('capture');$('stitch').onclick=()=>action('stitch');refreshPlan();refresh();preview();setInterval(refresh,2500);
-</script></body></html>
+const stickButtons={pan_left:$('pan-left'),pan_right:$('pan-right'),pitch_up:$('pitch-up'),pitch_down:$('pitch-down')};
+async function sendManualStick(body,release=false){
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),400);
+ try{
+  const r=await fetch('/api/manual-stick',{method:'POST',headers:{'Content-Type':'application/json','X-Pocket-Token':token},body:JSON.stringify(body),signal:abort.signal,keepalive:release});
+  const x=await r.json();if(!r.ok)throw Error(x.error||'原生摇杆未响应');return x;
+ }finally{clearTimeout(timer)}
+}
+stickController=new NativeStickHold({send:sendManualStick,changed:()=>{updateManual(state,true);if(!stickController.busy)refresh()},
+ error:e=>actionMessage('pan_left','已停止续发，等待原版归零：'+(e.message||'连接异常'),true)});
+bindNativeStickButtons(stickController,stickButtons,{canPress:dir=>!!state&&!state.offlineTest&&!stickButtons[dir].disabled});
+$('sector-download-saved').onclick=()=>action('sector_download_saved',state.sectorRecovery);$('sector-resume-remaining').onclick=()=>action('sector_resume_remaining',state.sectorRecovery);$('sector-continue').onclick=()=>action('sector_continue',{world_yaw:$('sector-anchor-yaw').valueAsNumber,optical_pitch:$('sector-anchor-pitch').valueAsNumber});for(const id of ['sector-anchor-yaw','sector-anchor-pitch'])$(id).addEventListener('input',()=>updateSectorStage(state));$('recenter').onclick=()=>action('recenter');$('flip').onclick=()=>action('flip');$('capture').onclick=()=>{if(!window.prepareCapturePlan?.())action('capture');};$('range-test').onclick=()=>action('range_test');$('batch-resume').onclick=()=>action('batch_resume');$('task-stop').onclick=async()=>{if(stickController?.busy){stickController.release('stop');return}try{const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Pocket-Token':token},body:JSON.stringify({kind:'stop',confirmed:true})});const data=await r.json();if(!r.ok)throw Error(data.error);actionMessage('stop','停止已请求，等待摇杆归零。');}catch(e){actionMessage('stop',e.message,true)}refresh();};$('stitch').onclick=()=>action('stitch');refreshPlan();refresh();preview();setInterval(refresh,2500);
+</script><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),c=$('sp-canvas'),gl=c.getContext('webgl',{antialias:true,alpha:false}),R=Math.PI/180,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),deg=x=>x/R;
+let view='inside',mode='orbit',oy=0,op=0,down=null,draft=null,sx=1,sy=1,radius=1,plan=null,pts=[],program,buffer,attr,scale,inner,color,size,refreshKey='',prevOverflow='',coverCacheKey='',coverCache=new Set(),meshKey=null,batches=[],basisLoc;
+const v=(y,p)=>{y*=R;p*=R;return[Math.cos(p)*Math.sin(y),Math.sin(p),Math.cos(p)*Math.cos(y)]},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],basis=(y,p)=>{y*=R;p*=R;return[[Math.cos(y),0,-Math.sin(y)],[-Math.sin(p)*Math.sin(y),Math.cos(p),-Math.sin(p)*Math.cos(y)],v(y/R,p/R)]},lift=(a,h)=>a.map(x=>x*h);
+
+const RAW=[-235,58,-120,70], SAFE=[-45,45,-40,40];
+let sectorMode=true,rawDraft=null,sectorDraft=null;const planningBounds=()=>sectorMode?WORLD:RAW, zoneCenter=()=>sectorMode?[0,0]:[-88.5,-25];
+let freePlan=null,freeMode=true,lens='angular',mapY=0,mapP=0,projLoc=null,mapLoc=null,mapCenterLoc=null;
+const norm=y=>((y+180)%360+360)%360-180;
+function inBounds(y,p,b){return y>=b[0]-1e-8&&y<=b[1]+1e-8&&p>=b[2]-1e-8&&p<=b[3]+1e-8;}
+function rawCandidates(y,p,b=RAW) {
+ const list=[];
+ for(const [az,t] of [[y,p],[y-180,-180-p]]) for(let k=-2;k<=2;k++){
+  const q=az+360*k;if(inBounds(q,t,b))list.push({y:q,p:t});
+ }
+ return list;
+}
+function rawOf(q,ref) {
+ if(!q)return null;
+ if(sectorMode){if(q.raw)return inBounds(q.y,q.p,WORLD)?q:null;return {y:ref.y+sectorWrap(q.y-ref.y),p:q.p};}
+ if(q.raw)return inBounds(q.y,q.p,RAW)?q:null;
+ return rawCandidates(q.y,q.p).sort((a,b)=>Math.hypot(a.y-ref.y,a.p-ref.p)-Math.hypot(b.y-ref.y,b.p-ref.p))[0]||null;
+}
+function freeRoute(p){
+ const a=p.bounds;
+ const xs=i=>p.cols===1?a[0]:a[0]+(a[1]-a[0])*i/(p.cols-1);
+ const ys=i=>p.rows===1?a[2]:a[2]+(a[3]-a[2])*i/(p.rows-1);
+ return Array.from({length:p.rows},(_,r)=>Array.from({length:p.cols},(_,j)=>({y:xs(r%2?p.cols-1-j:j),p:ys(r)}))).flat();
+}
+function realFree(p){
+ if(!p||!inBounds(p.bounds[0],p.bounds[2],SAFE)||!inBounds(p.bounds[1],p.bounds[3],SAFE)||p.rows>9||p.cols>9||p.rows*p.cols<2||p.rows*p.cols>49)return false;
+ const b=p.bounds,dx=(b[1]-b[0])/Math.max(1,p.cols-1),dy=(b[3]-b[2])/Math.max(1,p.rows-1);
+ return (p.cols===1?dx===0:dx>=6&&dx<=35)&&(p.rows===1?dy===0:dy>=12&&dy<=25);
+}
+function freeChoose(bounds){
+ if(!bounds.every(Number.isFinite))return null;
+ let [yl,yh,tl,th]=bounds.map(x=>sectorMode?Math.round(x*10)/10:Math.round(x*2)/2);
+ if(!inBounds(yl,tl,planningBounds())||!inBounds(yh,th,planningBounds())||yl>yh||tl>th)return null;
+ const hf=clamp(+$('sp-hf').value||82,25,100),vf=clamp(+$('sp-vf').value||52,20,85),overlap=clamp(+$('sp-overlap').value||45,20,80)/100;
+ const n=(s,h,min,max)=>{
+   if(!s)return 1;const c=Math.max(2,Math.ceil(s/Math.min(max,Math.max(min,h*(1-overlap))))+1);
+   return s>=min?Math.min(c,Math.floor(s/min)+1):2;
+ };
+ let candidate={bounds:[yl,yh,tl,th],cols:n(yh-yl,hf,6,35),rows:n(th-tl,vf,12,25)};
+ // For admissible small ranges prefer a valid spacing and 49-frame limit;
+ // larger regions keep their full-resolution simulated plan, never truncate.
+ if(inBounds(yl,tl,SAFE)&&inBounds(yh,th,SAFE)){
+   let found=null;for(let rows=1;rows<=9;rows++)for(let cols=1;cols<=9;cols++){
+     const p={bounds:candidate.bounds,rows,cols};if(!realFree(p))continue;
+     const error=Math.abs(rows-candidate.rows)+Math.abs(cols-candidate.cols);
+     if(!found||error<found.error)found={p,error};
+   }if(found)candidate=found.p;
+ }
+ return candidate;
+}
+let freeRegions=[],regionUndo=[],activeRegion=-1,freeSession=false;
+function uniqRoute(regions){
+ const seen=new Set(),out=[];
+ for(let region of regions)for(let q of freeRoute(region)){
+  // Same rounding rule in Python. Keep distinct motor coordinates even if the
+  // look direction repeats across the south pole: their orientation differs.
+  const key=Math.floor(q.y*1e6+.5)+':'+Math.floor(q.p*1e6+.5);
+  if(!seen.has(key)){seen.add(key);out.push(q);}
+ }
+ return out;
+}
+function areaValid(r){
+ const b=r.bounds;
+ if(r.rows===1&&r.cols===1)return inBounds(b[0],b[2],SAFE)&&b[0]===b[1]&&b[2]===b[3];
+ return realFree(r);
+}
+
+let optimizationEnabled=true;
+function currentModel(){return {hf:clamp(+$('sp-hf').value||82,25,100),vf:clamp(+$('sp-vf').value||52,20,85),overlap:clamp(+$('sp-overlap').value||45,20,80)}}
+function frustumPlanes(q,model){
+ const [right,up,forward]=basis(q.y,q.p),planes=[];
+ for(const [axis,fov] of [[right,model.hf],[up,model.vf]]){
+  const t=Math.tan(fov*R/2),n=Math.hypot(1,t);
+  for(const sign of [-1,1])planes.push(forward.map((x,i)=>(t*x+sign*axis[i])/n));
+ }
+ return planes;
+}
+function makeGraph(points,m){
+ const graph=points.map(()=>[]);
+ for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){
+  const a=points[i],b=points[j],overlap=Math.max(0,1-Math.abs(a.y-b.y)/m.hf)*Math.max(0,1-Math.abs(a.p-b.p)/m.vf);
+  if(overlap+1e-9>=m.overlap/100){graph[i].push(j);graph[j].push(i);}
+ }
+ return graph;
+}
+function reachable(graph,start,allowed){
+ const seen=new Set([start]),q=[start];for(let i=0;i<q.length;i++)for(let j of graph[q[i]])if(allowed[j]&&!seen.has(j)){seen.add(j);q.push(j)}return seen;
+}
+function graphParts(graph,allowed){
+ let count=0;const visited=new Set();for(let i=0;i<graph.length;i++)if(allowed[i]&&!visited.has(i)){count++;for(let j of reachable(graph,i,allowed))visited.add(j)}return count;
+}
+function optimizeRegions(regions,points,model,enabled=true){
+ const n=points.length,all=points.map((_,i)=>i),active=points.map(()=>true);
+ if(!n)return {keep:all,parts:0,limited:false};
+ // Do not silently trim large planning-only routes; skip the optimization
+ // if its exact proof budget would make the interface unresponsive.
+ if(n>225)return {keep:all,parts:null,limited:enabled};
+ const graph=makeGraph(points,model),parts=graphParts(graph,active);
+ if(!enabled||regions.length<2||n<=2)return {keep:all,parts,limited:false};
+ // Preserve the complete estimated original photo-footprint union too,
+ // not just the interior raw selection rectangles. This keeps the original
+ // expected panorama extent and prevents over-aggressive edge-frame removal.
+ const proofRegions=[...regions,{bounds:[-180,180,-90,90]}];
+ const cellCount=proofRegions.reduce((sum,r)=>sum+Math.max(1,Math.ceil((r.bounds[1]-r.bounds[0])/3))*Math.max(1,Math.ceil((r.bounds[3]-r.bounds[2])/3)),0);
+ if(cellCount>24000||cellCount*n>3200000)return {keep:all,parts,limited:true};
+ const frames=points.map(q=>frustumPlanes(q,model)),touches=points.map(()=>[]),covers=[];
+ for(const r of proofRegions){
+  const [yl,yh,tl,th]=r.bounds,nx=Math.max(1,Math.ceil((yh-yl)/3)),ny=Math.max(1,Math.ceil((th-tl)/3)),dx=(yh-yl)/nx,dy=(th-tl)/ny,radius=(dx+dy)*R/2;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const d=v(yl+(i+.5)*dx,tl+(j+.5)*dy),k=covers.length;let full=0;
+   for(let f=0;f<n;f++){
+    const z=frames[f];let s=Math.min(dot(z[0],d),dot(z[1],d),dot(z[2],d),dot(z[3],d));
+    if(s>=-radius-2e-7){const inside=s>=radius+2e-7;touches[f].push([k,inside]);if(inside)full++;}
+   }
+   covers.push(full);
+  }
+ }
+ // Every selected raw rectangle must retain a center. Do not keep only a
+ // photo whose footprint happens to pass over an entirely unshot region.
+ const memberships=points.map(q=>regions.map((r,i)=>inBounds(q.y,q.p,r.bounds)?i:-1).filter(i=>i>=0)),
+       regionCounts=regions.map((_,i)=>memberships.filter(m=>m.includes(i)).length);
+ let remain=n;
+ const order=all.slice().sort((a,b)=>touches[a].length-touches[b].length||b-a);
+ let changed=true;
+ while(changed&&remain>2){changed=false;
+  for(const idx of order){
+   if(!active[idx]||remain<=2||memberships[idx].some(r=>regionCounts[r]<=1))continue;
+   if(touches[idx].some(([k,full])=>covers[k]-(full?1:0)<1))continue;
+   const neighbors=graph[idx].filter(j=>active[j]);if(!neighbors.length)continue;
+   active[idx]=false;
+   const linked=reachable(graph,neighbors[0],active);
+   if(neighbors.some(j=>!linked.has(j))){active[idx]=true;continue;}
+   for(const [k,full] of touches[idx])if(full)covers[k]--;
+   for(const r of memberships[idx])regionCounts[r]--;
+   remain--;changed=true;
+  }
+ }
+ return {keep:all.filter(i=>active[i]),parts,limited:false};
+}
+
+
+function pointKey(q){return Math.floor(q.y*1e6+.5)+':'+Math.floor(q.p*1e6+.5)}
+function pathCost(points){
+ return points.reduce((s,q,i)=>s+Math.abs(q.y-(points[i-1]?.y||0))+Math.abs(q.p-(points[i-1]?.p||0)),0)+(points.length?Math.abs(points.at(-1).y)+Math.abs(points.at(-1).p):0);
+}
+function commonLattice(regions,m,phase){
+ const hx=Math.max(6,Math.min(35,m.hf*(1-m.overlap/100))),vy=Math.max(12,Math.min(25,m.vf*(1-m.overlap/100)));
+ const ticks=(lo,hi,step,offset)=>{
+  const out=[lo,hi];for(let i=Math.ceil((lo-offset)/step);offset+i*step<hi-1e-8;i++){
+    const q=offset+i*step;if(q>lo+1e-8)out.push(Math.round(q*1e6)/1e6);
+  }return [...new Set(out)].sort((a,b)=>a-b)
+ };
+ const pitch=new Set();
+ for(const r of regions)for(const p of ticks(r.bounds[2],r.bounds[3],vy,phase*vy))pitch.add(p);
+ const points=[];
+ [...pitch].sort((a,b)=>a-b).forEach((p,row)=>{
+  // Merge the horizontal intervals at this actual pitch row. Never fill
+  // between disjoint intervals, even if their global bounding box overlaps.
+  const ints=regions.filter(r=>p>=r.bounds[2]-1e-8&&p<=r.bounds[3]+1e-8).map(r=>r.bounds.slice(0,2)).sort((a,b)=>a[0]-b[0]),merged=[];
+  for(const a of ints){const b=merged.at(-1);if(b&&a[0]<=b[1]+1e-8)b[1]=Math.max(b[1],a[1]);else merged.push(a.slice());}
+  const xs=merged.flatMap(a=>ticks(a[0],a[1],hx,phase*hx));if(row%2)xs.reverse();
+  for(const y of xs)points.push({y,p});
+ });
+ const seen=new Set();return points.filter(q=>{const k=pointKey(q);if(seen.has(k))return false;seen.add(k);return true;});
+}
+function orderedRows(points){
+ const rows=new Map();for(const q of points){const id=Math.floor(q.p*1e6+.5);if(!rows.has(id))rows.set(id,[]);rows.get(id).push(q);}
+ return [...rows.entries()].sort((a,b)=>a[0]-b[0]).flatMap(([,r],i)=>r.sort((a,b)=>i%2?b.y-a.y:a.y-b.y));
+}
+function sameOverlap(a,b,m){return Math.max(0,1-Math.abs(a.y-b.y)/m.hf)*Math.max(0,1-Math.abs(a.p-b.p)/m.vf)+1e-9>=m.overlap/100}
+function componentLabels(points,m){
+ const g=makeGraph(points,m),alive=points.map(()=>true),ids=points.map(()=>-1);let k=0;
+ for(let i=0;i<ids.length;i++)if(ids[i]===-1){for(const j of reachable(g,i,alive))ids[j]=k;k++;}
+ return {ids,count:k};
+}
+function coverUnionCandidate(regions,baseline,candidate,model,budget){
+ const oldKeys=new Set(candidate.map(pointKey)),missing=baseline.filter(q=>!oldKeys.has(pointKey(q)));
+ if(!missing.length)return candidate;
+ const old=missing.map(q=>frustumPlanes(q,model)),fresh=candidate.map(q=>frustumPlanes(q,model)),necessary=new Set();
+ const proofRegions=[...regions,{bounds:[-180,180,-90,90]}];
+ const cells=proofRegions.reduce((sum,r)=>sum+Math.max(1,Math.ceil((r.bounds[1]-r.bounds[0])/3))*Math.max(1,Math.ceil((r.bounds[3]-r.bounds[2])/3)),0);
+ if(cells>24000||cells*(old.length+fresh.length)>3200000)return null;
+ const signed=(z,d)=>Math.min(dot(z[0],d),dot(z[1],d),dot(z[2],d),dot(z[3],d));
+ for(const r of proofRegions){
+  const [yl,yh,tl,th]=r.bounds,nx=Math.max(1,Math.ceil((yh-yl)/3)),ny=Math.max(1,Math.ceil((th-tl)/3)),dx=(yh-yl)/nx,dy=(th-tl)/ny,rad=(dx+dy)*R/2;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const d=v(yl+(i+.5)*dx,tl+(j+.5)*dy);
+   if(fresh.some(f=>signed(f,d)>=rad+2e-7))continue;
+   for(let k=0;k<missing.length;k++)if(!necessary.has(k)&&signed(old[k],d)>=-rad-2e-7)necessary.add(k);
+   if(candidate.length+necessary.size>budget)return null;
+  }
+ }
+ // Repair any cell not conservatively covered by a common-lattice photo by
+ // retaining the exact old grid frame. Conservative and deterministic.
+ return [...candidate,...[...necessary].sort((a,b)=>a-b).map(i=>missing[i])];
+}
+function verifyUnionShape(regions,baseline,points,m){
+ if(points.length<2||regions.some(r=>!points.some(q=>inBounds(q.y,q.p,r.bounds))))return false;
+ if(points.some(q=>!regions.some(r=>inBounds(q.y,q.p,r.bounds))))return false;
+ const original=componentLabels(baseline,m),live=componentLabels(points,m),assoc=Array.from({length:original.count},()=>new Set());
+ for(let i=0;i<baseline.length;i++){
+  let found=false;
+  for(let j=0;j<points.length;j++)if(sameOverlap(baseline[i],points[j],m)){assoc[original.ids[i]].add(live.ids[j]);found=true;}
+  if(!found)return false;
+ }
+ return assoc.every(x=>x.size===1);
+}
+
+function blendCandidate(regions,baseline,aligned,m,budget){
+ const seen=new Set(baseline.map(pointKey)),extra=aligned.filter(q=>!seen.has(pointKey(q)));
+ if(!extra.length)return null;
+ const n0=baseline.length,points=[...baseline,...extra],n=points.length;
+ if(n>225||n<3)return null;
+ const proofRegions=[...regions,{bounds:[-180,180,-90,90]}],cellCount=proofRegions.reduce((s,r)=>s+Math.max(1,Math.ceil((r.bounds[1]-r.bounds[0])/3))*Math.max(1,Math.ceil((r.bounds[3]-r.bounds[2])/3)),0);
+ if(cellCount>24000||cellCount*n>3200000)return null;
+ const frames=points.map(q=>frustumPlanes(q,m)),touch=points.map(()=>[]),covers=[],required=[];
+ for(const r of proofRegions){
+  const [yl,yh,tl,th]=r.bounds,nx=Math.max(1,Math.ceil((yh-yl)/3)),ny=Math.max(1,Math.ceil((th-tl)/3)),dx=(yh-yl)/nx,dy=(th-tl)/ny,rad=(dx+dy)*R/2;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const d=v(yl+(i+.5)*dx,tl+(j+.5)*dy),k=covers.length;let full=0;
+   for(let f=0;f<n;f++){const z=frames[f],s=Math.min(dot(z[0],d),dot(z[1],d),dot(z[2],d),dot(z[3],d));if(s>=-rad-2e-7){const yes=s>=rad+2e-7;touch[f].push([k,yes]);if(yes)full++;}}
+   covers.push(full);required.push(false);
+  }
+ }
+ const graph=makeGraph(points,m),active=points.map(()=>true),members=points.map(q=>regions.map((r,i)=>inBounds(q.y,q.p,r.bounds)?i:-1).filter(i=>i>=0)),rc=regions.map((_,i)=>members.filter(a=>a.includes(i)).length),neighborCounts=graph.map(g=>g.length);
+ let count=n,changed=true;
+ // Try preserving common-lattice points while removing redundant old ones;
+ // only remove an original footprint if the whole affected cells stay covered.
+ const order=points.map((_,i)=>i).sort((a,b)=>Number(a>=n0)-Number(b>=n0)||touch[a].length-touch[b].length||b-a);
+ while(changed&&count>2){changed=false;for(const i of order){
+  if(!active[i]||count<=2||members[i].some(r=>rc[r]<=1))continue;
+  if(touch[i].some(([k,f])=>(i<n0||required[k])&&covers[k]-(f?1:0)<1))continue;
+  const live=graph[i].filter(j=>active[j]);
+  if(i<n0&&!live.length)continue;
+  if(graph[i].some(j=>j<n0&&!active[j]&&neighborCounts[j]<=1))continue;
+  active[i]=false;
+  if(live.length){const reach=reachable(graph,live[0],active);if(live.some(j=>!reach.has(j))){active[i]=true;continue;}}
+  for(const [k,f] of touch[i]){if(f)covers[k]--;if(i<n0)required[k]=true;}
+  for(const j of graph[i])neighborCounts[j]--;for(const r of members[i])rc[r]--;count--;changed=true;
+ }}
+ if(count>budget||active.slice(n0).every(a=>!a))return null;
+ return orderedRows(points.filter((_,i)=>active[i]));
+}
+
+function multiPlan(regions,model=currentModel(),enabled=optimizationEnabled,notify=()=>{}){
+ const baseline=uniqRoute(regions),inputCount=regions.reduce((n,r)=>n+r.rows*r.cols,0);
+ notify('检查原始网格与重叠连通');
+ const orig=optimizeRegions(regions,baseline,model,enabled);
+ let points=orig.keep.map(i=>baseline[i]),keep=orig.keep,method=enabled?'conservative':'legacy',waypoints=null;
+ if(enabled&&baseline.length>1&&baseline.length<=225){
+   for(const phase of [0,.5]){
+    notify('合并完整区域，在公共角度网格上布点');
+    const aligned=commonLattice(regions,model,phase);
+    // If the aligned grid is worse than the existing certified solution,
+    // keep the original conservative solution. Do not claim a new layout.
+    if(aligned.length<2||aligned.length+baseline.length>300)continue;
+    const repaired=aligned.length<=points.length?coverUnionCandidate(regions,baseline,aligned,model,points.length):null;
+    const blend=blendCandidate(regions,baseline,aligned,model,points.length);
+    for(const layout of [repaired,blend]){
+      if(!layout)continue;
+      const candidate=orderedRows(layout);
+      if(candidate.length>points.length||candidate.length===points.length&&pathCost(candidate)>=pathCost(points))continue;
+      if(!verifyUnionShape(regions,baseline,candidate,model))continue;
+      // The independent server checks the same complete-footprint proof again.
+      points=candidate;waypoints=points.map(q=>[q.y,q.p]);keep=null;method='unified';
+    }
+   }
+ }
+ const count=points.length,parts=points.length<=225?componentLabels(points,model).count:null;
+ return {regions,points,count,inputCount,baseline:baseline.length,duplicates:inputCount-baseline.length,saved:inputCount-count,optimized:!waypoints&&count<baseline.length,waypoints,keep,parts,method,limited:orig.limited,model,travel:pathCost(points),planned:true,runnable:regions.length<=49&&count>=2&&count<=49&&regions.every(areaValid)};
+}
+function unionEdges(bounds){
+ const xs=[...new Set(bounds.flatMap(b=>[b[0],b[1]]))].sort((a,b)=>a-b),ys=[...new Set(bounds.flatMap(b=>[b[2],b[3]]))].sort((a,b)=>a-b);
+ const hit=ys.slice(0,-1).map((p,j)=>xs.slice(0,-1).map((y,i)=>bounds.some(b=>inBounds((y+xs[i+1])/2,(p+ys[j+1])/2,b))));
+ const lines=[];
+ const edge=(a,b,c,d)=>lines.push([{y:a,p:b},{y:c,p:d}]);
+ for(let j=0;j<hit.length;j++)for(let i=0;i<hit[j].length;i++)if(hit[j][i]){
+  if(!hit[j-1]?.[i])edge(xs[i],ys[j],xs[i+1],ys[j]);
+  if(!hit[j+1]?.[i])edge(xs[i],ys[j+1],xs[i+1],ys[j+1]);
+  if(!hit[j]?.[i-1])edge(xs[i],ys[j],xs[i],ys[j+1]);
+  if(!hit[j]?.[i+1])edge(xs[i+1],ys[j],xs[i+1],ys[j+1]);
+ }
+ for(const [yl,yh,tl,th] of bounds)if(yl===yh||tl===th)edge(yl,tl,yh,th);
+ return lines;
+}
+
+
+function mergedIntervals(bounds,p) {
+ const seg=bounds.filter(b=>b[2]-1e-8<=p&&p<=b[3]+1e-8).map(b=>[b[0],b[1]]).sort((a,b)=>a[0]-b[0]),out=[];
+ for(const [lo,hi] of seg){const prev=out.at(-1);if(prev&&lo<=prev[1]+1e-8)prev[1]=Math.max(prev[1],hi);else out.push([lo,hi]);}return out;
+}
+function connectedAreas(regions) {
+ const b=regions.map(r=>r.bounds),unseen=new Set(b.map((_,i)=>i)),groups=[];
+ while(unseen.size){const k=unseen.values().next().value;unseen.delete(k);const q=[k];for(let i=0;i<q.length;i++){const a=b[q[i]];for(const j of [...unseen]){const c=b[j];if(Math.max(a[0],c[0])<=Math.min(a[1],c[1])+1e-8&&Math.max(a[2],c[2])<=Math.min(a[3],c[3])+1e-8){unseen.delete(j);q.push(j);}}}groups.push({strokes:q,bounds:q.map(i=>b[i])});}
+ return groups;
+}
+function selectedCells(groups){
+ const cells=[],add=(yl,yh,pl,ph,g)=>{
+  const y=(yl+yh)/2,p=(pl+ph)/2,co=pl<=0&&ph>=0?1:Math.max(Math.abs(Math.cos(pl*R)),Math.abs(Math.cos(ph*R))),radius=Math.hypot((yh-yl)*co/2,(ph-pl)/2)*R;
+  const d=v(y,p);cells.push({y,p,g,d,lat:Math.asin(Math.max(-1,Math.min(1,d[1])))/R,radius});
+ },band=(yl,yh,pl,ph,g)=>{const n=Math.max(1,Math.ceil((yh-yl)/3)),dx=(yh-yl)/n;for(let i=0;i<n;i++)add(yl+i*dx,yl+(i+1)*dx,pl,ph,g);};
+ groups.forEach((group,g)=>{
+  const b=group.bounds,br=[...new Set(b.flatMap(x=>x.slice(2)))].sort((a,b)=>a-b);
+  for(let i=1;i<br.length;i++){const lo=br[i-1],hi=br[i],n=Math.max(1,Math.ceil((hi-lo)/3)),dp=(hi-lo)/n;
+   for(let j=0;j<n;j++){const p=lo+j*dp,q=p+dp;for(const [yl,yh] of mergedIntervals(b,(p+q)/2))band(yl,yh,p,q,g);}
+  }
+  for(const [yl,yh,pl,ph] of b)if(pl===ph)band(yl,yh,pl,ph,g);
+ });
+ return cells;
+}
+function areaCandidates(groups,m,dense){
+ const sy=Math.max(1,m.hf*(1-m.overlap/100)*(dense?.5:1)),sp=Math.max(1,m.vf*(1-m.overlap/100)*(dense?.5:1)),points=[],seen=new Set();
+ const add=(y,p)=>{const q={y,p},k=pointKey(q);if(!seen.has(k)){seen.add(k);points.push(q);}};
+ for(const g of groups){
+  const b=g.bounds,lo=Math.min(...b.map(x=>x[2])),hi=Math.max(...b.map(x=>x[3])),rows=new Set([lo,hi]);
+  for(let k=Math.ceil(lo/sp);k*sp<hi;k++)rows.add(k*sp);
+  const br=[...new Set(b.flatMap(x=>x.slice(2)))].sort((a,b)=>a-b);
+  // Every narrow protrusion and boundary band gets a candidate row, but
+  // overlapping strokes never get independent grids.
+  for(let i=1;i<br.length;i++)if(![...rows].some(p=>p>br[i-1]+1e-8&&p<br[i]-1e-8))rows.add((br[i-1]+br[i])/2);
+  for(const x of b){rows.add((x[2]+x[3])/2);if(x[2]===x[3])rows.add(x[2]);}
+  for(const p of rows)for(const [a,z] of mergedIntervals(b,p)){
+    add(a,p);add(z,p);add((a+z)/2,p);
+    for(let k=Math.ceil(a/sy);k*sy<z;k++)add(k*sy,p);
+  }
+ }
+ return points;
+}
+function pop32(x){x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24}
+function forBits(mask,fn){for(let k=0;k<mask.length;k++){let a=mask[k]>>>0;while(a){const bit=31-Math.clz32((a&-a)>>>0);fn(k*32+bit);a=(a&(a-1))>>>0;}}}
+function areaMasks(cells,points,m,rescue=true){
+ const n=cells.length,words=Math.ceil(n/32),buckets=Array.from({length:37},()=>[]),all=new Uint32Array(words),masks=[],keys=new Set();
+ cells.forEach((c,i)=>buckets[Math.max(0,Math.min(36,Math.floor((c.lat+90)/5)))].push(i));
+ const diag=Math.atan(Math.hypot(Math.tan(m.hf*R/2),Math.tan(m.vf*R/2))),maxRad=cells.reduce((a,c)=>Math.max(a,c.radius),0);
+ function add(q){
+  const id=pointKey(q);if(keys.has(id))return;keys.add(id);
+  const planes=frustumPlanes(q,m),f=v(q.y,q.p),lat=Math.asin(Math.max(-1,Math.min(1,f[1])))/R,maxLat=(diag+maxRad)/R,cap=Math.cos(diag+maxRad),mask=new Uint32Array(words);
+  const lo=Math.max(0,Math.floor((lat-maxLat+90)/5)),hi=Math.min(36,Math.floor((lat+maxLat+90)/5));
+  for(let k=lo;k<=hi;k++)for(const i of buckets[k]){
+   const c=cells[i],d=c.d;if(dot(d,f)<cap-1e-8)continue;
+   if(Math.min(dot(planes[0],d),dot(planes[1],d),dot(planes[2],d),dot(planes[3],d))>=c.radius+3e-7)mask[i>>>5]|=(1<<(i&31));
+  }
+  masks.push(mask);for(let i=0;i<words;i++)all[i]|=mask[i];
+ }
+ for(const q of points)add(q);
+ // A cell missed by the lattice gets its own valid in-union rescue center.
+ // No selected cell is silently discarded.
+ for(let i=0;rescue&&i<n;i++)if(!(all[i>>>5]&(1<<(i&31)))&&points.length<5000){const c=cells[i],q={y:c.y,p:c.p};if(!keys.has(pointKey(q))){points.push(q);add(q);}}
+ return {masks,words,all};
+}
+function connectAreaSelection(graph,selected){
+ const alive=graph.map(()=>true),visited=new Set();
+ for(let root=0;root<graph.length;root++)if(!visited.has(root)){
+  const comp=reachable(graph,root,alive);for(const i of comp)visited.add(i);
+  const targets=[...comp].filter(i=>selected[i]);if(targets.length<2)continue;
+  let linked=reachable(graph,targets[0],selected);
+  while(targets.some(i=>!linked.has(i))){
+   const queue=[...linked],seen=new Set(queue),parent=new Map();let goal;
+   for(let k=0;k<queue.length&&goal===undefined;k++)for(const j of graph[queue[k]])if(!seen.has(j)){
+    seen.add(j);parent.set(j,queue[k]);queue.push(j);if(selected[j]&&!linked.has(j)){goal=j;break;}
+   }
+   if(goal===undefined)break;
+   for(let v=goal;!linked.has(v);v=parent.get(v))selected[v]=true;
+   linked=reachable(graph,targets[0],selected);
+  }
+ }
+}
+function areaRouteOrder(points,m){
+ const g=componentLabels(points,m),remaining=new Set(points.map((_,i)=>i)),out=[];let prev={y:0,p:0};
+ while(remaining.size){
+  let next=-1,cost=Infinity;for(const i of remaining){const q=points[i],d=Math.abs(q.y-prev.y)+Math.abs(q.p-prev.p);if(d<cost){next=i;cost=d;}}
+  const part=g.ids[next];
+  while([...remaining].some(i=>g.ids[i]===part)){
+   next=-1;cost=Infinity;for(const i of remaining)if(g.ids[i]===part){const q=points[i],d=Math.abs(q.y-prev.y)+Math.abs(q.p-prev.p);if(d<cost){next=i;cost=d;}}
+   prev=points[next];out.push(prev);remaining.delete(next);
+  }
+ }
+ return out;
+}
+function directAreaPlan(regions,m,target=0,notify=()=>{}){
+ notify('合并接壤与重叠笔画，构建真实扫描区间');
+ const groups=connectedAreas(regions),cells=selectedCells(groups);
+ const baseline=uniqRoute(regions),inputCount=regions.reduce((n,r)=>n+r.rows*r.cols,0);
+ if(!cells.length)return {regions,points:[],count:0,inputCount,baseline:baseline.length,groups:groups.length,planned:true,runnable:false,areaCoverage:0,uncovered:0,stitchConnected:false,target,mode:'area',model:m,reason:'没有有效选中面积'};
+ let pool=areaCandidates(groups,m,true);if(pool.length>2500)pool=areaCandidates(groups,m,false);
+ // The nominal DJI range is bounded, but very dense custom lens settings
+ // may make a candidate set too large. Keep all requested geometry and
+ // explicitly report a preview frontier rather than pretending coverage.
+ if(pool.length>5000)return {regions,points:[],count:0,inputCount,baseline:baseline.length,groups:groups.length,planned:true,runnable:false,areaCoverage:0,uncovered:cells.length,stitchConnected:false,target,mode:'area',model:m,limited:true,reason:'当前镜头/重叠组合需要过多候选，请调整密度后计算；选中范围未变'};
+ notify('球面索引与位图计算全部所选面积的镜头覆盖');
+ const {masks,words}=areaMasks(cells,pool,m),left=new Uint32Array(words);
+ for(let i=0;i<cells.length;i++)left[i>>>5]|=(1<<(i&31));
+ const chosen=pool.map(()=>false);let missing=cells.length,prev={y:0,p:0};
+ while(missing>0){
+  let best=-1,gain=0,travel=Infinity;
+  for(let i=0;i<pool.length;i++)if(!chosen[i]){
+   let n=0;const z=masks[i];for(let k=0;k<words;k++)n+=pop32(z[k]&left[k]);
+   const d=Math.abs(pool[i].y-prev.y)+Math.abs(pool[i].p-prev.p);
+   if(n>gain||n===gain&&n>0&&d<travel){best=i;gain=n;travel=d;}
+  }
+  if(best<0||gain===0)break;
+  chosen[best]=true;prev=pool[best];for(let k=0;k<words;k++)left[k]&=~masks[best][k];missing-=gain;
+ }
+ notify('在已选区域内部补足指定重叠的连通路径');
+ const graph=makeGraph(pool,m);connectAreaSelection(graph,chosen);
+ const counts=new Uint16Array(cells.length);let n=0;
+ for(let i=0;i<pool.length;i++)if(chosen[i]){n++;forBits(masks[i],k=>counts[k]++);}
+ // Remove complete footprint redundancy from the connected cover.
+ const order=pool.map((_,i)=>i).filter(i=>chosen[i]).sort((a,b)=>{let x=0,y=0;for(const w of masks[a])x+=pop32(w);for(const w of masks[b])y+=pop32(w);return x-y||b-a});
+ for(const i of order){
+  if(n<=1||!chosen[i])continue;
+  let valid=true;forBits(masks[i],k=>{if(counts[k]<2)valid=false;});if(!valid)continue;
+  const live=graph[i].filter(j=>chosen[j]);chosen[i]=false;
+  if(live.length&&live.some(j=>!reachable(graph,live[0],chosen).has(j))){chosen[i]=true;continue;}
+  forBits(masks[i],k=>counts[k]--);n--;
+ }
+ const indexes=pool.map((_,i)=>i).filter(i=>chosen[i]),points=areaRouteOrder(indexes.map(i=>pool[i]),m),parts=componentLabels(points,m);
+ const chosenParts=componentLabels(indexes.map(i=>pool[i]),m),partMasks=Array.from({length:chosenParts.count},()=>new Uint32Array(words));
+ indexes.forEach((i,j)=>{const a=partMasks[chosenParts.ids[j]];for(let k=0;k<words;k++)a[k]|=masks[i][k];});
+ const groupMasks=groups.map(()=>new Uint32Array(words));cells.forEach((c,i)=>groupMasks[c.g][i>>>5]|=(1<<(i&31)));
+ const stitchConnected=groupMasks.every(g=>partMasks.some(a=>g.every((w,k)=>((w&~a[k])>>>0)===0)));
+ const count=points.length,uncovered=counts.reduce((s,v)=>s+Number(v===0),0),areaCoverage=(cells.length-uncovered)/cells.length,inside=regions.every(r=>inBounds(r.bounds[0],r.bounds[2],SAFE)&&inBounds(r.bounds[1],r.bounds[3],SAFE)),targetMiss=target>0&&count>target;
+ return {regions,points,waypoints:points.map(q=>[q.y,q.p]),count,inputCount,baseline:baseline.length,duplicates:inputCount-baseline.length,saved:inputCount-count,groups:groups.length,parts:parts.count,pool:pool.length,mode:'area',method:'area',coverage:'area',model:m,travel:pathCost(points),planned:true,areaCoverage,uncovered,cellCount:cells.length,stitchConnected,target,targetMiss,runnable:inside&&regions.length<=64&&count>=2&&count<=49&&!uncovered&&stitchConnected&&!targetMiss};
+}
+
+
+// Two-sector world-space planning. This is an optical model ONLY, not a motor route.
+const SECTOR_AXES={front_reported_yaw_endpoints:[-48.1,162.5],front_upper_162_5_not_hard_limit:true,rear_reference_reported:179.9,rear_reported_right_software_stuck:168.7,rear_reported_left:-134.9,rear_left_candidate_unwrapped_world_yaw:225.1,upper_reported_tilt:104,lower_reported_tilt:-55.2,all_combinations_verified:false};
+const SECTOR_PROFILE="b182c4e9b54053b6db498eb1eadb1dd14d236f5c8d439ce55f837ce3379ab8dc";
+const WORLD=[-180,180,-90,90],SECTOR_STAGES=['front','rear','bridge','cap'];
+const sectorWrap=y=>((y+180)%360+360)%360-180;
+const sectorWorld=y=>((y+48.1)%360+360)%360-48.1;
+function sectorClass(y){y=sectorWorld(y);return y<=162.5+1e-7?'front':y>=168.7-1e-7&&y<=225.1+1e-7?'rear':y>=225.1-1e-7?'bridge':'seam';}
+function sectorSplit(b){
+ let [a,z,l,h]=b,w=z-a;if(w>=360-1e-8)return [[-180,180,l,h]];
+ if(w<0||l>h)return [];
+ a=sectorWrap(a);z=a+w;
+ if(z<=180+1e-8)return [[a,Math.min(180,z),l,h]];
+ return [[a,180,l,h],[-180,z-360,l,h]];
+}
+function sectorConvert(bounds){
+ return bounds.flatMap(([a,z,l,h])=>{
+  const out=[];
+  if(h>=-90)out.push(...sectorSplit([a,z,Math.max(-90,l),h]));
+  if(l<-90)out.push(...sectorSplit([a+180,z+180,-180-Math.min(-90,h),-180-l]));
+  return out;
+ });
+}
+function sectorGroups(regions){
+ let groups=connectedAreas(regions);
+ // World directions that touch across the map seam or at a physical pole are adjacent.
+ const adjacent=(a,b)=>Math.max(a[2],b[2])<=Math.min(a[3],b[3])+1e-8&&
+ (Math.max(a[0],b[0]-360)<=Math.min(a[1],b[1]-360)+1e-8||
+  Math.max(a[0],b[0]+360)<=Math.min(a[1],b[1]+360)+1e-8||
+  a[2]<=-90&&b[2]<=-90||a[3]>=90&&b[3]>=90);
+ for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;){
+  if(groups[i].bounds.some(a=>groups[j].bounds.some(b=>adjacent(a,b)))){groups[i].strokes.push(...groups[j].strokes);groups[i].bounds.push(...groups[j].bounds);groups.splice(j,1);j=i+1;}
+  else j++;
+ }return groups;
+}
+function sectorGraph(pool,m){
+ const graph=pool.map(()=>[]),tx=Math.tan(m.hf*R/2),ty=Math.tan(m.vf*R/2),diag=Math.atan(Math.hypot(tx,ty)),limit=Math.cos(Math.min(Math.PI,diag*2));
+ const frames=pool.map(q=>{const [right,up,forward]=basis(q.y,q.p),samples=[];
+ for(let j=0;j<9;j++)for(let i=0;i<9;i++){const x=tx*((i+.5)/4.5-1),z=ty*((j+.5)/4.5-1),n=Math.hypot(1,x,z);
+  samples.push({d:forward.map((f,k)=>(f+right[k]*x+up[k]*z)/n),w:1/(n*n*n)});
+ }return {forward,planes:frustumPlanes(q,m),samples,total:samples.reduce((a,b)=>a+b.w,0)};});
+ const portion=(a,b)=>a.samples.reduce((sum,c)=>sum+(b.planes.every(p=>dot(p,c.d)>=-1e-9)?c.w:0),0)/a.total;
+ for(let i=0;i<pool.length;i++)for(let j=0;j<i;j++){
+  if(dot(frames[i].forward,frames[j].forward)<limit)continue;
+  if(portion(frames[i],frames[j])+1e-8>=m.overlap/100&&portion(frames[j],frames[i])+1e-8>=m.overlap/100){graph[i].push(j);graph[j].push(i);}
+ }return graph;
+}
+function sectorPlan(regions,m,target=0,options={},notify=()=>{}){
+ const baseline=uniqRoute(regions),inputCount=regions.reduce((n,r)=>n+r.rows*r.cols,0);
+ const groups=sectorGroups(regions),cells=selectedCells(groups),stageCounts={front:0,rear:0,bridge:0,cap:0};
+ const base={regions,points:[],count:0,inputCount,baseline:baseline.length,groups:groups.length,parts:null,planned:true,runnable:false,mode:'sector',method:'sector',model:m,target,stageCounts,areaCoverage:0,uncovered:cells.length,cellCount:cells.length,stitchConnected:false,sectorOptions:{bridge:!!options.bridge,top:options.top!==false},coverage:'sector-preview',travel:0};
+ if(!cells.length)return {...base,reason:'没有有效选中面积'};
+ notify('将笔画转换为单一世界球面并集');
+ const pitchBounds=regions.map(r=>r.bounds.slice(2)),lo=Math.min(...pitchBounds.map(b=>b[0])),hi=Math.max(...pitchBounds.map(b=>b[1]));
+ const pmin=-47,pmax=68; // candidate centers inset from observed axis endpoints, selection is retained
+ const sy=Math.max(3,m.hf*(1-m.overlap/100)*.7),sp=Math.max(3,m.vf*(1-m.overlap/100)*.7);
+ function ticks(a,b,d){const n=Math.max(1,Math.ceil((b-a)/d));return Array.from({length:n+1},(_,i)=>Math.round((a+(b-a)*i/n)*1000)/1000);}
+ // The scan-line grid is independent of individual strokes. Nearby edge/interior
+ // candidates support tiny selections without imposing a shot per brush mark.
+ const pool=[],seen=new Set(),add=(stage,y,p)=>{
+  y=Math.round(y*1000)/1000;p=Math.round(p*1000)/1000;
+  const key=pointKey({y:sectorWrap(y),p});if(seen.has(key))return;seen.add(key);pool.push({y,p,stage});
+ };
+ const caps=options.top!==false&&hi>=82;
+ if(caps)add('cap',0,90);
+ const stages=[['front',-40,155],['rear',177,217],...(options.bridge?[['bridge',225.1,311.9]]:[])];
+ const loP=clamp(lo,pmin,pmax),hiP=clamp(hi,pmin,pmax);
+ // Candidate pitch strips are generated only for pitches near the request.
+ const pitchSet=new Set([loP,hiP,clamp((lo+hi)/2,pmin,pmax)]);
+ for(const p of ticks(loP,hiP,sp))pitchSet.add(p);
+ // Add a standard nearby ring if a selected zenith needs stitching neighbours.
+ if(caps&&hiP>=pmax&&lo<82)pitchSet.add(68);
+ for(const [stage,a,z] of stages){
+  const ys=new Set(ticks(a,z,sy));
+  for(const r of regions){const [l,h]=r.bounds;for(const k of [-360,0,360]){
+   const x=Math.max(a,l+k),q=Math.min(z,h+k);if(x<=q){ys.add(x);ys.add(q);ys.add((x+q)/2);}
+  }}
+  for(const p of pitchSet)for(const y of ys)add(stage,y,p);
+ }
+ if(pool.length>5000)return {...base,limited:true,reason:'此密度产生过多候选，请降低重叠或缩小选区；选区未删减'};
+ notify('估计镜头覆盖，对前/后/补区候选统一去重');
+ const {masks:fullMasks,words}=areaMasks(cells,pool,m,false);
+ const keepers=pool.map((_,i)=>i).filter(i=>fullMasks[i].some(x=>x!==0));
+ const candidates=keepers.map(i=>pool[i]),masks=keepers.map(i=>fullMasks[i]);
+ if(candidates.length>1600)return {...base,limited:true,reason:'候选重叠图超过交互预算，请减小选区或密度；选区未删减'};
+ const left=new Uint32Array(words);for(let i=0;i<cells.length;i++)left[i>>>5]|=(1<<(i&31));
+ const chosen=candidates.map(()=>false);let missing=cells.length;
+ const take=i=>{if(chosen[i])return;chosen[i]=true;for(let k=0;k<words;k++){missing-=pop32(masks[i][k]&left[k]);left[k]&=~masks[i][k];}};
+ if(caps){const cap=candidates.findIndex(q=>q.stage==='cap');if(cap>=0)take(cap);}
+ while(missing>0){
+  let best=-1,gain=0,penalty=Infinity;
+  for(let i=0;i<candidates.length;i++)if(!chosen[i]){
+   let n=0;for(let k=0;k<words;k++)n+=pop32(masks[i][k]&left[k]);
+   const q=candidates[i],inside=regions.some(r=>inBounds(sectorWrap(q.y),q.p,r.bounds));
+   const cost=(q.stage==='bridge'?3:0)+(inside?0:1)+Math.abs(q.p)*.001;
+   if(n>gain||n===gain&&n>0&&cost<penalty){gain=n;best=i;penalty=cost;}
+  }
+  if(best<0||gain===0)break;take(best);
+ }
+ notify('检查球面重叠与拼接连通性（不生成运动指令）');
+ const graph=sectorGraph(candidates,m);
+ connectAreaSelection(graph,chosen);
+ const counts=new Uint16Array(cells.length);let count=0;
+ for(let i=0;i<candidates.length;i++)if(chosen[i]){count++;forBits(masks[i],k=>counts[k]++);}
+ const order=candidates.map((_,i)=>i).filter(i=>chosen[i]).sort((a,b)=>masks[a].reduce((s,w)=>s+pop32(w),0)-masks[b].reduce((s,w)=>s+pop32(w),0)||b-a);
+ for(const i of order){
+  if(count<=1||!chosen[i]||candidates[i].stage==='cap'&&caps)continue;
+  let valid=true;forBits(masks[i],k=>{if(counts[k]<2)valid=false;});if(!valid)continue;
+  const neighbors=graph[i].filter(j=>chosen[j]);chosen[i]=false;
+  if(neighbors.length&&neighbors.some(j=>!reachable(graph,neighbors[0],chosen).has(j))){chosen[i]=true;continue;}
+  forBits(masks[i],k=>counts[k]--);count--;
+ }
+ const indexes=candidates.map((_,i)=>i).filter(i=>chosen[i]),points=SECTOR_STAGES.flatMap(stage=>orderedRows(indexes.map(i=>candidates[i]).filter(q=>q.stage===stage)));
+ for(const q of points)stageCounts[q.stage]++;
+ let parts=0;const components=[],visited=new Set();for(const i of indexes)if(!visited.has(i)){const comp=reachable(graph,i,chosen);parts++;const z=new Uint32Array(words);for(const j of comp){visited.add(j);for(let k=0;k<words;k++)z[k]|=masks[j][k];}components.push(z);}
+ const groupMasks=groups.map(()=>new Uint32Array(words));cells.forEach((c,i)=>groupMasks[c.g][i>>>5]|=(1<<(i&31)));
+ const stitchConnected=groupMasks.every(g=>components.some(c=>g.every((w,k)=>((w&~c[k])>>>0)===0)));
+ const uncovered=counts.reduce((s,x)=>s+Number(!x),0);
+ return {...base,points,count:points.length,stageCounts,parts,pool:candidates.length,areaCoverage:(cells.length-uncovered)/cells.length,uncovered,stitchConnected,targetMiss:target>0&&points.length>target,uncoveredExamples:cells.filter((_,i)=>!counts[i]).slice(0,12).map(c=>[c.y,c.p]),travel:0};
+}
+function sectorExport(result){
+ const shots=result.points.map(q=>({id:q.stage+':'+q.y+':'+q.p,stage:q.stage,world_yaw:q.y,optical_pitch:q.p,evidence:q.stage==='cap'?'optical zenith target, not a raw joint command':'nominal optical candidate; combined pose not verified',combined_pose_verified:false,live_enabled:false}));
+ return {schema:'pocket360.two-sector.plan.v1',mode:'dry-run',profile_sha256:SECTOR_PROFILE,measured_axes:SECTOR_AXES,frame:'nominal optical world yaw relative to front native recenter, not raw telemetry',shots,count:shots.length,per_stage:result.stageCounts,exposure_plan:{iso:200,shutter_s:'1/160',wb_k:5000,example_only:true},covered_sample_points:result.cellCount-result.uncovered,requested_sample_points:result.cellCount,uncovered_sample_examples:result.uncoveredExamples||[],coverage_claim:'Conservative nominal pinhole coverage of selected world-sphere cells; sampled spherical overlap, NOT test results, surface-area percentage or proof of actual camera coverage',horizontal_seams:{edges_deg:[6.2,86.8],nominal_equator_gap_deg:4.8,overlap_goal:result.model.overlap/100,notes:'Nominal 82 degree estimate; rear 168.7 is a software stall, not a mechanical end. No raw-axis route.'},conditions:{front:'native recenter; separately validate reference and feedback',rear:'native 180; independently verify rear position and world mapping, no blind threshold crossing',bridge:'operator base reorientation and new measured heading required',cap:'independent optical zenith confirmation, no command of +104',live_enabled:false},selected_world_regions:result.regions.map(r=>r.bounds),source_world_regions:(result.sourceRegions||result.regions).map(r=>r.bounds),selection_clipped:!!result.selectionClipped,candidate_center_ranges:{front:[-40,155],rear:[177,217],optical_pitch:[-47,68],cap:90},planner_model:result.model,planner_options:{...result.sectorOptions,bridge_enabled:result.sectorOptions.bridge},target_count:result.target,estimated_overlap_groups:result.parts,estimated_coverage:result.areaCoverage};
+}
+
+let coverageMode="area";
+const sectorOptions=()=>({bridge:$('sp-bridge').checked,top:$('sp-top').checked});
+
+function sectorAllowedRects(options=sectorOptions()){
+ const [l,h]=[-55.2,68],out=[];
+ for(const [a,z] of [[-48.1,162.5],[168.7,225.1],...(options.bridge?[[225.1,311.9]]:[])]){
+  for(const b of sectorSplit([a,z,l,h]))out.push(b.map(x=>Math.round(x*10)/10));
+ }
+ if(options.top!==false)out.push([-180,180,68,90]);
+ return out;
+}
+function sectorAllowedPoint(q,options=sectorOptions()){
+ if(!q||!Number.isFinite(q.y)||!Number.isFinite(q.p)||q.p<-90||q.p>90)return false;
+ if(q.raw&&!inBounds(q.y,q.p,WORLD))return false;
+ const y=sectorWrap(q.y);
+ return sectorAllowedRects(options).some(b=>inBounds(y,q.p,b));
+}
+function sectorClipBounds(b,options=sectorOptions()){
+ const out=[],seen=new Set(),round=x=>Math.round(x*10)/10;
+ for(const z of sectorAllowedRects(options)){
+  const a=[Math.max(b[0],z[0]),Math.min(b[1],z[1]),Math.max(b[2],z[2]),Math.min(b[3],z[3])].map(round);
+  if(a[0]>a[1]||a[2]>a[3])continue;
+  // Ignore mere boundary contact on a non-degenerate request instead of
+  // adding unrelated zero-width brush fragments.
+  if((b[1]>b[0]&&a[0]===a[1])||(b[3]>b[2]&&a[2]===a[3]))continue;
+  const k=a.join(':');if(!seen.has(k)){seen.add(k);out.push(a);}
+ }return out;
+}
+function sectorClipped(b,options=sectorOptions()){
+ const p=sectorClipBounds(b,options),w=b[1]-b[0],h=b[3]-b[2];
+ if(w===0&&h===0)return !sectorAllowedPoint({y:b[0],p:b[2]},options);
+ if(w===0||h===0){const i=w===0?2:0,a=p.map(q=>q.slice(i,i+2)).sort((x,y)=>x[0]-y[0]),m=[];for(const x of a){if(m.length&&x[0]<=m.at(-1)[1]+1e-8)m.at(-1)[1]=Math.max(m.at(-1)[1],x[1]);else m.push(x.slice());}return m.reduce((s,q)=>s+q[1]-q[0],0)<Math.max(w,h)-1e-7;}
+ const area=p.reduce((s,q)=>s+(q[1]-q[0])*(q[3]-q[2]),0);
+ return area<w*h-1e-6;
+}
+function effectiveSectorRegions(regions,options=sectorOptions()){
+ return regions.flatMap(r=>sectorClipBounds(r.bounds,options)).map(freeChoose).filter(Boolean);
+}
+
+function groupsFor(regions){return sectorMode?sectorGroups(regions):connectedAreas(regions);}
+
+function selectAllCapturable(){
+ if(!sectorMode||busy()||manualBusy())return false;
+ // Exact union of the existing candidate mask in canonical world coordinates.
+ // All previous selections can be restored in one undo; no plan/file writes.
+ const options=sectorOptions(),next=sectorAllowedRects(options).map(freeChoose).filter(Boolean);
+ if(!next.length)return false;
+ releaseMouse();freeMode=true;mutateRegions(next,next.length-1);
+ const manual=[options.bridge?'手转补区':null,options.top?'天顶':null].filter(Boolean);
+ $('sp-note').textContent='已选全部当前候选区（灰色不可达区除外）；'+
+   (manual.length?manual.join('、')+'需现场定位；':'仅前后自动候选；')+
+   '实际覆盖仍待计算与设备反馈确认。点击拍全景再计算。';
+ return true;
+}
+
+function readTarget(){const x=$('sp-target-count').valueAsNumber;return Number.isInteger(x)&&x>=0&&x<=5000?x:null;}
+function saveJSON(data,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportPlanData(){
+ const model=currentModel(),data={version:sectorMode?2:1,coordinate_space:sectorMode?'world-optical':'raw',regions:freeRegions.map(r=>r.bounds.slice()),model,target:readTarget()||0,mode:coverageMode,speed:$('speed-target').valueAsNumber,options:sectorOptions()};
+ saveJSON(data,'Pocket360-plan.json');
+}
+function exportSectorPlan(){
+ if(!sectorMode||freePlan?.mode!=='sector'||!freePlan.planned||!freePlan.count)return;
+ saveJSON(sectorExport(freePlan),'Pocket360-two-sector-plan.json');
+}
+function updateSectorControls(){
+ setTool('sp-sector-toggle',sectorMode);$('sp-sector-toggle').textContent=sectorMode?'前后扇区':'原角度规划 · 切回扇区';
+ $('sp-mode-tag').textContent=sectorMode?'SPHERE / 前后扇区 · 规划':'SPHERE / 与采集计划同步';
+ $('sp-bridge-wrap').hidden=$('sp-top-wrap').hidden=$('sp-sector-counts').hidden=$('sp-sector-export').hidden=$('sp-sector-axes').hidden=!sectorMode;
+ $('sp-opt').hidden=sectorMode;$('sp-select-all').hidden=!sectorMode;
+ $('sp-legend').innerHTML=sectorMode?'<i class="sphere-key" style="background:#e8f0f7"></i>前向候选　<i class="sphere-key" style="background:#fcf3e8"></i>后向候选　<i class="sphere-key" style="background:#d8dde1"></i>当前遥控不可达　<i class="sphere-key" style="background:#eee4f6"></i>手转补区/天顶（按选项启用）　<i class="sphere-key" style="background:#b9a5e1"></i>镜头覆盖估计　<i class="sphere-key"></i>选区': '<i class="sphere-key grey"></i>官方范围外　<i class="sphere-key light"></i>实机测试区　<i class="sphere-key cover"></i>官方待测中心　<i class="sphere-key" style="background:#dfe7f0"></i>额外镜头覆盖估计　<i class="sphere-key"></i>选区与路径';
+ const b=planningBounds();for(let i=0;i<4;i++){const f=$('sp-b'+i);f.min=b[i<2?0:2];f.max=b[i<2?1:3];f.step=sectorMode?'.1':'.5';}
+}
+function switchSector(on,{convert=true,legacy=false}={}){
+ if(busy()||on===sectorMode&&!legacy)return;
+ clearGesture();stopPlanner();releaseMouse();
+ const old=freeRegions.map(r=>r.bounds.slice());if(sectorMode)sectorDraft=old;else if(freeSession)rawDraft=old;
+ const next=on?(sectorDraft??(convert&&old.length?sectorConvert(old):[])):rawDraft||[];
+ sectorMode=on;freeMode=!legacy;freeSession=!legacy;regionUndo=[];
+ freeRegions=legacy?[]:next.map(freeChoose).filter(Boolean);activeRegion=freeRegions.length-1;
+ [mapY,mapP]=zoneCenter();updateSectorControls();rebuildRegions();controls();
+ if(on)$('sp-note').textContent='灰区当前遥控不可达；仅在前后候选、启用的手转补区或天顶区框选。';
+}
+function importPlanData(data){
+ if(busy())return;
+ if(data?.schema==='pocket360.two-sector.plan.v1'&&data.mode==='dry-run'){
+  data={version:2,regions:data.source_world_regions||data.selected_world_regions,model:data.planner_model,target:data.target_count,options:data.planner_options};
+ }
+ if(!data||![1,2].includes(data.version)||!Array.isArray(data.regions)||!data.regions.length||data.regions.length>1024)throw Error('规划文件格式不支持');
+ const model=data.model||{};
+ if(!Number.isFinite(model.hf)||model.hf<25||model.hf>100||!Number.isFinite(model.vf)||model.vf<20||model.vf>85||!Number.isFinite(model.overlap)||model.overlap<20||model.overlap>80)throw Error('镜头或重叠参数无效');
+ const b0=data.version===1?RAW:WORLD;
+ for(const b of data.regions)if(!Array.isArray(b)||b.length!==4||!b.every(Number.isFinite)||!inBounds(b[0],b[2],b0)||!inBounds(b[1],b[3],b0)||b[0]>b[1]||b[2]>b[3])throw Error('文件包含无效角度区域');
+ $('sp-hf').value=model.hf;$('sp-vf').value=model.vf;$('sp-overlap').value=model.overlap;
+ coverageMode=data.mode==='compat'?'compat':'area';$('sp-opt').textContent=coverageMode==='area'?'覆盖所选面积':'保留原照片外沿';setTool('sp-opt',coverageMode==='area');
+ $('sp-target-count').value=Number.isInteger(data.target)&&data.target>=0&&data.target<=5000?data.target:0;
+ if(Number.isFinite(data.speed))$('speed-target').value=data.speed;
+ if(data.version===2&&!sectorMode)switchSector(true,{convert:false});
+ if(data.version===2){$('sp-bridge').checked=!!(data.options?.bridge||data.options?.bridge_enabled);$('sp-top').checked=data.options?.top!==false;}
+ if(data.version===1)rawDraft=data.regions.map(b=>b.slice());
+ const next=(sectorMode&&data.version===1?sectorConvert(data.regions):data.regions).map(freeChoose);
+ freeMode=true;mutateRegions(next,next.length-1);updateSectorControls();controls();
+}
+async function restoreSaved(){
+ if(busy())return;
+ try{const r=await fetch('/api/recovery-plan',{cache:'no-store',headers:{'X-Pocket-Token':token}});if(!r.ok)throw Error('尚无本地恢复方案');const data=await r.json();importPlanData(data);$('sp-note').textContent=sectorMode&&data.version===1?'已恢复'+data.regions.length+'笔，世界方向拆分为'+freeRegions.length+'选区片。原面积保留；灰区不参与本次扇区计算，原RAW仍可查看。':'已恢复本地选区，点击拍全景计算路线。';}
+ catch(e){$('sp-note').textContent=e.message;}
+}
+function importFile(e){const f=e.target.files?.[0];if(!f)return;if(f.size>262144){$('sp-note').textContent='规划文件过大';return;}f.text().then(s=>importPlanData(JSON.parse(s))).catch(e=>{$('sp-note').textContent=e.message;}).finally(()=>{e.target.value=''});}
+function solvePlan(regions,model,mode,target,notify,options=sectorOptions()){
+ if(mode==='sector')return sectorPlan(regions,model,target,options,notify);
+ if(mode==='area')return directAreaPlan(regions,model,target,notify);
+ const p=multiPlan(regions,model,true,notify);p.mode='compat';p.groups=connectedAreas(regions).length;p.target=target;p.targetMiss=target>0&&p.count>target;if(p.targetMiss)p.runnable=false;return p;
+}
+
+let plannerEpoch=0,planWorker=null,calculating=false,captureIntent=null;
+function stopPlanner(){
+ ++plannerEpoch;captureIntent=null;
+ if(planWorker){planWorker.terminate();planWorker=null;}
+ calculating=false;
+}
+function pendingPlan(){
+ return {regions:freeRegions.slice(),groups:groupsFor(freeRegions).length,mode:sectorMode?'sector':coverageMode,points:[],count:0,inputCount:0,baseline:0,duplicates:0,saved:0,model:currentModel(),planned:false,runnable:false,method:'pending'};
+}
+function completePlan(result,epoch){
+ if(epoch!==plannerEpoch)return;
+ if(planWorker){planWorker.terminate();planWorker=null;}
+ const startCapture=captureIntent===epoch;captureIntent=null;
+ calculating=false;freePlan=explicitPlan=result;
+ regionPanel();refreshPlan();invalidate();showFree();
+ if(result.mode==='sector'){$('sp-note').textContent=(result.reason||('估计覆盖 '+(result.areaCoverage*100).toFixed(1)+'% · '+result.uncovered+' 个未覆盖单元 · '+(result.parts??0)+' 个重叠拼接组。'))+(result.targetMiss?' 目标未达，未裁剪。':'')+(result.stageCounts.bridge?' 补区需手动转底座重新建立方位。':'')+(result.selectionClipped?' 原选区含 '+result.excludedSourceCount+' 片不可达部分，源选区保留，本次仅计算允许交集。':'')+' 拍摄中心避开已观测端点，按镜头覆盖原选区；真实位置由运行反馈确认。';if(startCapture&&epoch===plannerEpoch&&!editing()&&!busy()&&!manualBusy()&&!document.hidden){if(!sectorCaptureRequest(result,sectorExport(result)))actionMessage('sector_capture','路线已计算；'+sectorReady(result).reason);}return;}
+ const method=result.mode==='area'?'仅覆盖完整选中面积，预计覆盖 '+(result.areaCoverage*100).toFixed(1)+'%。':result.method==='unified'?'公共网格统一求解，保留预计照片覆盖与重叠连通。':result.method==='legacy'?'保留逐区网格和重合点去重。':'采用已验证的保守全局候选，未增加矩形外的拍摄点。';
+ const base=(result.runnable||areaBatchReady(result))?'路径已就绪；仍需相机回中及校准。':result.targetMiss?'目标 '+result.target+' 张未达到；完整路线 '+result.count+' 张。':'仅模拟：'+(result.count>49?'共 '+result.count+' 张，按完整路线分批。':'先验证待测角度。');
+ $('sp-note').textContent=base+' '+method+(result.parts===null?' 大方案拼接连通性未核验。':result.parts>1?' '+result.parts+' 个拼接组，不能保证拼成一张图。':'')+(result.limited?' 大方案保留原路径。':'');
+ // The user's initiating panorama click may continue only this exact, unchanged legacy route; sector routes never dispatch action.
+ if(startCapture&&epoch===plannerEpoch&&!editing()&&!document.hidden&&!busy()&&!manualBusy()&&state?.camera?.ready&&!state?.offlineTest&&!$('capture').disabled){action('capture');}
+}
+function cancelPlanner(){
+ stopPlanner();if(freeSession){freePlan=explicitPlan=pendingPlan();regionPanel();refreshPlan();invalidate();showFree();}
+ $('sp-note').textContent='已取消计算，选区仍保留。可继续编辑或重新计算。';
+}
+function calculatePlan(fromCapture=false){
+ if(calculating){if(!fromCapture)cancelPlanner();return;}
+ if(!freeRegions.length||busy()||editing()||manualBusy())return;
+ const target=readTarget();if(target===null){$('sp-note').textContent='请输入0或1–5000的整数目标张数';return;}
+ stopPlanner();const epoch=plannerEpoch,sourceRegions=freeRegions.map(r=>({rows:r.rows,cols:r.cols,bounds:r.bounds.slice()})),model=currentModel(),mode=sectorMode?"sector":coverageMode,options=sectorOptions();
+ const regions=sectorMode?effectiveSectorRegions(sourceRegions,options):sourceRegions;
+ const excludedSourceCount=sectorMode?sourceRegions.filter(r=>sectorClipped(r.bounds,options)).length:0;
+ if(!regions.length){freePlan=explicitPlan=pendingPlan();regionPanel();refreshPlan();$('sp-note').textContent='选区没有当前允许的交集；已保留原选区，未启动计算。';return;}
+ if(regions.length>2048){$('sp-note').textContent='有效交集分片过多；选区保留，请减少笔画。';return;}
+ const finishResult=result=>{if(mode==='sector'){result.sourceRegions=sourceRegions;result.selectionClipped=excludedSourceCount>0;result.excludedSourceCount=excludedSourceCount;}completePlan(result,epoch);};
+ if(fromCapture===true)captureIntent=epoch;
+ freePlan=explicitPlan=pendingPlan();calculating=true;freePlan.calculating=true;regionPanel();refreshPlan();invalidate();showFree();
+ $('sp-note').textContent='计算所有选区并集、覆盖与路径…';
+ const progress=label=>{if(epoch===plannerEpoch){$('sp-note').textContent=label+'…';}};
+ const fallback=()=>{
+  if(epoch!==plannerEpoch)return;
+  setTimeout(()=>{if(epoch!==plannerEpoch)return;try{finishResult(solvePlan(regions,model,mode,target,progress,options));}catch(e){cancelPlanner();$('sp-note').textContent='路线计算失败，选区保留。可重新计算或切换原网格。';}},30);
+ };
+ try{
+  // Pure computation runs in a dedicated browser worker, so UI and Escape
+  // remain responsive even while processing a larger sphere footprint.
+  planWorker=new Worker('/planner-worker.js');
+  planWorker.onmessage=e=>{if(epoch!==plannerEpoch)return;if(e.data.progress)progress(e.data.progress);else if(e.data.plan)finishResult(e.data.plan);else if(e.data.error){cancelPlanner();$('sp-note').textContent='计算失败：'+e.data.error+'。选区保留。';}};
+  planWorker.onerror=()=>{if(epoch!==plannerEpoch)return;if(planWorker){planWorker.terminate();planWorker=null;}fallback();};
+  planWorker.postMessage({regions,model,mode,target,options});
+ }catch(e){if(planWorker){planWorker.terminate();planWorker=null;}fallback();}
+}
+
+window.prepareCapturePlan=()=>{
+ // Default grid or a finished legacy plan keeps its existing capture action. A free draft starts the worker, not a camera command.
+ if(!freeSession||!freePlan||(!sectorMode&&freePlan.planned))return false;
+ if(sectorMode&&freePlan.planned){if(!sectorCaptureRequest(freePlan,sectorExport(freePlan)))actionMessage('sector_capture',sectorReady(freePlan).reason);return true;}
+ if(freeRegions.length&&!calculating&&!editing()&&!busy()&&!manualBusy())calculatePlan(true);
+ return true;
+};
+function selectedBounds(p){return p?.regions?(p.sourceRegions||p.regions).map(r=>r.bounds):p?[p.bounds||[-p.yaw,p.yaw,-p.tilt,p.tilt]]:[]}
+function actualVisualPlan(){return sectorMode?freePlan:(freePlan||plan);}
+function travelRoute(points){
+ if(!points.length)return points;
+ let prev={y:0,p:0},out=[prev];
+ for(const q of points){if(q.p!==prev.p)out.push({y:prev.y,p:q.p});if(q.y!==prev.y||q.p!==prev.p)out.push(q);prev=q;}
+ return out;
+}
+function showFree(){
+ const p=freePlan;
+ if(p?.mode==="sector"&&p.planned){const z=p.stageCounts;$('sp-summary').textContent=(p.sourceRegions?.length??p.regions.length)+' 选区片'+(p.selectionClipped?'→'+p.regions.length+' 有效片':'')+' → '+p.groups+' 连通区 · '+p.count+' 张候选 · 覆盖 '+(p.areaCoverage*100).toFixed(1)+'% · '+(state?.sectorCapture?.available?'路线':'待启动采集组件');$('sp-sector-counts').textContent='前 '+z.front+' / 后 '+z.rear+' / 补 '+z.bridge+' / 顶 '+z.cap;$('sp-sector-export').disabled=!p.count;return;}
+ $('sp-sector-export').disabled=true;$('sp-sector-counts').textContent='前 / 后 / 补区 / 顶部';
+ if(p&&!p.planned){$('sp-summary').textContent=p.regions.length?p.regions.length+(p.mode==='sector'?' 选区片→':' 笔→')+p.groups+' 连通区 · '+(calculating?'正在计算路线':'待点击拍全景'):'尚无自由拍摄区域';return;}
+ if(!p){if(plan)$('sp-summary').textContent=plan.rows+'行 × '+plan.cols+'列 · '+plan.rows*plan.cols+'张 · ±'+plan.yaw+'° / ±'+plan.tilt+'°';return;}
+ $('sp-summary').textContent=p.regions.length+' 笔→'+(p.groups??p.regions.length)+' 连通区 · '+p.inputCount+'→'+p.count+' 张'+(p.mode==='area'?' · 覆盖 '+(p.areaCoverage*100).toFixed(1)+'%':p.method==='unified'?'（公共网格）':p.optimized?'（保守并集优化）':'')+(p.targetMiss?' · 目标 '+p.target+' 未达':'')+(p.parts>1?' · '+p.parts+' 个拼接组':'')+' · '+(p.runnable?'试拍':'模拟');
+}
+function fillBounds(p){p.bounds.forEach((x,i)=>$('sp-b'+i).value=x);}
+function regionPanel(){
+ const list=$('sp-regions');list.replaceChildren();
+ freeRegions.forEach((r,i)=>{
+   const group=document.createElement('span');group.className='sp-chip'+(i===activeRegion?' active':'');
+   const a=document.createElement('button');a.type='button';a.textContent='笔画 '+(i+1);a.title=r.bounds[0]+'…'+r.bounds[1]+'° / '+r.bounds[2]+'…'+r.bounds[3]+'°';
+   a.setAttribute('aria-label','笔画 '+(i+1)+' '+a.title);a.onclick=()=>{clearGesture();activeRegion=i;fillBounds(r);regionPanel();invalidate();};
+   const del=document.createElement('button');del.type='button';del.textContent='×';del.setAttribute('aria-label','删除区域 '+(i+1));del.onclick=()=>mutateRegions(freeRegions.filter((_,k)=>k!==i),Math.min(i,freeRegions.length-2));
+   group.append(a,del);list.append(group);
+ });
+ $('sp-undo').disabled=!regionUndo.length;$('sp-clear').disabled=!freeRegions.length;$('sp-update').disabled=activeRegion<0;const btn=$('sp-calc');btn.disabled=!freeRegions.length;btn.textContent=calculating?'取消计算':freePlan?.planned?'重新计算':'计算路线';
+ $('sp-regions-hint').textContent=freeRegions.length?freeRegions.length+(sectorMode?' 选区片，合并为 ':' 笔，合并为 ')+groupsFor(freeRegions).length+' 连通区；点击笔画编辑':'框选笔画，接壤自动合并';
+}
+function rebuildRegions(){
+ stopPlanner();freePlan=freeSession?pendingPlan():null;explicitPlan=freePlan;
+ if(activeRegion>=0&&freeRegions[activeRegion])fillBounds(freeRegions[activeRegion]);
+ regionPanel();refreshPlan();invalidate();showFree();
+ $('sp-note').textContent=!freePlan?'已恢复原对称计划。':freeRegions.length?(sectorMode&&freeRegions.some(r=>sectorClipped(r.bounds))?'已保留源选区；灰区不参与当前扇区计算。点击拍全景计算允许交集。':'选区已保存；点击拍全景时计算完整路线。'):sectorMode?'灰区当前遥控不可达；请在允许区域框选。':'自由区域已清空。可继续框选。';
+}
+function mutateRegions(next,active){
+ if(busy())return;
+ clearGesture();regionUndo.push({regions:freeRegions.slice(),active:activeRegion,session:freeSession});
+ if(regionUndo.length>50)regionUndo.shift();freeSession=true;freeRegions=next;activeRegion=active;rebuildRegions();
+}
+function commitFree(p,replace=false){
+ if(!p||busy())return false;
+ if(sectorMode){const source=p.split||[p],next=source.flatMap(r=>sectorClipBounds(r.bounds)).map(freeChoose).filter(Boolean);
+  if(!next.length){$('sp-note').textContent='当前遥控不可达，未添加选区。';return false;}
+  const insert=replace&&activeRegion>=0?activeRegion:freeRegions.length,keep=replace&&activeRegion>=0?freeRegions.filter((_,i)=>i!==activeRegion):freeRegions.slice();
+  if(keep.length+next.length>1024){$('sp-note').textContent='编辑数据已达计算预算，原选区未改变。';return false;}
+  keep.splice(insert,0,...next);mutateRegions(keep,insert+next.length-1);
+  if(source.some(r=>sectorClipped(r.bounds)))$('sp-note').textContent='已仅保留当前允许的交集；点击拍全景计算路线。';return true;
+ }
+ if(p.split){const next=p.split;if(freeRegions.length+next.length>1024)return;mutateRegions([...freeRegions,...next],freeRegions.length+next.length-1);return;}
+ if(replace&&activeRegion>=0&&freeRegions[activeRegion]){const next=freeRegions.slice();next[activeRegion]=p;mutateRegions(next,activeRegion);}
+ else {if(freeRegions.length>=(sectorMode?1024:512)){$('sp-note').textContent='编辑数据已达512笔计算预算，请合并或导出已有选区。已有规划未改变。';return;}mutateRegions([...freeRegions,p],freeRegions.length);}
+}
+function undoRegions(){if(busy()||!regionUndo.length)return;clearGesture();const prev=regionUndo.pop();freeRegions=prev.regions;activeRegion=prev.active;freeSession=prev.session;freeMode=true;rebuildRegions();controls();}
+function leaveFree(){
+ if(busy())return;
+ if(freeSession){regionUndo.push({regions:freeRegions.slice(),active:activeRegion,session:freeSession});if(regionUndo.length>50)regionUndo.shift();}
+ stopPlanner();freeSession=false;freeRegions=[];activeRegion=-1;freePlan=explicitPlan=null;regionPanel();refreshPlan();refreshKey='';sync();invalidate();
+}
+function fromRawInputs(replace=false){const p=freeChoose([0,1,2,3].map(i=>$('sp-b'+i).valueAsNumber));if(p)commitFree(p,replace);else $('sp-note').textContent='请输入从小到大的当前坐标范围内角度。原计划未修改。';}
+function recomputeRegions(){if(busy())return;if(freeRegions.length)mutateRegions(freeRegions.map(r=>freeChoose(r.bounds)),activeRegion);else if(!freeSession&&plan)apply(plan.yaw,plan.tilt);}
+function toggleOptimization(){if(busy()||sectorMode)return;coverageMode=coverageMode==='area'?'compat':'area';setTool('sp-opt',coverageMode==='area');$('sp-opt').textContent=coverageMode==='area'?'覆盖所选面积':'保留原照片外沿';if(freeSession)rebuildRegions();}
+
+
+function shader(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+if(gl){program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,'attribute vec3 a;uniform vec2 sc;uniform mat3 cam;uniform bool inside;uniform int projectionType;uniform vec2 mapCenter;uniform float size;varying float front;void main(){vec3 q=cam*a;front=1.;if(projectionType==2){gl_Position=vec4((a.xy-mapCenter)*sc,0.,1.);}else if(inside&&projectionType==1){float rr=length(q.xy);float theta=atan(rr,q.z);vec2 uv=rr>0.000001?q.xy*theta/rr:vec2(q.z<0.?3.14:0.,0.);gl_Position=vec4(uv*sc,0.,1.);front=q.z;}else{gl_Position=inside?vec4(q.xy*sc,q.z*.25,q.z):vec4(q.xy*sc,-q.z*.45,1.);}gl_PointSize=size;}'));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision mediump float;uniform vec4 col;varying float front;void main(){if(front<0.)discard;gl_FragColor=col;}'));gl.linkProgram(program);gl.useProgram(program);basisLoc=gl.getUniformLocation(program,'cam');attr=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(attr);scale=gl.getUniformLocation(program,'sc');inner=gl.getUniformLocation(program,'inside');color=gl.getUniformLocation(program,'col');size=gl.getUniformLocation(program,'size');projLoc=gl.getUniformLocation(program,'projectionType');mapLoc=gl.getUniformLocation(program,'mapCenter')}else $('sp-tip').textContent='WebGL 不可用，可直接使用左侧采集计划';
+const N=(a,b,i,n)=>n===1?0:a+(b-a)*i/(n-1);
+function route(p){if(p.regions)return p.points;if(p.bounds)return freeRoute(p);let arr=[];for(let i=0;i<p.rows;i++){let tilt=N(-p.tilt,p.tilt,i,p.rows);for(let j=0;j<p.cols;j++){arr.push({y:N(-p.yaw,p.yaw,i%2?p.cols-1-j:j,p.cols),p:tilt})}}return arr}
+function arrays(span,lo,hi){if(span===0)return[1];return Array.from({length:8},(_,i)=>i+2).filter(n=>2*span/(n-1)>=lo&&2*span/(n-1)<=hi)}
+function choose(y,t){y=clamp(Math.round(y*2)/2,0,45);t=clamp(Math.round(t*2)/2,0,40);if(y>0&&y<3)y=3;if(t>0&&t<6)t=6;if(y===0&&t===0)y=3;
+ let hf=clamp(+$('sp-hf').value||82,25,100),vf=clamp(+$('sp-vf').value||52,20,85),ov=clamp(+$('sp-overlap').value||45,20,80)/100,hStep=clamp(hf*(1-ov),6,35),vStep=clamp(vf*(1-ov),12,25);
+ let best=null;for(let cols of arrays(y,6,35))for(let rows of arrays(t,12,25)){if(rows*cols<2||rows*cols>49)continue;const hs=cols>1?2*y/(cols-1):0,vs=rows>1?2*t/(rows-1):0;let penalty=(cols>1?Math.abs(hs-hStep)/hStep+(hs>hStep?3*(hs-hStep)/hStep:0):0)+(rows>1?Math.abs(vs-vStep)/vStep+(vs>vStep?3*(vs-vStep)/vStep:0):0);if(!best||penalty<best.penalty)best={rows,cols,yaw:y,tilt:t,penalty}}
+ return best}
+function sync(){let key=['rows','cols','yaw-span','tilt-span','speed-target'].map(id=>$(id).value).join('|');if(key===refreshKey)return;refreshKey=key;try{plan=readLegacyPlan();pts=route(plan);let hs=plan.cols>1?2*plan.yaw/(plan.cols-1):0,vs=plan.rows>1?2*plan.tilt/(plan.rows-1):0;if(!freePlan)$('sp-summary').textContent=plan.rows+'行 × '+plan.cols+'列 · '+pts.length+'张 · ±'+plan.yaw+'° / ±'+plan.tilt+'° · 步距 '+hs.toFixed(1)+'° / '+vs.toFixed(1)+'°'}catch(e){plan=null;pts=[];$('sp-summary').textContent='当前采集计划无效 · 请调整左侧参数'}draw()}
+function apply(y,t){if(actionPending||state?.job?.state==='running')return;leaveFree();let p=choose(y,t);if(!p)return;for(let [id,k] of [['rows','rows'],['cols','cols'],['yaw-span','yaw'],['tilt-span','tilt']])$(id).value=p[k];refreshPlan();sync();$('sp-note').textContent='已更新左侧采集计划；实际采集仍须手动点击原有开始按钮。'} 
+function drawData(data,typ,col,s=1){if(!data.length)return;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data.flat()),gl.STATIC_DRAW);batches.push({b,typ,col,s,count:data.length})}
+function drawMeshes(){const B=basis(oy,op);gl.uniformMatrix3fv(basisLoc,false,new Float32Array([B[0][0],B[1][0],B[2][0],B[0][1],B[1][1],B[2][1],B[0][2],B[1][2],B[2][2]]));for(const m of batches){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);gl.vertexAttribPointer(attr,3,gl.FLOAT,false,0,0);gl.uniform4fv(color,m.col);gl.uniform1f(size,m.s);gl.drawArrays(m.typ,0,m.count)}}
+function quad(y,p){let a=v(y-2,p-2),b=v(y+2,p-2),d=v(y-2,p+2),cc=v(y+2,p+2);return[a,b,cc,a,cc,d]}
+function path(arr,h){let out=[];for(let i=1;i<arr.length;i++){let a=arr[i-1],b=arr[i],n=Math.max(1,Math.ceil(Math.max(Math.abs(a.y-b.y),Math.abs(a.p-b.p))/3));for(let j=0;j<n;j++){let x=j/n,z=(j+1)/n;out.push(lift(v(a.y+(b.y-a.y)*x,a.p+(b.p-a.p)*x),h),lift(v(a.y+(b.y-a.y)*z,a.p+(b.p-a.p)*z),h))}}return out}
+function arrows(arr){let out=[];for(let i=1;i<arr.length;i++){let a=arr[i-1],b=arr[i],dy=b.y-a.y,dp=b.p-a.p,cy=(a.y+b.y)/2,cp=(a.p+b.p)/2,cos=Math.max(.25,Math.cos(cp*R)),len=Math.hypot(dy*cos,dp),k=Math.min(3,len*.22);if(len<2||Math.abs(cp)>=88)continue;let uy=dy*cos/len,up=dp/len;for(let side of [-1,1])out.push(lift(v(cy+(-uy*k+side*up*k*.5)/cos,cp-up*k-side*uy*k*.5),1.03),lift(v(cy,cp),1.03))}return out}
+
+function drawRawMap(p,routePts,dpr){
+ if(sectorMode){drawSectorMap(p,routePts,dpr);return;}
+ const q=(y,t)=>[y,t,0],tri=(a,b,c,d)=>[q(a,c),q(b,c),q(b,d),q(a,c),q(b,d),q(a,d)];
+ drawData(tri(...RAW),gl.TRIANGLES,[.73,.84,.9,1]);
+ drawData(tri(...SAFE),gl.TRIANGLES,[1,.94,.88,1]);
+ const lines=[];for(let y=-225;y<=45;y+=15)lines.push(q(y,-120),q(y,70));for(let t=-120;t<=60;t+=15)lines.push(q(-235,t),q(58,t));
+ drawData(lines,gl.LINES,[.6,.67,.73,1]);
+ if(p){
+  selectedBounds(p).forEach((b,i)=>{drawData(tri(...b),gl.TRIANGLES,[1,.77,.59,1]);});
+  const bounds=selectedBounds(p);drawData(unionEdges(bounds).flatMap(e=>e.map(v=>q(v.y,v.p))),gl.LINES,[.64,.18,.03,1]);if(bounds[activeRegion]){const [yl,yh,tl,th]=bounds[activeRegion];drawData([q(yl,tl),q(yh,tl),q(yh,tl),q(yh,th),q(yh,th),q(yl,th),q(yl,th),q(yl,tl)],gl.LINES,[.96,.54,.24,1]);}
+  const route=[],travel=p.regions?travelRoute(routePts):routePts;for(let i=1;i<travel.length;i++)route.push(q(travel[i-1].y,travel[i-1].p),q(travel[i].y,travel[i].p));
+  drawData(route,gl.LINES,[.93,.32,.07,1]);drawData(routePts.map(x=>q(x.y,x.p)),gl.POINTS,[.85,.29,.05,1],5*dpr);
+ }
+ drawData([q(0,0)],gl.POINTS,[.12,.18,.22,1],8*dpr);
+}
+
+const SECTOR_COLORS={front:[.91,.94,.97,1],rear:[.99,.96,.92,1],bridge:[.93,.89,.96,1],seam:[.84,.86,.88,1],cap:[.94,.90,.97,1]};
+function sectorTracks(points){return SECTOR_STAGES.filter(s=>s!=='cap').map(stage=>points.filter(q=>q.stage===stage));}
+function sectorMapLines(arr,q){let out=[];for(let i=1;i<arr.length;i++){let a=arr[i-1],b=arr[i],n=Math.max(1,Math.ceil(Math.max(Math.abs(a.y-b.y),Math.abs(a.p-b.p))/3));for(let j=0;j<n;j++){const u=j/n,w=(j+1)/n,x=sectorWrap(a.y+(b.y-a.y)*u),y=sectorWrap(a.y+(b.y-a.y)*w),pl=a.p+(b.p-a.p)*u,ph=a.p+(b.p-a.p)*w;if(Math.abs(y-x)<180)out.push(q(x,pl),q(y,ph));else {let edge=y>x?-180:180,mid=pl+(ph-pl)*(edge-x)/(y-x+(y>x?-360:360));out.push(q(x,pl),q(edge,mid),q(-edge,mid),q(y,ph));}}}return out;}
+function lensCells(routePts,model){const frames=routePts.map(q=>basis(q.y,q.p)),tx=Math.tan(model.hf*R/2),ty=Math.tan(model.vf*R/2),out=[];for(let y=-178;y<180;y+=4)for(let t=-88;t<90;t+=4){let d=v(y,t);if(frames.some(b=>{let z=dot(d,b[2]);return z>0&&Math.abs(dot(d,b[0]))<=tx*z&&Math.abs(dot(d,b[1]))<=ty*z}))out.push([y,t]);}return out;}
+function drawSectorMap(p,routePts,dpr){
+ const q=(y,t)=>[y,t,0],tri=(a,b,c,d)=>[q(a,c),q(b,c),q(b,d),q(a,c),q(b,d),q(a,d)];
+ drawData(tri(-180,180,-90,90),gl.TRIANGLES,SECTOR_COLORS.seam);
+ const opts=sectorOptions();for(const [stage,a,z] of [['front',-48.1,162.5],['rear',168.7,225.1],...(opts.bridge?[['bridge',225.1,311.9]]:[])])for(const b of sectorSplit([a,z,-55.2,68]))drawData(tri(...b),gl.TRIANGLES,SECTOR_COLORS[stage]);if(opts.top)drawData(tri(-180,180,68,90),gl.TRIANGLES,SECTOR_COLORS.cap);
+ const source=selectedBounds(p),bounds=source.flatMap(b=>sectorClipBounds(b,opts)),covered=routePts.length?lensCells(routePts,p?.model||currentModel()):[];
+ for(const b of bounds)drawData(tri(...b),gl.TRIANGLES,[1,.79,.6,1]);
+ // A stippled layer distinguishes nominal lens footprint from candidate heading.
+ drawData(covered.map(([y,t])=>q(y,t)),gl.POINTS,[.59,.47,.77,1],2*dpr);
+ let lines=[];for(let y=-180;y<=180;y+=15)lines.push(q(y,-90),q(y,90));for(let t=-90;t<=90;t+=15)lines.push(q(-180,t),q(180,t));drawData(lines,gl.LINES,[.64,.68,.73,1]);
+ if(source.some(b=>sectorClipped(b,opts)))drawData(unionEdges(source).flatMap(e=>e.map(v=>q(v.y,v.p))),gl.LINES,[.47,.49,.52,1]);
+ drawData(unionEdges(bounds).flatMap(e=>e.map(v=>q(v.y,v.p))),gl.LINES,[.76,.27,.06,1]);
+ if(source[activeRegion])for(const [a,z,l,h] of sectorClipBounds(source[activeRegion],opts)){drawData([q(a,l),q(z,l),q(z,l),q(z,h),q(z,h),q(a,h),q(a,h),q(a,l)],gl.LINES,[.9,.42,.12,1]);}
+ for(const stage of SECTOR_STAGES){const arr=routePts.filter(q=>q.stage===stage);drawData(sectorMapLines(arr,q),gl.LINES,stage==='front'?[.12,.37,.69,1]:stage==='rear'?[.83,.3,.06,1]:[.36,.29,.49,1]);drawData(arr.map(v=>q(sectorWrap(v.y),v.p)),gl.POINTS,stage==='front'?[.12,.37,.69,1]:stage==='rear'?[.83,.3,.06,1]:[.36,.29,.49,1],6*dpr);}
+ drawData([q(0,0),q(179.9,0)],gl.POINTS,[.13,.16,.2,1],8*dpr);
+}
+function drawSectorSphere(p,routePts,dpr){
+ const opts=sectorOptions(),source=selectedBounds(p),bounds=source.flatMap(b=>sectorClipBounds(b,opts));
+ // Tessellate exact stage and selected boundaries: no 4-degree cell can spill
+ // into a masked region at the seam or measured endpoint.
+ const surface=(b,rad=1)=>{const [a,z,l,h]=b,nx=Math.max(1,Math.ceil((z-a)/4)),ny=Math.max(1,Math.ceil((h-l)/4)),out=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const y0=a+(z-a)*i/nx,y1=a+(z-a)*(i+1)/nx,p0=l+(h-l)*j/ny,p1=l+(h-l)*(j+1)/ny;const v0=lift(v(y0,p0),rad),v1=lift(v(y1,p0),rad),v2=lift(v(y1,p1),rad),v3=lift(v(y0,p1),rad);out.push(v0,v1,v2,v0,v2,v3);}return out;};
+ drawData(surface([-180,180,-90,-55.2]),gl.TRIANGLES,SECTOR_COLORS.seam);
+ drawData(surface([-180,180,68,90]),gl.TRIANGLES,opts.top?SECTOR_COLORS.cap:SECTOR_COLORS.seam);
+ for(const [stage,a,z] of [['front',-48.1,162.5],['seam',162.5,168.7],['rear',168.7,225.1],['bridge',225.1,311.9]])for(const b of sectorSplit([a,z,-55.2,68]))drawData(surface(b),gl.TRIANGLES,SECTOR_COLORS[stage==='bridge'&&!opts.bridge?'seam':stage]);
+ drawData(bounds.flatMap(b=>surface(b,1.002)),gl.TRIANGLES,[1,.79,.6,1]);
+ if(routePts.length)drawData(lensCells(routePts,p?.model||currentModel()).map(([y,t])=>lift(v(y,t),1.008)),gl.POINTS,[.59,.47,.77,1],2*dpr);
+ let g=[];for(let y=-180;y<180;y+=15)for(let t=-90;t<90;t+=3)g.push(lift(v(y,t),1.004),lift(v(y,t+3),1.004));for(let t=-75;t<=75;t+=15)for(let y=-180;y<180;y+=3)g.push(lift(v(y,t),1.004),lift(v(y+3,t),1.004));drawData(g,gl.LINES,[.64,.68,.71,1]);
+ if(source.some(b=>sectorClipped(b,opts)))drawData(unionEdges(source).flatMap(e=>path(e,1.012)),gl.LINES,[.47,.49,.52,1]);drawData(unionEdges(bounds).flatMap(e=>path(e,1.012)),gl.LINES,[.76,.27,.06,1]);if(source[activeRegion])for(const [yl,yh,tl,th] of sectorClipBounds(source[activeRegion],opts)){drawData(path([{y:yl,p:tl},{y:yh,p:tl},{y:yh,p:th},{y:yl,p:th},{y:yl,p:tl}],1.014),gl.LINES,[.96,.54,.24,1]);}
+ for(const stage of SECTOR_STAGES){const arr=routePts.filter(q=>q.stage===stage),color=stage==='front'?[.12,.37,.69,1]:stage==='rear'?[.83,.3,.06,1]:[.36,.29,.49,1];drawData(path(arr,1.018),gl.LINES,color);drawData(arrows(arr),gl.LINES,color);drawData(arr.map(q=>lift(v(q.y,q.p),1.022)),gl.POINTS,color,6*dpr);}
+ drawData([lift(v(0,0),1.03),lift(v(179.9,0),1.03)],gl.POINTS,[.12,.18,.22,1],9*dpr);
+}
+function draw(){if(!gl)return;const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio||1,2);if(!w||!h)return;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}({radius,sx,sy}=projection());gl.viewport(0,0,c.width,c.height);gl.clearColor(.962,.962,.952,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform1i(projLoc,view==='map'?2:lens==='angular'&&view==='inside'?1:0);gl.uniform2f(mapLoc,mapY,mapP);
+ if(view==='map'){gl.uniform2f(scale,sx,sy);gl.uniform1i(inner,0);gl.disable(gl.DEPTH_TEST)}else if(view==='inside'){gl.uniform2f(scale,sx,sy);gl.uniform1i(inner,1);gl.disable(gl.DEPTH_TEST)}else{gl.uniform2f(scale,2*radius/w,2*radius/h);gl.uniform1i(inner,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)}
+ const p=actualVisualPlan();let routePts=p?route(p):[];let model=p?.model||currentModel(),hf=model.hf,vf=model.vf,k=p?[p.rows,p.cols,p.yaw,p.tilt,p.bounds?.join(':'),p.regions?JSON.stringify(p.regions):'',p.planned,p.keep?.join(':'),p.waypoints?.map(q=>q.join(':')).join(','),activeRegion,hf,vf].join(','):'';
+ const scene=k+'|'+dpr+'|'+(view==='map'?'map':'sphere')+'|'+sectorMode+'|'+(sectorMode?JSON.stringify(sectorOptions()):'')+'|'+(p?.mode==='sector'?JSON.stringify(p.points):'');if(meshKey!==scene){for (const b of batches)gl.deleteBuffer(b.b);batches=[];meshKey=scene;
+ if(view==='map')drawRawMap(p,routePts,dpr);else if(sectorMode)drawSectorSphere(p,routePts,dpr);else{
+ if(k!==coverCacheKey){coverCacheKey=k;coverCache=new Set();const frames=routePts.map(q=>basis(q.y,q.p)),tx=Math.tan(hf*R/2),ty=Math.tan(vf*R/2);for(let y=-178;y<180;y+=4)for(let t=-88;t<90;t+=4){let d=v(y,t);if(frames.some(b=>{let z=dot(d,b[2]);return z>0&&Math.abs(dot(d,b[0]))<=tx*z&&Math.abs(dot(d,b[1]))<=ty*z}))coverCache.add(y+','+t)}}
+ const regions=selectedBounds(p);let f=[[],[],[],[],[]];for(let y=-178;y<180;y+=4)for(let t=-88;t<90;t+=4){let active=inBounds(y,t,SAFE),sel=regions.some(b=>rawCandidates(y,t,b).length>0),nominal=rawCandidates(y,t).length>0,covered=coverCache.has(y+','+t);f[sel?2:active?1:nominal?3:covered?4:0].push(...quad(y,t))}let colors=[[.84,.87,.89,1],[1,.94,.88,1],[1,.77,.59,1],[.73,.84,.9,1],[.87,.90,.94,1]];f.forEach((a,i)=>drawData(a,gl.TRIANGLES,colors[i]));let g=[];for(let y=-180;y<180;y+=15)for(let p=-90;p<90;p+=3)g.push(lift(v(y,p),1.004),lift(v(y,p+3),1.004));for(let p=-75;p<=75;p+=15)for(let y=-180;y<180;y+=3)g.push(lift(v(y,p),1.004),lift(v(y+3,p),1.004));drawData(g,gl.LINES,[.64,.68,.71,1]);drawData(unionEdges(regions).flatMap(e=>path(e,1.012)),gl.LINES,[.64,.18,.03,1]);if(regions[activeRegion]){const [yl,yh,tl,th]=regions[activeRegion];drawData(path([{y:yl,p:tl},{y:yh,p:tl},{y:yh,p:th},{y:yl,p:th},{y:yl,p:tl}],1.014),gl.LINES,[.96,.54,.24,1]);}
+ const travel=p?.regions?travelRoute(routePts):routePts;drawData(path(travel,1.018),gl.LINES,[.93,.32,.07,1]);drawData(arrows(travel),gl.LINES,[.67,.19,.03,1]);drawData(routePts.map(p=>lift(v(p.y,p.p),1.022)),gl.POINTS,[.92,.32,.06,1],6*dpr);drawData([lift(v(0,0),1.03)],gl.POINTS,[.12,.18,.22,1],9*dpr);}}drawMeshes();updateMaskLabels();$('sp-view').textContent=view==='map'?(sectorMode?'世界方位 −180°…180° · 光轴纬度 −90°…90° · 中心 ':'水平 −235°…58° · 俯仰 −120°…70° · 中心 ')+Math.round(mapY)+'° / '+Math.round(mapP)+'°':Math.round(oy)+'° / '+Math.round(op)+'°'+(view==='inside'?' · 视野 '+Math.round(deg(2*(lens==='angular'?1/sx:Math.atan(1/sx))))+'° × '+Math.round(deg(2*(lens==='angular'?1/sy:Math.atan(1/sy))))+'°':'');showFree()}
+ function pick(e){const {radius,sx,sy}=projection();let b=c.getBoundingClientRect(),nx=clamp(2*(e.clientX-b.left)/b.width-1,-1,1),ny=clamp(1-2*(e.clientY-b.top)/b.height,-1,1),x,y,z;if(view==='map')return {y:mapY+nx/sx,p:mapP+ny/sy,raw:true};if(view==='inside'){x=nx/sx;y=ny/sy;if(lens==='angular'){let a=Math.hypot(x,y),k=a>1e-8?Math.sin(a)/a:1;z=Math.cos(a);x*=k;y*=k}else{z=1;let n=Math.hypot(x,y,z);x/=n;y/=n;z/=n}}else{x=nx*c.clientWidth/(2*radius);y=ny*c.clientHeight/(2*radius);let n=x*x+y*y;if(n>1)return null;z=Math.sqrt(1-n)}let B=basis(oy,op),d=[0,1,2].map(i=>B[0][i]*x+B[1][i]*y+B[2][i]*z);return{y:deg(Math.atan2(d[0],d[2])),p:deg(Math.asin(clamp(d[1],-1,1)))}}
+const panel = $('sphere-panel'), rectBox = $('sp-box'), touches = new Map();
+let pinch = null, raf = 0, targetZoom = 1, zoom = 1;
+let focusSession = false, realFullscreen = false, focusEpoch = 0,ignoreLockMove=false,gestureSerial=0,gestureCooldownUntil=0;
+const span = (n, a, b) => Math.max(a, Math.min(b,n));
+const locked = () => document.pointerLockElement === c;
+const busy = () => actionPending || state?.job?.state === 'running';
+const canLock = () => !!c.requestPointerLock && matchMedia('(any-pointer:fine)').matches;
+const editing = () => !!down || !!pinch;
+function zoomTarget(value, smooth=true) {
+  if (!Number.isFinite(value) || editing()) return;
+  targetZoom = span(value, .80, 4);
+  if (!smooth) zoom = targetZoom;
+  invalidate();
+}
+function invalidate() {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf=0;
+    const gap = targetZoom - zoom;
+    zoom += Math.abs(gap)<.002 ? gap : gap*.30;
+    draw();
+    const label = (Math.round(zoom*100)/100).toFixed(2).replace(/\.?0+$/,'')+'×';
+    $('sp-zoom-level').textContent=label;
+    if (zoom!==targetZoom) invalidate();
+  });
+}
+function projection() {
+ const w=c.clientWidth||1,h=c.clientHeight||1,a=w/h;
+ if(view==='map'){const px=Math.min(w/(sectorMode?390:330),h/(sectorMode?206:216))*zoom;return {sx:2*px/w,sy:2*px/h,radius:0};}
+ const q=lens==='angular'?Math.min(47*R,60*R/a,64*R/Math.hypot(a,1)):Math.min(Math.tan(30*R),Math.tan(39*R)/a);
+ return {sx:zoom/(q*a),sy:zoom/q,radius:Math.min(w,h)*.445*zoom};
+}
+function setLook(y,p) { oy=((y+180)%360+360)%360-180; op=span(p,-85,85); invalidate(); }
+function dragLook(dx,dy,fps) {
+  const pj=projection();
+  if(view==='map'){const b=planningBounds();mapY=clamp(mapY-dx*2/(pj.sx*c.clientWidth),b[0],b[1]);mapP=clamp(mapP+dy*2/(pj.sy*c.clientHeight),b[2],b[3]);invalidate();return;}
+  const gain=view==='inside' ? deg(2*(lens==='angular'?1/pj.sx:Math.atan(1/pj.sx)))/Math.max(1,c.clientWidth) : 105/(Math.max(1,Math.min(c.clientWidth,c.clientHeight))*zoom);
+  setLook(oy+(fps?1:-1)*dx*gain,op+(fps?-1:1)*dy*gain);
+}
+function setTool(id,yes) { const el=$(id); el.classList.toggle('sel',yes); el.setAttribute('aria-pressed',String(yes)); }
+function controls(){
+  for (const [id,yes] of [['sp-inside',view==='inside'],['sp-outside',view==='outside'],['sp-map',view==='map'],['sp-free-toggle',freeMode],['sp-select',mode==='select'],['sp-orbit',mode==='orbit']]) setTool(id,yes);
+  panel.classList.toggle('sp-locked',locked());rectBox.style.borderStyle=sectorMode?'dashed':'';rectBox.style.background=sectorMode?'rgba(80,80,80,.035)':'';$('sp-lens').hidden=view!=='inside';$('sp-lens').textContent=lens==='angular'?'均匀投影':'透视投影';$('sp-raw').hidden=$('sp-region-bar').hidden=!freeMode;
+  $('sp-fps').hidden=!focusSession||view!=='inside'||!canLock()||locked();
+  $('sp-fullscreen').textContent=focusSession?'退出全屏':'全屏规划 ↗';
+  $('sp-tip').textContent=!gl?'WebGL 不可用，请使用左侧采集计划':locked()?(down?'松开应用范围 · 右键取消':'鼠标环视 · 左键框选追加 · 滚轮缩放 · Esc 释放鼠标'):(mode==='orbit'?'拖动旋转 · 滚轮或双指缩放':(freeMode?'拖动添加区域':'拖出对称范围')+' · 滚轮或双指缩放');
+  if(sectorMode&&mode==='select'&&!locked())$('sp-tip').textContent+=' · 灰区不可划';c.style.cursor=locked()?'none':mode==='orbit'?(down?'grabbing':'grab'):'crosshair';
+  invalidate();
+}
+function showBox(p) {
+  Object.assign(rectBox.style,{display:'block',left:Math.min(p.x,down.x)+'px',top:Math.min(p.y,down.y)+'px',width:Math.abs(p.x-down.x)+'px',height:Math.abs(p.y-down.y)+'px'});
+}
+function clearGesture(){
+ const g=down;down=draft=null;rectBox.style.display='none';
+ if(g){
+   gestureCooldownUntil=Date.now()+220;markGesture('released',g.serial);
+   if(g.id!=='fps'&&c.hasPointerCapture?.(g.id)){try{c.releasePointerCapture(g.id);}catch(_){}}
+ }
+ invalidate();
+}
+function clearAll() {clearGesture();pinch=null;touches.clear();controls();}
+function local(e) {const r=c.getBoundingClientRect();return {x:span(e.clientX-r.left,0,r.width),y:span(e.clientY-r.top,0,r.height)};}
+function pickLocal(p) {
+ const r=c.getBoundingClientRect();return pick({clientX:r.left+p.x,clientY:r.top+p.y});
+}
+
+function targetFor(start,end) {
+ const a=start.a,b=pickLocal(end);
+ if(!freeMode){
+  if(!a||!b)return null;
+  const ylo=Math.min(a.y,b.y),yhi=Math.max(a.y,b.y),plo=Math.min(a.p,b.p),phi=Math.max(a.p,b.p);
+  if(yhi < -45 || ylo > 45 || plo > 40 || phi < -40 || yhi-ylo > 180)return null;
+  return choose(Math.max(Math.abs(a.y),Math.abs(b.y)),Math.max(Math.abs(a.p),Math.abs(b.p)));
+ }
+ if(view==='map'&&a&&b){
+  const lim=planningBounds(),bounds=[Math.max(lim[0],Math.min(a.y,b.y)),Math.min(lim[1],Math.max(a.y,b.y)),Math.max(lim[2],Math.min(a.p,b.p)),Math.min(lim[3],Math.max(a.p,b.p))];
+  return freeChoose(bounds);
+ }
+ const anchor=start.raw||rawOf(b,{y:oy,p:op});
+ if(!anchor)return null;
+ // Sample the full screen rectangle. A spherical rectangle is not generally
+ // bounded by the raw motor values of just its two opposite corners.
+ let ys=[],ps=[];
+ for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){
+   const q=rawOf(pickLocal({x:start.x+(end.x-start.x)*i/8,y:start.y+(end.y-start.y)*j/8}),anchor);
+   if(q){ys.push(q.y);ps.push(q.p);}
+ }
+ if(!ys.length||Math.max(...ys)-Math.min(...ys)>180)return null;
+ const bounds=[Math.min(...ys),Math.max(...ys),Math.min(...ps),Math.max(...ps)];if(sectorMode){const split=sectorSplit(bounds).map(freeChoose).filter(Boolean);return split.length>1?{split}:split[0];}
+ return freeChoose(bounds);
+}
+
+function updateMaskLabels(){
+ const host=$('sp-mask-labels');if(!sectorMode){host.replaceChildren();return;}
+ const opts=sectorOptions(),specs=[{text:opts.bridge?'手转底座补区':'当前遥控不可达',pts:[[-91,0],[-91,35],[-91,-33]]},{text:'当前遥控不可达',pts:[[oy,-74],[0,-74],[90,-74],[-90,-74],[179,-74]]},{text:opts.top?'天顶独立补帧':'当前遥控不可达',pts:[[oy,80],[0,80],[90,80],[-90,80],[179,80]]},{text:'遥控接缝',pts:[[165.5,0],[165.5,30]]}];
+ let placed=[];for(const spec of specs){for(const [y,p] of spec.pts){const a=projectLocal({y:sectorWrap(y),p});if(!a||a.x<45||a.x>c.clientWidth-45||a.y<17||a.y>c.clientHeight-18||placed.some(q=>Math.abs(q.a.x-a.x)<92&&Math.abs(q.a.y-a.y)<23))continue;placed.push({a,text:spec.text});break;}}
+ while(host.children.length>placed.length)host.lastChild.remove();for(let i=0;i<placed.length;i++){let el=host.children[i];if(!el){el=document.createElement('small');el.style.cssText='position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:11px;color:#525a63;background:rgba(247,247,247,.88);padding:2px 5px;border-radius:3px;pointer-events:none';host.append(el)}const z=placed[i];if(el.textContent!==z.text)el.textContent=z.text;el.style.left=z.a.x+'px';el.style.top=z.a.y+'px';}
+}
+function projectLocal(q){
+ if(!q)return null;
+ const w=c.clientWidth,h=c.clientHeight,proj=projection();let nx,ny;
+ if(view==='map'){
+  nx=(q.y-mapY)*proj.sx;ny=(q.p-mapP)*proj.sy;
+ }else{
+  const d=v(q.y,q.p),B=basis(oy,op),x=dot(d,B[0]),y=dot(d,B[1]),z=dot(d,B[2]);
+  if(z<=0)return null;
+  if(view==='inside'){
+   if(lens==='angular'){const rr=Math.hypot(x,y),a=rr>1e-9?Math.atan2(rr,z)/rr:1;nx=x*a*proj.sx;ny=y*a*proj.sy;}
+   else{nx=x/z*proj.sx;ny=y/z*proj.sy;}
+  }else{nx=x*2*proj.radius/w;ny=y*2*proj.radius/h;}
+ }
+ if(Math.abs(nx)>1.002||Math.abs(ny)>1.002)return null;
+ return {x:span((nx+1)*w/2,0,w),y:span((1-ny)*h/2,0,h)};
+}
+function markGesture(phase,id){if(c.dataset){c.dataset.gesturePhase=phase;c.dataset.gestureSerial=String(id||gestureSerial);}}
+function mayBegin(){return !down&&Date.now()>=gestureCooldownUntil;}
+function begin(p,select,id) {
+ if(!gl||busy()||!mayBegin())return false;
+ zoom=targetZoom=zoom;
+ const a=pickLocal(p);
+ if(select&&sectorMode&&freeMode&&!sectorAllowedPoint(a)){$('sp-note').textContent='当前遥控不可达：请从允许区开始框选。';return false;}
+ down={x:p.x,y:p.y,end:p,a,endRay:a,raw:rawOf(a,{y:oy,p:op}),select,id,dragged:false,serial:++gestureSerial};
+ if(select){if(calculating){stopPlanner();if(freePlan)freePlan.calculating=false;refreshPlan();$('sp-calc').textContent='计算路线';$('sp-note').textContent='已取消旧路线；框选完成后点击拍全景。';}down.frame={w:c.clientWidth,h:c.clientHeight,oy,op,zoom,view,lens,mapY,mapP};showBox(p);}
+ markGesture('down',down.serial);controls();return true;
+}
+function adjustSelectionFrame(){
+ if(!down?.select)return true;
+ const a=down.frame;
+ if(a.oy!==oy||a.op!==op||a.zoom!==zoom||a.view!==view||a.lens!==lens||a.mapY!==mapY||a.mapP!==mapP){cancelResizedSelection();return false;}
+ if(Math.abs(a.w-c.clientWidth)<2&&Math.abs(a.h-c.clientHeight)<2)return true;
+ // Preserve the same optical/motor rays across a real viewport resize.
+ // Reproject both anchors, not stale pixels from the old canvas.
+ const start=projectLocal(down.a),end=projectLocal(down.endRay);
+ if(!start||!end){cancelResizedSelection();return false;}
+ down.x=start.x;down.y=start.y;down.end=end;a.w=c.clientWidth;a.h=c.clientHeight;showBox(end);
+ return true;
+}
+function cancelResizedSelection(){clearGesture();controls();$('sp-note').textContent='本次拖选暂无法映射到新视口，已取消；其他区域保留。';}
+function moveTo(p) {
+ if(!down)return;
+ if(down.select){
+   if(!adjustSelectionFrame())return;
+   down.dragged ||= Math.hypot(p.x-down.x,p.y-down.y)>=6;down.endRay=pickLocal(p);showBox(p);
+ }else dragLook(p.x-down.end.x,p.y-down.end.y,false);
+ if(down)down.end=p;
+}
+function finish() {
+ if(!down||!adjustSelectionFrame())return;
+ const g=down;const p=g.end;
+ // Consume the active gesture before any UI mutation, pointer-capture
+ // release or optimizer work. Any duplicate/late release now sees no gesture.
+ clearGesture();controls();
+ if(g.select&&!busy()&&g.dragged){
+   const next=targetFor(g,p);
+   if(next){if(next.bounds||next.split){if(commitFree(next)!==false)markGesture('committed',g.serial);}else{apply(next.yaw,next.tilt);markGesture('committed',g.serial);}}
+   else $('sp-note').textContent='这里没有可执行的扫描中心；原计划未更改。';
+ }
+}
+
+function releaseMouse() {if(locked())document.exitPointerLock();}
+function startLock() {
+ if(!canLock()||!focusSession||view!=='inside') return;
+ const epoch=focusEpoch;
+ const onFail=()=>{if(epoch!==focusEpoch||!focusSession||locked())return;
+   $('sp-note').textContent='鼠标未锁定。可拖动旋转，或点「锁定鼠标」后再试。';controls();};
+ try {const p=c.requestPointerLock();if(p&&p.catch)p.catch(onFail);} catch(e){onFail();}
+}
+function leaveFocus() {
+ if(!focusSession)return;
+ ++focusEpoch;focusSession=false;realFullscreen=false;releaseMouse();clearAll();
+ panel.classList.remove('sp-viewport');document.body.style.overflow=prevOverflow;
+ if(document.fullscreenElement===panel) document.exitFullscreen().catch(()=>{});
+ controls();
+}
+function enterFocus() {
+ if(focusSession){leaveFocus();return;}
+ ++focusEpoch;const epoch=focusEpoch;view='inside';mode='orbit';focusSession=true;
+ prevOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+ panel.classList.add('sp-viewport');clearAll();
+ // Request lock first: some engines consume transient activation on entering fullscreen.
+ if(canLock())startLock();
+ try {const p=panel.requestFullscreen?.();if(p&&p.catch)p.catch(()=>{if(focusSession&&epoch===focusEpoch)controls();});} catch(e){controls();}
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(document.fullscreenElement===panel){realFullscreen=true;clearAll();}
+ else if(realFullscreen)leaveFocus();
+});
+document.addEventListener('pointerlockchange',()=>{
+ ignoreLockMove=locked();clearAll();if(locked()&&!focusSession){releaseMouse();return;}
+ if(focusSession) $('sp-note').textContent=locked()?'锁定中。这里只修改采集计划，不驱动相机。':'鼠标已释放。可使用工具栏，或再次锁定。';
+});
+document.addEventListener('pointerlockerror',()=>{if(focusSession&&!locked()){controls();}});
+$('sp-fullscreen').onclick=enterFocus;$('sp-fps').onclick=startLock;
+for (const [id,doIt] of [
+ ['sp-inside',()=>{view='inside';}],['sp-outside',()=>{releaseMouse();view='outside';}],['sp-map',()=>{releaseMouse();view='map';freeMode=true;zoom=targetZoom=1;[mapY,mapP]=zoneCenter();}],['sp-lens',()=>{lens=lens==='angular'?'perspective':'angular';}],['sp-free-toggle',()=>{if(sectorMode){switchSector(false,{legacy:true});return}freeMode=!freeMode;if(!freeMode)leaveFree();}],['sp-legacy',()=>{if(sectorMode)switchSector(false,{legacy:true});else{freeMode=false;leaveFree();}}],['sp-raw-apply',()=>fromRawInputs()],['sp-opt',toggleOptimization],['sp-calc',calculatePlan],['sp-restore',restoreSaved],['sp-export',exportPlanData],['sp-import',()=>$('sp-import-file').click()],['sp-update',()=>fromRawInputs(true)],['sp-undo',undoRegions],['sp-clear',()=>mutateRegions([],-1)],['sp-select-all',selectAllCapturable],
+ ['sp-select',()=>{mode='select';}],['sp-orbit',()=>{mode='orbit';}],
+ ['sp-front',()=>{if(view==='map'){[mapY,mapP]=zoneCenter();}else setLook(0,0);}],['sp-recalc',recomputeRegions]
+]) $(id).onclick=()=>{clearGesture();doIt();controls();};
+$('sp-sector-toggle').onclick=()=>switchSector(!sectorMode);$('sp-sector-export').onclick=exportSectorPlan;for(const id of ['sp-bridge','sp-top'])$(id).onchange=()=>{if(freeSession)rebuildRegions();};
+$('sp-zoom-in').onclick=()=>zoomTarget(targetZoom*1.25);
+$('sp-zoom-out').onclick=()=>zoomTarget(targetZoom/1.25);
+$('sp-zoom-level').onclick=()=>zoomTarget(1);
+c.addEventListener('wheel',e=>{
+ e.preventDefault();if(editing())return;
+ const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?c.clientHeight:1);
+ zoomTarget(targetZoom*Math.exp(-span(pixels,-600,600)*.002));
+},{passive:false});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && (editing()||focusSession)){clearAll();if(focusSession)leaveFocus();return;}
+ if(!focusSession || !['+','=','-','0'].includes(e.key) || ['INPUT','TEXTAREA','SELECT'].includes(e.target?.tagName))return;
+ e.preventDefault();zoomTarget(e.key==='0'?1:targetZoom*(e.key==='-'?.8:1.25));
+});
+function pairDistance() {const [a,b]=[...touches.values()];return a&&b?Math.hypot(a.x-b.x,a.y-b.y):0;}
+// Unlocked: deliberate click-and-drag (pointer capture keeps tracking across boundaries). No hover steering.
+c.addEventListener('pointerdown',e=>{
+ if(locked()||e.button!==0||!gl||busy())return;
+ const p=local(e);if(e.pointerType==='touch'){touches.set(e.pointerId,p);if(touches.size>1){clearGesture();pinch={d:Math.max(1,pairDistance()),zoom};c.setPointerCapture(e.pointerId);e.preventDefault();return;}}
+ if(down)return;if(begin(p,mode==='select',e.pointerId)){try{c.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();}
+});
+c.addEventListener('pointermove',e=>{
+ if(locked())return;
+ if(sectorMode&&mode==='select'&&!down&&e.pointerType==='mouse')c.style.cursor=sectorAllowedPoint(pickLocal(local(e)))?'crosshair':'not-allowed';
+ if(touches.has(e.pointerId)) touches.set(e.pointerId,local(e));
+ if(pinch){if(touches.size===2){targetZoom=zoom=span(pinch.zoom*pairDistance()/pinch.d,.8,4);invalidate();}return;}
+ if(down?.id===e.pointerId){if(e.pointerType==='mouse'&&Number.isFinite(e.buttons)&&!(e.buttons&1)){clearGesture();controls();return;}moveTo(local(e));}
+});
+c.addEventListener('pointerup',e=>{
+ if(locked())return;touches.delete(e.pointerId);
+ if(pinch){if(!touches.size)pinch=null;return;}
+ if(down?.id===e.pointerId)finish();
+});
+function abortPointer(e){if(locked())return;touches.delete(e.pointerId);if(down?.id===e.pointerId||pinch){clearAll();}}
+c.addEventListener('pointercancel',abortPointer);
+c.addEventListener('lostpointercapture',e=>{if(down?.id===e.pointerId)abortPointer(e);});
+// Under native lock the OS pointer is stationary; use only relative deltas, never clientX/clientY.
+document.addEventListener('mousedown',e=>{
+ if(!locked())return;
+ if(e.button===2){if(down){clearGesture();controls();}else releaseMouse();e.preventDefault();return;}
+ if(e.button===0&&!down){begin({x:c.clientWidth/2,y:c.clientHeight/2},true,'fps');e.preventDefault();}
+});
+document.addEventListener('mousemove',e=>{
+ if(!locked())return;
+ const rawX=Number(e.movementX)||0,rawY=Number(e.movementY)||0;
+ if(ignoreLockMove){ignoreLockMove=false;return;}
+ if(Math.abs(rawX)>Math.max(c.clientWidth,c.clientHeight)*.8||Math.abs(rawY)>Math.max(c.clientWidth,c.clientHeight)*.8)return;
+ const dx=clamp(rawX,-160,160),dy=clamp(rawY,-160,160);
+ if(down?.id==='fps'){if(!adjustSelectionFrame())return;moveTo({x:span(down.end.x+dx,0,c.clientWidth),y:span(down.end.y+dy,0,c.clientHeight)});}
+ else if((dx||dy)&&!(e.buttons&1))dragLook(dx,dy,true);
+});
+document.addEventListener('mouseup',e=>{if(locked()&&e.button===0&&down?.id==='fps')finish();});
+c.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',()=>{clearAll();releaseMouse();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearAll();releaseMouse();}});
+controls();
+ ['rows','cols','yaw-span','tilt-span','speed-target'].forEach(id=>$(id).addEventListener('input',sync));$('reset-plan').addEventListener('click',()=>{if(sectorMode)switchSector(false,{legacy:true});else leaveFree();sync()});['sp-hf','sp-vf','sp-overlap'].forEach(id=>$(id).addEventListener('change',()=>{if(freeRegions.length)recomputeRegions();else invalidate();}));$('sp-import-file').addEventListener('change',importFile);$('sp-target-count').addEventListener('change',()=>{if(freeSession)rebuildRegions();});
+ function onResize(){if(down?.select)adjustSelectionFrame();invalidate();}
+ window.addEventListener('resize',onResize);new ResizeObserver(onResize).observe(c);updateSectorControls();sync();freeSession=true;rebuildRegions();
+ window.__spherePlanTest={sectorPlan,sectorExport,selectAllCapturable,sectorConvert,sectorSplit,sectorAllowedRects,sectorClipBounds,sectorAllowedPoint,sectorClipped,switchSector,choose,route,freeChoose,realFree,rawCandidates,projection,pick,directAreaPlan,connectedAreas,selectedCells,solvePlan,importPlanData,multiPlan,optimizeRegions,commonLattice,unionEdges,calculatePlan,cancelPlanner,get calculated(){return freePlan},travelRoute,commitFree,undoRegions,get regions(){return freeRegions.slice()},get plan(){return plan},get view(){return view},get points(){return pts}};
+})();
+</script><script src="/capture-handoff.js"></script></body></html>

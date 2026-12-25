@@ -66,3 +66,14 @@ __pycache__/
 **/osmo-pc/
 **/cache/
 **/thumbnails/
+
+# Portable installation outputs and runtime state
+runtime/
+downloads-cache/
+**/.installed*
+**/saved-plan.json
+**/*.part
+**/camera-owner.lock
+**/*.tmp
+portable-build/build-cache/
+portable-build/dist/

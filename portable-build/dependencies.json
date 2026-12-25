@@ -1,0 +1,147 @@
+{
+  "wheels": [
+    {
+      "project": "av",
+      "version": "19.1.0",
+      "file": "av-19.1.0-cp312-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/6b/d0/e684dc38aa450adc3734d3fd757d331728a90cb3e14812199ab874b7ed5d/av-19.1.0-cp312-abi3-win_amd64.whl",
+      "sha256": "08f65c244f6101d295d0562d7fccec842322c6835559054408d5a07a47b85bd7",
+      "bytes": 30079904,
+      "license": "BSD-3-Clause"
+    },
+    {
+      "project": "bleak",
+      "version": "3.1.0",
+      "file": "bleak-3.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/4d/f4/25642dbebe4d7aff3b36f95eae40c46a31f40b0f30f8c87b057456534ae3/bleak-3.1.0-py3-none-any.whl",
+      "sha256": "3cb08e03039f6e477c276252540416b287d4e3de63a86732780ff93a2f6e73ef",
+      "bytes": 176301,
+      "license": "MIT"
+    },
+    {
+      "project": "numpy",
+      "version": "2.5.5",
+      "file": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/d1/71/b1ce51834c21020d189332979d38ba7350eb6cd7ca8c8ec424a663b0ca6f/numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30",
+      "bytes": 12580189,
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "project": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "file": "opencv_python_headless-5.1.0.95-cp37-abi3-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/26/d1/a52c8d8e1cecf86725930170dfba1c7c1f59674ac8f131e96583aa41433d/opencv_python_headless-5.1.0.95-cp37-abi3-win_amd64.whl",
+      "sha256": "2fd11ce2e88feb28869ad5762a31546ce0062e7c55c130c425ccd3918a19e4fa",
+      "bytes": 47789463,
+      "license": "Apache 2.0"
+    },
+    {
+      "project": "pillow",
+      "version": "13.0.0",
+      "file": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+      "bytes": 7272166,
+      "license": "MIT-CMU"
+    },
+    {
+      "project": "typing-extensions",
+      "version": "4.16.0",
+      "file": "typing_extensions-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "bytes": 45571,
+      "license": "PSF-2.0"
+    },
+    {
+      "project": "winrt-runtime",
+      "version": "4.2.1",
+      "file": "winrt_runtime-4.2.1-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ac/70/4dd97c9ca1d59c2f5d96d73969b60add9985ffb940fa0299f20f04fe952f/winrt_runtime-4.2.1-cp312-cp312-win_amd64.whl",
+      "sha256": "c4c82b8aace86435f833059d583679e5dfb55260328609ddb8a8ba26bd79036c",
+      "bytes": 252843,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-devices-bluetooth",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_devices_bluetooth-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/1b/81/9e5ff1b2e22975719c3a38903426a3c5468fd4915082c411ed882fdeae4d/winrt_windows_devices_bluetooth-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "3903dd91d28b4ff4de68096d9ed32731eb03a653adb6dfef3e174459fcc0b65d",
+      "bytes": 25179,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-devices-bluetooth-advertisement",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_devices_bluetooth_advertisement-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/0a/5e/1a0b795cb8ff61fd2a869e2b8c281a3e251c9b3c73f0c8cec8ae88a513e4/winrt_windows_devices_bluetooth_advertisement-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "33f04a877af2483a0a1962fba580454360975d640d0126dcc70fe17dd9a0f7c1",
+      "bytes": 18123,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-devices-bluetooth-genericattributeprofile",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_devices_bluetooth_genericattributeprofile-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/f6/2b/e7c9499de3f987550be8f81ceb94c4266c34570ecdb0e1e74f84531c9f4f/winrt_windows_devices_bluetooth_genericattributeprofile-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "87afd9f1ef6d6b63fc963d8c77cc92e17a7e91140f91be48b176c8266818deb1",
+      "bytes": 37584,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-devices-enumeration",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_devices_enumeration-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/b7/c5/974c6f148e3aa769c150e3b09ff6be7910a9eba38020376825d964fddb3f/winrt_windows_devices_enumeration-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "f64dcec9575b5607b3b36ed99298493ef60b8b276c24c0a764c6a4eb76333858",
+      "bytes": 25080,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-devices-radios",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_devices_radios-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/fb/f1/ac8e51cfb723f075356c8471d8f241f51cee690ba77843cdb22f9ecc1c3c/winrt_windows_devices_radios-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "012eb523b26530a54b29e105404834dfdae7c85ca0010da3a1e9e6cfd4a98daa",
+      "bytes": 7450,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-foundation",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_foundation-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6e/f9/05a17b5add977507d97d6ef48094268f9616743faafef00927f57249e6b4/winrt_windows_foundation-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "6ea26d3eba0a2ca7652f7aabb86d4d6887506a5ea2daad9c5784ee0359d4097d",
+      "bytes": 17672,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-foundation-collections",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_foundation_collections-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d3/9f/457101c97918b7569fc202e776a2ec82b678d2c06f06b48d6dc2b57fb68a/winrt_windows_foundation_collections-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "a4bf6ec4f714c7feb00edb2bb3bd04231828eb81ae7a21ae50c19e3ad703f5a7",
+      "bytes": 11340,
+      "license": "MIT"
+    },
+    {
+      "project": "winrt-windows-storage-streams",
+      "version": "4!10.0.28000.3231",
+      "file": "winrt_windows_storage_streams-4!10.0.28000.3231-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/0d/b3/28db333a97719943051dfd3fab36867ef63ba960b3ee39170d60d99bc502/winrt_windows_storage_streams-4!10.0.28000.3231-py3-none-any.whl",
+      "sha256": "b6ac387a83520ee3c4f27ee728612c108751fcbeaa1af7cddc75e786ec8fe7c3",
+      "bytes": 18827,
+      "license": "MIT"
+    }
+  ],
+  "hugin": {
+    "sha256": "045e304ad231cd6db6836f4395940ca65ab67f0d5d9d6bbee936ff0782a611f6",
+    "version": "2026.0.0",
+    "project": "Hugin",
+    "url": "https://downloads.sourceforge.net/project/hugin/hugin/hugin-2026.0/Hugin-2026.0.0-win64.msi",
+    "bytes": 50270208,
+    "file": "Hugin-2026.0.0-win64.msi"
+  }
+}

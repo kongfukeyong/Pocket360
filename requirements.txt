@@ -1,3 +1,4 @@
-# Pocket360 自研控制台所需的唯一第三方 Python 包。
-# Osmo Client 是单独的应用，有自己的 requirements.txt；不要混装或打包。
+# Pocket360 控制台与圆周拼接依赖；Osmo Client 安装其独立依赖。
 Pillow==13.0.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95

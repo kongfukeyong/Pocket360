@@ -1,5 +1,3 @@
-# 许可证建议（未生效）
+# License
 
-建议首版自研源代码采用 MIT（允许使用、修改和再分发，要求保留版权与许可）；或者如需明确专利授权考虑 Apache-2.0。此处只是建议，并未替项目所有人授权。
-
-确认版权归属、许可及是否公开后，由所有人选择许可证，并添加正式 LICENSE（MIT 官方模板：https://opensource.org/license/mit/ ，填写真实权利人及年份）；第三方权利单独保留。当前目录没有正式 LICENSE、未许可对外再分发。不得把其他项目 LICENSE 复制成自研项目 LICENSE。
+The project owner selected MIT for the self-authored source distributed in v0.2.0. See [LICENSE](LICENSE). Third-party components retain their original licenses and notices; this choice does not alter historical release terms or third-party rights.

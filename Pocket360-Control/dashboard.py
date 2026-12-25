@@ -28,6 +28,9 @@ HOLD=ManualHold(lambda payload:MANUAL_NATIVE.post("/api/gimbal/stick",payload,ti
 # Separate local-only stitch worker: no camera imports, no device polling.
 from capture_handoff import Handoff
 HANDOFF=Handoff(HOME,ROOT)
+from free_calibration import CalibrationStore
+# Observations live in their own local folder; never use them for automatic capture.
+CALIBRATION=CalibrationStore(ROOT/"CalibrationProfiles",lambda:json.loads(raw_api("/api/status",timeout=2)))
 TOKEN=secrets.token_urlsafe(24)
 MUTEX=threading.RLock()
 JOB=None
@@ -659,6 +662,13 @@ class Handler(BaseHTTPRequestHandler):
         path=urlparse(self.path).path
         try:
             if path=="/":self.send_data((HOME/"index.html").read_text(encoding="utf-8-sig").replace("__TOKEN__",TOKEN).replace("__PREVIEW_TOKEN__",PREVIEW_TOKEN).encode(),"text/html; charset=utf-8")
+            elif path=="/calibration":
+                self.send_data((HOME/"calibration.html").read_text(encoding="utf8").replace("__TOKEN__",TOKEN).encode(),"text/html; charset=utf-8")
+            elif path=="/calibration.js":
+                self.send_data((HOME/"calibration.js").read_bytes(),"application/javascript; charset=utf-8")
+            elif path=="/api/free-calibration":
+                if self.headers.get("X-Pocket-Token")!=TOKEN:self.send_error(403);return
+                self.send_json(CALIBRATION.status())
             elif path=="/api/photo-options":
                 if self.headers.get("X-Pocket-Token")!=TOKEN:self.send_error(403);return
                 if OFFLINE:self.send_error(503);return
@@ -725,12 +735,29 @@ class Handler(BaseHTTPRequestHandler):
         origin=self.headers.get("Origin")
         if not self.host_ok() or origin not in (f"http://127.0.0.1:{self.server.server_port}",f"http://localhost:{self.server.server_port}") or self.headers.get("X-Pocket-Token")!=TOKEN:
             self.send_json({"error":"本地操作验证失败"},403);return
-        if self.path not in ("/api/action","/api/manual-stick","/api/start-circular-stitch"):self.send_error(404);return
+        if self.path not in ("/api/action","/api/manual-stick","/api/start-circular-stitch","/api/free-calibration"):self.send_error(404);return
         try:
             size=int(self.headers.get("Content-Length",0))
             if not 0<size<=(2048 if self.path=="/api/manual-stick" else 262144):raise ValueError("请求超过计算预算")
             data=json.loads(self.rfile.read(size))
             if data.get("confirmed") is not True:raise ValueError("需现场操作员确认")
+            if self.path=="/api/free-calibration":
+                if size>65536:raise ValueError("标定档案最多64 KiB")
+                operation=data.get("action")
+                if operation=="new" and set(data)=={"confirmed","action","label","firmware"}:
+                    with MUTEX:
+                        if OFFLINE or (JOB and JOB["state"]=="running") or HOLD.snapshot()["active"] or sector_external_owner():
+                            raise ValueError("等待已有任务结束；相机在线后才能新建读数会话")
+                        result=CALIBRATION.create(data["label"],data["firmware"])
+                elif operation=="record" and set(data)=={"confirmed","action","id","step"}:
+                    with MUTEX:
+                        if OFFLINE or (JOB and JOB["state"]=="running") or HOLD.snapshot()["active"] or sector_external_owner():
+                            raise ValueError("等待已有任务结束")
+                        result=CALIBRATION.record(data["id"],data["step"])
+                elif operation=="import" and set(data)=={"confirmed","action","profile"}:
+                    result=CALIBRATION.import_profile(data["profile"])
+                else:raise ValueError("无效的自由标定请求")
+                self.send_json(result);return
             if self.path=="/api/start-circular-stitch":
                 if set(data)!={"confirmed","run","identity","quality"}:raise ValueError("无效的合成请求")
                 self.send_json(HANDOFF.start(data["run"],data["identity"],data["quality"]));return

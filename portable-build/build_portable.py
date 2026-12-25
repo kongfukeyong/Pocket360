@@ -4,6 +4,9 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 ALLOW="""Pocket360-Sweep-MVP-v8-continuous-thermal.py
 Pocket360-Control/dashboard.py
+Pocket360-Control/free_calibration.py
+Pocket360-Control/calibration.html
+Pocket360-Control/calibration.js
 Pocket360-Control/index.html
 Pocket360-Control/capture_handoff.py
 Pocket360-Control/capture-handoff.js
@@ -96,7 +99,7 @@ def build(src,cache,out,extra):
                 if x.is_file():z.write(x,'Pocket360/'+x.relative_to(root).as_posix())
         ziptemp.rename(out)
     print(out.name,out.stat().st_size,digest(out))
-GUIDE="""Pocket360 v0.2.0 · Windows 64 位预发布测试版
+GUIDE="""Pocket360 v0.3.0-alpha.1 · 自由标定实验预发布
 把 ZIP 完整解压到一个自己可写的普通文件夹，不要直接在压缩包里运行，也不要放在 Program Files。
 ① 想先看界面：双击 Offline-Preview.cmd。断网也能看选区界面，不连接相机。
 ② 要拍照 / 合成：先让电脑能上网，再双击 Start-Pocket360.cmd。首次自动准备约 142 MiB 的组件。

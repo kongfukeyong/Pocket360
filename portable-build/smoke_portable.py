@@ -1,5 +1,5 @@
 """Extraction + loopback smoke test; does not open Osmo or access camera ports."""
-import argparse,hashlib,json,os,shutil,socket,subprocess,sys,tempfile,time,urllib.request,zipfile
+import argparse,hashlib,json,os,re,shutil,socket,subprocess,sys,tempfile,time,urllib.request,urllib.error,zipfile
 from pathlib import Path
 from datetime import datetime,timezone
 def main():
@@ -30,15 +30,33 @@ def main():
                 page=client.open(f'http://127.0.0.1:{port}/',timeout=.3).read();break
             except OSError:time.sleep(.15)
         else:raise ValueError('Dashboard did not start')
-        assert b'Pocket360' in page and len(page)>4000 and b'ho-start' in page
-        for path in ('pannellum.js','pannellum.css','manual-hold.js','planner-worker.js','capture-handoff.js'):
+        assert b'Pocket360' in page and len(page)>4000 and b'ho-start' in page and b'/calibration' in page
+        for path in ('pannellum.js','pannellum.css','manual-hold.js','planner-worker.js','capture-handoff.js','calibration','calibration.js'):
             with client.open(f'http://127.0.0.1:{port}/'+path) as response:
                 assert response.status==200 and len(response.read())>100
+        endpoint=f'http://127.0.0.1:{port}/api/free-calibration'
+        with client.open(f'http://127.0.0.1:{port}/calibration') as response:
+            html=response.read().decode('utf-8')
+        token=re.search(r'const calibrationToken="([^"]+)"',html).group(1)
+        try:client.open(endpoint)
+        except urllib.error.HTTPError as e:assert e.code==403
+        else:raise AssertionError('Unauthenticated calibration request must fail')
+        headers={'X-Pocket-Token':token}
+        with client.open(urllib.request.Request(endpoint,headers=headers)) as response:
+            data=json.loads(response.read())
+        assert data['profiles']==[] and data['live']['ready'] is False
+        body=json.dumps({'confirmed':True,'action':'new','label':'test','firmware':''}).encode()
+        try:
+            client.open(urllib.request.Request(endpoint,data=body,headers={**headers,'Content-Type':'application/json','Origin':f'http://127.0.0.1:{port}'}))
+        except urllib.error.HTTPError as e:assert e.code==400
+        else:raise AssertionError('Offline route must not create profile from absent telemetry')
+        assert not (base/'CalibrationProfiles').exists()
+        results['calibration']='offline read-only page and token validation; no profile created without telemetry'
         assert proc.wait(15)==0
     finally:
         if proc.poll() is None:proc.terminate();proc.wait()
     with socket.socket() as s:assert s.connect_ex(('127.0.0.1',port))!=0
-    results.update(dashboard='HTTP 200, includes Pocket360',assets='5/5',clean_exit='port released',accessed_camera=False)
+    results.update(dashboard='HTTP 200, includes Pocket360',assets='7/7',clean_exit='port released',accessed_camera=False)
     if a.dependency_cache:
         call([py,'-B','-X','utf8',base/'portable'/'firstuse.py','--cache',a.dependency_cache])
         results['import_versions']=call([py,'-c','import numpy,cv2,PIL,av,bleak;print(numpy.__version__,cv2.__version__,PIL.__version__,av.__version__)'])

@@ -149,6 +149,22 @@ class Contract(unittest.TestCase):
             self.assertEqual(len(c.state["verified"]),1)
             self.assertIsNone(c.state["manifest"])
             self.assertFalse(any(m.stick))
+    def test_final_gallery_small_offset_only_after_verified_batch(self):
+        expected={"pan":0.,"tilt":-.9,"facing":"away","mode":"follow"}
+        current={"pocket":{"facing":"away","gimbal":{"mode":"follow"}}}
+        # Recorded final exit from the completed 32-photo run.
+        self.assertTrue(Capture.gallery_exit_matches(None,(5.1,-1.2),current,expected,True))
+        self.assertFalse(Capture.gallery_exit_matches(None,(5.1,-1.2),current,expected,False))
+        self.assertFalse(Capture.gallery_exit_matches(None,(-40.,-70.),current,expected,True))
+
+    def test_high_gain_braking_budget_falls_back_to_low_gain(self):
+        class Calibration:
+            speeds={("pan",.25):10.,("pan",.6):30.}
+        gain,upper,duration=Capture.motion_pulse(Calibration(),"pan",15.,21.1,50.)
+        self.assertEqual(gain,.25)
+        self.assertLessEqual(max(2.5,upper*.65+.7)+upper*duration,21.1)
+        self.assertIsNone(Capture.motion_pulse(Calibration(),"pan",15.,2.,50.))
+
     def test_pre_cancel(self):
         with tempfile.TemporaryDirectory() as d,contextlib.redirect_stdout(io.StringIO()):
             m=Model();c=make(d,m,plan([("front",8,0)]));(Path(d)/"cancel").touch()

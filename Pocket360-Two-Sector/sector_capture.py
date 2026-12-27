@@ -168,6 +168,13 @@ class Capture:
         while self.clock()<deadline:
             try:
                 a,b,s=self.raw_pose(allow_facing=transition)
+            except HTTPError:
+                raise
+            except (OSError,json.JSONDecodeError) as exc:
+                # A settled-pose wait sends no motion commands. Discard the
+                # sample window on a temporary read failure, then observe again.
+                last_reason=type(exc).__name__
+                prev=None;since=None;n=0;self.sleep(.25);continue
             except Stop as exc:
                 if not transition or str(exc) not in ("Fresh ordinary live preview unavailable","Unreliable attitude"):
                     raise
@@ -186,10 +193,10 @@ class Capture:
             self.sleep(.25)
         suffix=f"; last measured raw pose {last_pose}" if last_pose is not None else ""
         raise Stop(f"{label} did not settle: {last_reason}{suffix}")
-    def front_ref(self):
+    def front_ref(self, manual_turn=False):
         self.facing=None
         self.state["phase"]="front-reference-precheck";self.persist("Waiting for ordinary front reference before native recenter")
-        pose,s=self.stable_raw(predicate=lambda q,s: s["pocket"]["facing"]=="away" and abs(q[0])<=30 and abs(q[1])<=15,
+        pose,s=self.stable_raw(predicate=lambda q,s: s["pocket"]["facing"]=="away" and (-48.1<=q[0]<=162.5 if manual_turn else abs(q[0])<=30) and abs(q[1])<=15,
                                label="Front reference precheck")
         self.release()
         self.state["phase"]="native-recenter";self.persist("Native recenter requested once")
@@ -255,9 +262,19 @@ class Capture:
         finally:
             self.release()
         # Read changed feedback over cache interval; no same-direction retries blindly.
-        deadline=self.clock()+2.7;previous=None;seen=False;unchanged=0
+        deadline=self.clock()+4.5;previous=None;seen=False;unchanged=0
         while self.clock()<deadline:
-            pose,nowraw,_=self.pose();d=pose[idx]-before[idx]
+            try:
+                pose,nowraw,_=self.pose()
+            except HTTPError:
+                raise
+            except (OSError,json.JSONDecodeError):
+                # Stick already released; wait only for fresh readback.
+                previous=None;unchanged=0;self.sleep(.12);continue
+            except Stop as exc:
+                if str(exc)!="Fresh ordinary live preview unavailable":raise
+                previous=None;unchanged=0;self.sleep(.12);continue
+            d=pose[idx]-before[idx]
             require(lo-1<=pose[idx]<=hi+1 and abs(pose[1-idx]-before[1-idx])<=3.,
                     "Pose outside candidate region or excessive cross-axis drift")
             require(abs(d)<=max(8.,speed_bound*(duration+.65)+1),"Unexpected pulse excursion")
@@ -281,35 +298,62 @@ class Capture:
         if self.speed>=15:
             # Optional normal joystick gain near reference only.
             q,_,_=self.pose();lo,hi=self.limits(axis);idx=0 if axis=="pan" else 1
-            if min(q[idx]-lo,hi-q[idx])>20:
+            if min(q[idx]-lo,hi-q[idx])>24.:
                 dd,_=self.pulse(axis,.6,.12,expected=sign,speed_bound=30.)
                 self.speeds[(axis,.6)]=max(12.,min(30.,abs(dd)/.12*1.3+3.))
-    def move_axis(self,axis,target):
+    def photo_axis_target(self,axis,target):
+        # A photo needs overlap, not perfect motor positioning at the limit.
+        # Preserve the measured range and keep a speed-dependent braking inset.
+        lo,hi=self.limits(axis)
+        require(lo<=target<=hi,"Photo target outside candidate region")
+        upper=self.speeds[(axis,.25)]
+        inset=max(2.5,upper*.65+.7)+.8
+        aim=max(lo+inset,min(hi-inset,target))
+        require(abs(aim-target)<=8.,"Photo target too close to stopping boundary")
+        return aim
+
+    def motion_pulse(self,axis,err,remaining,distance_to_sign, *, gentle=False):
+        # Choose a feasible gain first. A high-gain pulse that does not fit
+        # must fall back to the calibrated low gain, not abort the route.
+        gains=[.25]
+        if not gentle and (axis,.6) in self.speeds and abs(err)>11 and remaining>21 and (axis!="pan" or distance_to_sign>9):
+            gains.insert(0,.6)
+        for gain in gains:
+            upper=self.speeds[(axis,gain)]
+            reserve=max(2.5,upper*.65+.7)
+            budget=(remaining-reserve)/max(upper,.1)
+            if budget<.08:
+                continue
+            duration=min(.16 if gentle else .23,max(.08,(abs(err)-(.8 if not gentle else 1.))/max(upper,.1)),budget)
+            if axis=="pan" and distance_to_sign<8:
+                duration=min(duration,.13)
+            return gain,upper,duration
+        return None
+
+    def move_axis(self,axis,target,tolerance=2.):
         idx=0 if axis=="pan" else 1
         require(axis in self.dir_cal,"Missing local response calibration")
         deadline=self.clock()+180
         while self.clock()<deadline:
             pose,raw,_=self.pose();err=target-pose[idx]
-            if abs(err)<=2.:
+            if abs(err)<=tolerance:
                 self.last_axis_end[axis]=[round(v,3) for v in pose]
                 return
             direction=1 if err>0 else -1
             lo,hi=self.limits(axis);remaining=hi-pose[idx] if direction>0 else pose[idx]-lo
             distance_to_sign=abs(abs(wrap(raw))-165)
-            gain=.25
-            if ((axis,.6) in self.speeds and abs(err)>11 and remaining>21
-                and (axis!="pan" or distance_to_sign>9)):
-                gain=.6
+            choice=self.motion_pulse(axis,err,remaining,distance_to_sign)
+            self.state["last_motion"]={"axis":axis,"target":target,"pose":list(pose),"error":err,
+                "remaining":remaining,"low_bound":self.speeds[(axis,.25)],"high_bound":self.speeds.get((axis,.6)),
+                "chosen":choice}
+            require(choice is not None,"Requested target exceeds observed stopping margin")
+            gain,upper,duration=choice
             zone=self.sign_zone(raw) if axis=="pan" else 1
-            upper=self.speeds[(axis,gain)]
-            duration=min(.23,max(.08,(abs(err)-.8)/max(upper,.1)))
-            if axis=="pan" and distance_to_sign<8:duration=min(duration,.13)
-            command=direction*self.dir_cal[axis]*zone*gain
             # Native sign is recomputed from fresh pose after every released pulse.
-            # A stall or reversed result is a hard stop, never an attempted workaround.
-            self.pulse(axis,command,duration,expected=direction,speed_bound=upper)
+            # A stall or reversed result is a hard stop, never a blind retry.
+            self.pulse(axis,direction*self.dir_cal[axis]*zone*gain,duration,expected=direction,speed_bound=upper)
         raise Stop("Timed out approaching target")
-    def survey_target(self,y,p,attempt):
+    def survey_target(self,y,p,attempt,planned=None):
         self.stable_raw(1.)
         pose,raw,s=self.pose()
         delta=(wrap(y-pose[0]), p-pose[1])
@@ -317,38 +361,59 @@ class Capture:
                  "pose":[round(v,3) for v in pose],
                  "raw":[raw,s["pocket"]["gimbal"]["tilt"]],"axis_end":getattr(self,"last_axis_end",{}),
                  "error":[round(v,3) for v in delta]}
+        if planned is not None:
+            details["planned_target"]=list(planned)
+            details["planned_error"]=[round(wrap(planned[0]-pose[0]),3),round(planned[1]-pose[1],3)]
         self.state["last_alignment"]=details
         self.state["phase"]="confirm-pose"
         self.persist("Pose after settle: "+json.dumps(details,separators=(",",":")))
         return pose,s,delta
     def move(self,y,p):
         self.last_axis_end={}
-        self.move_axis("pan",y)
-        self.move_axis("tilt",p)
+        planned=(y,p)
+        y=self.photo_axis_target("pan",y)
+        p=self.photo_axis_target("tilt",p)
+        edge_adjusted=(y,p)!=planned
+        if edge_adjusted:
+            self.persist("Edge target inset: "+json.dumps({"planned":planned,"aim":[y,p]},separators=(",",":")))
+        # Photograph at the settled measured pose, rather than overshooting
+        # a usable viewing direction to chase sub-degree accuracy.
+        tolerance=min(3.,10.-max(abs(y-planned[0]),abs(p-planned[1])))
+        self.move_axis("pan",y,tolerance)
+        self.move_axis("tilt",p,tolerance)
         # One short, feedback-driven correction per axis per pass. Never
         # repeat a shutter or treat a large/ambiguous deviation as drift.
         last=None
         for attempt in range(3):
-            pose,s,err=self.survey_target(y,p,attempt)
+            pose,s,err=self.survey_target(y,p,attempt,planned)
             worst=max(map(abs,err))
-            if worst<=2.:return pose,s
+            if worst<=tolerance:
+                # Stitching already uses actual measured photo centers.
+                require(max(abs(wrap(planned[0]-pose[0])),abs(planned[1]-pose[1]))<=10.,
+                        "Edge adjustment exceeded photo error allowance")
+                return pose,s
             if worst>5. or attempt==2 or (last is not None and worst>last-.1):break
             last=worst
             for i in sorted((0,1),key=lambda i:-abs(err[i])):
                 fresh,raw,_=self.pose()
                 delta=(wrap(y-fresh[0]),p-fresh[1])
                 if max(map(abs,delta))>5.:break
-                if abs(delta[i])<=2.:continue
+                if abs(delta[i])<=tolerance:continue
                 axis=("pan","tilt")[i];sign=1 if delta[i]>0 else -1
                 # Single bounded, low-gain pulse; reuse native sign, stopping
                 # margins, reversal and perpendicular-drift protections.
                 require(axis in self.dir_cal,"Missing local response calibration")
                 zone=self.sign_zone(raw) if i==0 else 1
-                upper=self.speeds[(axis,.25)]
-                duration=min(.16,max(.08,(abs(delta[i])-1.)/max(upper,.1)))
-                self.pulse(axis,sign*self.dir_cal[axis]*zone*.25,duration,expected=sign,speed_bound=upper)
+                lo,hi=self.limits(axis)
+                remaining=hi-fresh[i] if sign>0 else fresh[i]-lo
+                choice=self.motion_pulse(axis,delta[i],remaining,abs(abs(wrap(raw))-165),gentle=True)
+                self.state["last_motion"]={"axis":axis,"target":(y,p)[i],"pose":list(fresh),
+                    "error":delta[i],"remaining":remaining,"chosen":choice,"correction":True}
+                require(choice is not None,"Requested target exceeds observed stopping margin")
+                gain,upper,duration=choice
+                self.pulse(axis,sign*self.dir_cal[axis]*zone*gain,duration,expected=sign,speed_bound=upper)
             else:continue
-            self.survey_target(y,p,attempt+1);break
+            self.survey_target(y,p,attempt+1,planned);break
         raise Stop("Target not confirmed after settle; see last_alignment")
     def exposure_check(self,s):
         x=s.get("settings") or {};e=s.get("exposure") or {}
@@ -430,6 +495,19 @@ class Capture:
     def gallery_reference(self):
         q,s=self.stable_raw(2.25,label="Pre-gallery ordinary attitude")
         return {"pan":q[0],"tilt":q[1],"facing":s["pocket"]["facing"],"mode":self.mode}
+    def gallery_exit_matches(self,q,s,expected,final_verified):
+        pocket=s["pocket"]
+        if pocket["facing"]!=expected["facing"] or pocket["gimbal"]["mode"]!=expected["mode"]:
+            return False
+        delta=(abs(wrap(q[0]-expected["pan"])),abs(q[1]-expected["tilt"]))
+        if max(delta)<=3.:
+            return True
+        # After all originals are verified, a small settled native-center
+        # offset is harmless to the finished photos. No further motor action.
+        return (final_verified and expected["facing"]=="away"
+                and max(abs(expected["pan"]),abs(expected["tilt"]))<=5.
+                and max(abs(q[0]),abs(q[1]))<=8. and max(delta)<=6.)
+
     def leave_gallery(self,expected):
         self.state["phase"]="gallery-exit"
         self.state["gallery_expected"]=expected
@@ -437,10 +515,10 @@ class Capture:
         self.facing=None
         try:
             self.api.post("/api/media/mode/off",timeout=3)
+            final_verified=(self.state["completed"]==self.state["total"] and
+                len(self.state["verified"])==self.state["total"] and not self.state.get("pending_download"))
             q,s=self.stable_raw(2.25,transition=True,label="Gallery-exit preview recovery",
-                predicate=lambda q,s:abs(wrap(q[0]-expected["pan"]))<=3.
-                and abs(q[1]-expected["tilt"])<=3. and s["pocket"]["facing"]==expected["facing"]
-                and s["pocket"]["gimbal"]["mode"]==expected["mode"])
+                predicate=lambda q,s:self.gallery_exit_matches(q,s,expected,final_verified))
         except (Exception,KeyboardInterrupt) as exc:
             self.state["phase"]="gallery-exit-failed"
             self.state["preview_recovery_warning"]=str(exc)
@@ -549,6 +627,11 @@ class Capture:
             except HTTPError:raise
             except (OSError,json.JSONDecodeError):
                 if self.clock()-last_response>=8.:raise
+                self.sleep(.3);continue
+            except Stop as exc:
+                if str(exc)!="Fresh ordinary live preview unavailable" or self.clock()-last_response>=8.:raise
+                # Shutter ACK exists; preview can temporarily stall during
+                # image saving. Read status only, never submit a second shot.
                 self.sleep(.3);continue
             last_response=self.clock()
             if self.clock()-started>=2.5 and r.get("photo_busy") is False and r.get("storing") is False:
@@ -761,7 +844,8 @@ class Capture:
         return 0
     def anchor_for(self,spec,group):
         stage=spec["stage"]
-        world=(min(x["world_yaw"] for x in group)+max(x["world_yaw"] for x in group))/2 if stage=="bridge" else spec["world_yaw"]
+        fixed=stage=="bridge" and self.plan.get("planner_options",{}).get("bridge_left_90") is True
+        world=270. if fixed else (min(x["world_yaw"] for x in group)+max(x["world_yaw"] for x in group))/2 if stage=="bridge" else spec["world_yaw"]
         return {"stage":stage,"world_yaw":round(world,3),"optical_pitch":0 if stage=="bridge" else spec["optical_pitch"]}
     def awaiting(self,spec,group):
         stage=spec["stage"]
@@ -809,7 +893,7 @@ class Capture:
                 # operator anchor contract. New runs opt in once on creation.
                 auto_top=(stage=="cap" and self.state.get("auto_front_cap_v1") is True
                     and resume_anchor is None and not self.state.get("manual_top_fallback")
-                    and not self.plan["per_stage"]["bridge"] and len(group)==1
+                    and (not self.plan["per_stage"]["bridge"] or self.plan.get("planner_options",{}).get("bridge_left_90") is True) and len(group)==1
                     and spec["optical_pitch"]==90 and spec["world_yaw"]==0 and front is not None)
                 self.state["station"]=spec["id"]
                 if auto_top:
@@ -844,7 +928,7 @@ class Capture:
                         q=self.enter_rear(front);world=180.
                     else:
                         # Bridge acquires a new user-positioned reference.
-                        q=front if front is not None and stage=="front" else self.front_ref()
+                        q=front if front is not None and stage=="front" else self.front_ref(manual_turn=(stage=="bridge" and self.plan.get("planner_options",{}).get("bridge_left_90") is True))
                         world=0. if stage=="front" else req["world_yaw"]
                     self.set_anchor(stage,world,q)
                     if stage=="bridge":

@@ -78,13 +78,16 @@ def validate_plan(raw, *, bridge=False):
             "shots must be a list, at most 2048 frames")
     require(type(raw.get("count")) is int and raw["count"]==len(src_shots),"Incorrect plan count")
     allow_bridge=_intent(raw,bridge)
+    fixed_bridge=raw.get('planner_options',{}).get('bridge_left_90',False)
+    require(type(fixed_bridge) is bool and (not fixed_bridge or allow_bridge),'Invalid fixed left-turn bridge intent')
+    stage_order=('front','rear','cap','bridge') if fixed_bridge else STAGES
     shots=[]; seen_ids=set(); seen_pos=set(); prev_stage=0
     for i,s in enumerate(src_shots,1):
         require(isinstance(s,dict),f"Frame {i}: must be an object")
         stage=s.get("stage")
         require(stage in STAGES,f"Frame {i}: invalid stage")
-        require(STAGES.index(stage)>=prev_stage,"Stage order must be front -> rear -> bridge -> cap")
-        prev_stage=STAGES.index(stage)
+        require(stage_order.index(stage)>=prev_stage,"Invalid stage order for selected bridge mode")
+        prev_stage=stage_order.index(stage)
         require(s.get("combined_pose_verified") is False and s.get("live_enabled") is False,
                 f"Frame {i}: observed axis endpoints do not certify this live position")
         label=s.get("id")
@@ -99,6 +102,8 @@ def validate_plan(raw, *, bridge=False):
         else:
             lo,hi=BOUNDS[stage]
             y=bounded_number(s.get("world_yaw"),lo,hi,f"Frame {i}: yaw outside {stage} plan sector")
+            if stage=="bridge" and fixed_bridge:
+                require(abs(y-270.)<=43.,f"Frame {i}: outside fixed left-turn bridge")
             p=bounded_number(s.get("optical_pitch"),-55.2,68,f"Frame {i}: ordinary optical pitch range")
             require(stage!="bridge" or allow_bridge,
                     "Manual base bridge not enabled (export bridge_enabled=true or pass --bridge)")
@@ -133,6 +138,7 @@ def validate_plan(raw, *, bridge=False):
                           "bridge":"manual base reposition and re-registration needed",
                           "cap":"optical skyward direction must be independently verified"}}
 
+    if fixed_bridge:normalized["planner_options"]["bridge_left_90"]=True
     if "capture_settings" in raw:
         choice=validate_capture_settings(raw["capture_settings"])
         if choice!={"mode":"lock","wb":"lock"}:

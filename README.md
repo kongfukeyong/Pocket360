@@ -4,6 +4,8 @@
 
 **v0.2.0 预发布测试版。** 代码采用 [MIT](LICENSE)；第三方组件保留原许可，详见 THIRD_PARTY.md。
 
+> **v0.3.0-alpha.2（预发布）：** 增加主拍结束后人工左转机身 90°、确认后重新回中补拍；改善边界余量、低增益回退、续拍与下载后的回中复核。前一轮 32/32 张已实拍核验，最终修复尚待重新实机验证。下载 `Pocket360-v0.3.0-alpha.2-windows-x64-bootstrap.zip`，也可继续使用原 v0.2.0 版本。
+
 ## 安装
 
 1. 在仓库 Releases 下载 Pocket360-v0.2.0-windows-x64-bootstrap.zip，完整解压至可写的普通文件夹，例如 D:\Pocket360。

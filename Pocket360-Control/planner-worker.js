@@ -428,7 +428,7 @@ function sectorPlan(regions,m,target=0,options={},notify=()=>{}){
  };
  const caps=options.top!==false&&hi>=82;
  if(caps)add('cap',0,90);
- const stages=[['front',-40,155],['rear',177,217],...(options.bridge?[['bridge',225.1,311.9]]:[])];
+ const stages=[['front',-40,155],['rear',177,217],...(options.bridge?[['bridge',227,311.9]]:[])];
  const loP=clamp(lo,pmin,pmax),hiP=clamp(hi,pmin,pmax);
  // Candidate pitch strips are generated only for pitches near the request.
  const pitchSet=new Set([loP,hiP,clamp((lo+hi)/2,pmin,pmax)]);
@@ -475,7 +475,7 @@ function sectorPlan(regions,m,target=0,options={},notify=()=>{}){
   if(neighbors.length&&neighbors.some(j=>!reachable(graph,neighbors[0],chosen).has(j))){chosen[i]=true;continue;}
   forBits(masks[i],k=>counts[k]--);count--;
  }
- const indexes=candidates.map((_,i)=>i).filter(i=>chosen[i]),points=SECTOR_STAGES.flatMap(stage=>orderedRows(indexes.map(i=>candidates[i]).filter(q=>q.stage===stage)));
+ const indexes=candidates.map((_,i)=>i).filter(i=>chosen[i]),points=(options.bridge?['front','rear','cap','bridge']:SECTOR_STAGES).flatMap(stage=>orderedRows(indexes.map(i=>candidates[i]).filter(q=>q.stage===stage)));
  for(const q of points)stageCounts[q.stage]++;
  let parts=0;const components=[],visited=new Set();for(const i of indexes)if(!visited.has(i)){const comp=reachable(graph,i,chosen);parts++;const z=new Uint32Array(words);for(const j of comp){visited.add(j);for(let k=0;k<words;k++)z[k]|=masks[j][k];}components.push(z);}
  const groupMasks=groups.map(()=>new Uint32Array(words));cells.forEach((c,i)=>groupMasks[c.g][i>>>5]|=(1<<(i&31)));
@@ -485,7 +485,7 @@ function sectorPlan(regions,m,target=0,options={},notify=()=>{}){
 }
 function sectorExport(result){
  const shots=result.points.map(q=>({id:q.stage+':'+q.y+':'+q.p,stage:q.stage,world_yaw:q.y,optical_pitch:q.p,evidence:q.stage==='cap'?'optical zenith target, not a raw joint command':'nominal optical candidate; combined pose not verified',combined_pose_verified:false,live_enabled:false}));
- return {schema:'pocket360.two-sector.plan.v1',mode:'dry-run',profile_sha256:SECTOR_PROFILE,measured_axes:SECTOR_AXES,frame:'nominal optical world yaw relative to front native recenter, not raw telemetry',shots,count:shots.length,per_stage:result.stageCounts,exposure_plan:{iso:200,shutter_s:'1/160',wb_k:5000,example_only:true},covered_sample_points:result.cellCount-result.uncovered,requested_sample_points:result.cellCount,uncovered_sample_examples:result.uncoveredExamples||[],coverage_claim:'Conservative nominal pinhole coverage of selected world-sphere cells; sampled spherical overlap, NOT test results, surface-area percentage or proof of actual camera coverage',horizontal_seams:{edges_deg:[6.2,86.8],nominal_equator_gap_deg:4.8,overlap_goal:result.model.overlap/100,notes:'Nominal 82 degree estimate; rear 168.7 is a software stall, not a mechanical end. No raw-axis route.'},conditions:{front:'native recenter; separately validate reference and feedback',rear:'native 180; independently verify rear position and world mapping, no blind threshold crossing',bridge:'operator base reorientation and new measured heading required',cap:'independent optical zenith confirmation, no command of +104',live_enabled:false},selected_world_regions:result.regions.map(r=>r.bounds),planner_model:result.model,planner_options:{...result.sectorOptions,bridge_enabled:result.sectorOptions.bridge},target_count:result.target,estimated_overlap_groups:result.parts,estimated_coverage:result.areaCoverage};
+ return {schema:'pocket360.two-sector.plan.v1',mode:'dry-run',profile_sha256:SECTOR_PROFILE,measured_axes:SECTOR_AXES,frame:'nominal optical world yaw relative to front native recenter, not raw telemetry',shots,count:shots.length,per_stage:result.stageCounts,exposure_plan:{iso:200,shutter_s:'1/160',wb_k:5000,example_only:true},covered_sample_points:result.cellCount-result.uncovered,requested_sample_points:result.cellCount,uncovered_sample_examples:result.uncoveredExamples||[],coverage_claim:'Conservative nominal pinhole coverage of selected world-sphere cells; sampled spherical overlap, NOT test results, surface-area percentage or proof of actual camera coverage',horizontal_seams:{edges_deg:[6.2,86.8],nominal_equator_gap_deg:4.8,overlap_goal:result.model.overlap/100,notes:'Nominal 82 degree estimate; rear 168.7 is a software stall, not a mechanical end. No raw-axis route.'},conditions:{front:'native recenter; separately validate reference and feedback',rear:'native 180; independently verify rear position and world mapping, no blind threshold crossing',bridge:'operator base reorientation and new measured heading required',cap:'independent optical zenith confirmation, no command of +104',live_enabled:false},selected_world_regions:result.regions.map(r=>r.bounds),planner_model:result.model,planner_options:{...result.sectorOptions,bridge_enabled:result.sectorOptions.bridge,...(result.sectorOptions.bridge?{bridge_left_90:true}:{})},target_count:result.target,estimated_overlap_groups:result.parts,estimated_coverage:result.areaCoverage};
 }
 
 self.onmessage=e=>{
